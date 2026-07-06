@@ -73,3 +73,27 @@ larakube exec --service=garage "/garage bucket allow --read --write laravel --ke
 After step 4, Garage outputs a machine-generated **Key ID** and **Secret key** — copy them to `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` respectively, then run `larakube up` to push the new keys to your application pods.
 
 Choose Garage for modern, distributed architectures where simplicity and resilience matter more than a complex feature set — its Rust-based core is extremely memory-efficient and fast.
+
+## Temporary URLs need a separate disk
+
+This applies to MinIO, SeaweedFS, and Garage alike — they all share the same `AWS_ENDPOINT` (internal cluster DNS) / `AWS_URL` (public host) split.
+
+`Storage::url()` already returns a public link — it just templates `AWS_URL`. But `Storage::temporaryUrl()` **signs** the request against `AWS_ENDPOINT`, so the signed link it returns is unreachable from a browser outside the cluster.
+
+Add a second disk to `config/filesystems.php`'s `disks` array, next to the default `s3` one, signed against the public host instead:
+
+```php
+'s3-external' => [
+    'driver' => 's3',
+    'key' => env('AWS_ACCESS_KEY_ID'),
+    'secret' => env('AWS_SECRET_ACCESS_KEY'),
+    'region' => env('AWS_DEFAULT_REGION'),
+    'bucket' => env('AWS_BUCKET'),
+    'url' => env('AWS_URL'),
+    'endpoint' => env('AWS_URL'), // signed against the PUBLIC host, unlike 's3'
+    'use_path_style_endpoint' => env('AWS_USE_PATH_STYLE_ENDPOINT', false),
+    'throw' => false,
+],
+```
+
+Then call `Storage::disk('s3-external')->temporaryUrl($path, $expiration)` for any link shown to a user — keep the default `Storage::temporaryUrl()` (the `s3` disk) out of that path.

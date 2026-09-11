@@ -60,7 +60,7 @@ Push to `develop`. Staging deploys alongside production on the same node.
 ### 4. Verify both tenants
 
 ```bash
-larakube plex:status
+larakube plex:show
 ```
 
 You should see both tenants registered with separate allocations:

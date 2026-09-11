@@ -91,7 +91,7 @@ Running a second app on the same box? You don't need a duplicate Postgres/Redis/
 ```bash
 larakube plex:init             # stand up (or extend) the shared Commons on the cluster
 larakube plex:join production  # join this app — provisions its isolated DB + bucket
-larakube plex:status           # inspect the Commons and its tenants
+larakube plex:show             # inspect the Commons and its tenants
 ```
 
 See **[Two Apps, One Server → Plex](../deployment/multiple-projects#going-further-plex)** for the full walkthrough.

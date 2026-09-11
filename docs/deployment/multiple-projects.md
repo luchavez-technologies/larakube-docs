@@ -115,10 +115,21 @@ larakube plex:init                 # pick the services to share; prompts for the
 # and rewrites the app's .env to point at the shared services:
 larakube plex:join production
 
-larakube plex:status               # see the Commons services and every tenant
+larakube plex:show                 # see the Commons services and every tenant
 larakube plex:leave production     # detach an app (backs up + drops its tenant data)
+larakube plex:evict production --tenant=<name>   # reclaim a tenant whose project is gone
 larakube plex:remove <service>     # drop an unused Commons service (guarded)
 ```
+
+:::caution Deleting a project does not free its slot
+`plex:leave` runs **from inside the app**, because it copies the Commons data back into self-hosted pods before dropping the tenant. Delete the project directory first and there's nothing left to run it from — the tenant stays in the registry forever, still holding its database, its bucket and one of the Commons Redis's **16 logical DBs**.
+
+`plex:evict <env> --tenant=<name>` is the Commons-side counterpart for exactly that case. It destroys the tenant's data with no restore step (it takes a `pg_dump` first, unless you pass `--no-backup`) and refuses to touch a tenant whose namespace still has workloads running.
+
+A registry entry can also outlive its database — an earlier `plex:join --fresh`, or a manual drop. When that's the case the command says so before asking you to confirm, and skips the dump instead of failing on it: there was nothing there to back up, and nothing is being deleted. A database that *is* present but won't dump still aborts.
+
+If a join ever reports the Redis is full, that's the leak: check `larakube plex:show` for tenants whose projects no longer exist. The join itself no longer aborts — it keeps that app's Redis self-hosted and joins everything else.
+:::
 
 :::caution Capacity still applies — more so
 Sharing services saves RAM versus duplicate stacks, but the Commons pods (a database + Redis + any S3) still live on the node alongside every app. A **1 GB box cannot host a database + Redis + an S3 backend plus app pods** — plan for 2 GB+ and watch the [capacity table](#-will-it-fit-capacity-reality) above.

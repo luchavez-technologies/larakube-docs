@@ -124,7 +124,9 @@ larakube plex:remove <service>     # drop an unused Commons service (guarded)
 :::caution Deleting a project does not free its slot
 `plex:leave` runs **from inside the app**, because it copies the Commons data back into self-hosted pods before dropping the tenant. Delete the project directory first and there's nothing left to run it from — the tenant stays in the registry forever, still holding its database, its bucket and one of the Commons Redis's **16 logical DBs**.
 
-`plex:evict <env> --tenant=<name>` is the Commons-side counterpart for exactly that case. It destroys the tenant's data with no restore step (it takes a `pg_dump` first, unless you pass `--no-backup`) and refuses to touch a tenant whose namespace still has workloads running.
+`larakube down --full` or `--vols` on `local` evicts the project's own tenant for you; plain `larakube down` keeps it, so `larakube up` reconnects to the same data. Afterwards, run `larakube plex:join local` before `up` to create a fresh tenant.
+
+`plex:evict <env> --tenant=<name>` is the Commons-side counterpart for a project that is already gone. It destroys the tenant's data with no restore step (it takes a `pg_dump` first, unless you pass `--no-backup`) and refuses to touch a tenant whose namespace still has workloads running.
 
 A registry entry can also outlive its database — an earlier `plex:join --fresh`, or a manual drop. When that's the case the command says so before asking you to confirm, and skips the dump instead of failing on it: there was nothing there to back up, and nothing is being deleted. A database that *is* present but won't dump still aborts.
 

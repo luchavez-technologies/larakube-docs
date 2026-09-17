@@ -1,0 +1,23 @@
+############################################
+# Assets Build Stage
+############################################
+FROM docker.io/library/node:24-alpine AS assets
+WORKDIR /app
+
+# package.json first: dependencies only reinstall when they actually change.
+COPY package*.json ./
+RUN npm ci
+
+COPY . .
+
+RUN npm run build --
+
+############################################
+# Production Image
+############################################
+FROM docker.io/library/caddy:2.11.4-alpine
+
+COPY --from=assets /app/build /srv
+COPY Caddyfile /etc/caddy/Caddyfile
+
+EXPOSE 8080

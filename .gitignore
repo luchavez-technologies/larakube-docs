@@ -23,3 +23,16 @@ yarn-error.log*
 
 # Generated knowledge graph — large, rebuildable from source, per-contributor
 /graphify-out
+
+# LaraKube Local Infrastructure (Dynamic paths)
+.infrastructure/k8s/overlays/local
+.infrastructure/volume_data
+# Operator-specific cloud connection (server IP/SSH/key path) — never commit
+.larakube.local.json
+# LaraKube manifest fingerprints (reproducible — detects hand-edits, not for sharing)
+.infrastructure/k8s/.larakube-sigs.json
+# Local TLS leaf cert + PRIVATE KEY, reissued per machine — never commit
+.infrastructure/traefik/certificates
+# Environment files — data:wire writes here; keep them local
+
+.env.*

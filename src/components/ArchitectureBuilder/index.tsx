@@ -172,7 +172,7 @@ export default function ArchitectureBuilder() {
               {/* TOP: INGRESS */}
               <div className={styles.gatewayNode}>
                 <div className={styles.gatewayIcon}>
-                  <img src="https://cdn.simpleicons.org/traefikproxy/white" alt="Traefik" />
+                  <img src="/icons/traefikproxy-white.svg" alt="Traefik" />
                 </div>
                 <div className={styles.gatewayText}>
                   <span className={styles.gatewayKind}>Ingress Controller</span>

@@ -20,26 +20,26 @@ The "Scaffolding" tool. Creates a brand-new Laravel application with a custom Ku
 
 # Multi-Platform Application Scaffolding
 
-LaraKube CLI provides dedicated, battle-tested scaffolding commands for non-Laravel web platforms. Each command provisions production-ready Kubernetes manifests, Dockerfiles, and database migration init containers.
+LaraKube CLI provides dedicated scaffolding commands for non-Laravel web platforms. Each one has its own page under [Frameworks](../frameworks/), with its current status — some scaffold the app but can't deploy it yet.
 
 | Command | Platform / Framework | Runtime Base Image | Database & Migration Strategy |
 |---|---|---|---|
-| `larakube new {name}` | **Laravel 12** | `serversideup/php:8.4-fpm-nginx` | MySQL / Postgres / MariaDB + `artisan migrate` |
-| `larakube statamic:new {name}` | **Statamic CMS** | `serversideup/php:8.4-fpm-nginx` | MySQL / Postgres / MariaDB + `artisan migrate` |
-| `larakube wordpress:new {name}` | **WordPress (Bedrock)** | `serversideup/php:8.4-fpm-nginx` | MySQL / MariaDB + `wp db update` + mandatory S3 offload |
-| `larakube nextjs:new {name}` | **Next.js** | `node:22-alpine` (standalone mode) | MySQL / Postgres / MariaDB + Prisma + Redis ISR cache handler |
-| `larakube django:new {name}` | **Django** | `python:3.12-slim` | PostgreSQL / MySQL / MariaDB + Gunicorn/Uvicorn + `python manage.py migrate` |
-| `larakube fastapi:new {name}` | **FastAPI** | `python:3.12-slim` | PostgreSQL / MySQL / MariaDB + Uvicorn + Alembic (`alembic upgrade head`) |
-| `larakube springboot:new {name}` | **Spring Boot 3.4** | `eclipse-temurin:21-jre-alpine` | PostgreSQL / MySQL / MariaDB + Spring Data JPA + Flyway migrations |
-| `larakube dotnet:new {name}` | **ASP.NET Core 9.0** | `mcr.microsoft.com/dotnet/aspnet:9.0-alpine` | PostgreSQL / MySQL / MariaDB + Entity Framework Core (`dotnet ef database update`) |
-| `larakube gin:new {name}` | **Gin (Go)** | `alpine:3.20` (~15MB multi-stage binary) | PostgreSQL / MySQL / MariaDB + GORM + `golang-migrate` |
-| `larakube axum:new {name}` | **Axum (Rust)** | `alpine:3.20` (~10MB multi-stage binary) | PostgreSQL / MySQL / MariaDB + SQLx (`sqlx migrate run`) |
-| `larakube nestjs:new {name}` | **NestJS** | `node:22-alpine` | PostgreSQL / MySQL / MariaDB + Prisma + `@nestjs/terminus` |
-| `larakube adonisjs:new {name}` | **AdonisJS v6** | `node:22-alpine` | PostgreSQL / MySQL / MariaDB + Lucid ORM (`node ace migration:run`) |
+| [`larakube new {name}`](../frameworks/laravel) | **Laravel 12** | `serversideup/php:8.4-fpm-nginx` | MySQL / Postgres / MariaDB + `artisan migrate` |
+| [`larakube statamic:new {name}`](../frameworks/statamic) | **Statamic CMS** | `serversideup/php:8.4-fpm-nginx` | MySQL / Postgres / MariaDB + `artisan migrate` |
+| [`larakube wordpress:new {name}`](../frameworks/wordpress) | **WordPress (Bedrock)** | `serversideup/php:8.4-fpm-nginx` | MySQL / MariaDB + `wp db update` + mandatory S3 offload |
+| [`larakube nextjs:new {name}`](../frameworks/nextjs) | **Next.js** | `node:24-alpine` (standalone mode) | MySQL / Postgres / MariaDB + Prisma + Redis ISR cache handler |
+| [`larakube django:new {name}`](../frameworks/django) | **Django** | `python:3.12-slim` | PostgreSQL / MySQL / MariaDB + Gunicorn/Uvicorn + `python manage.py migrate` |
+| [`larakube fastapi:new {name}`](../frameworks/fastapi) | **FastAPI** | `python:3.12-slim` | PostgreSQL / MySQL / MariaDB + Uvicorn + Alembic (`alembic upgrade head`) |
+| [`larakube springboot:new {name}`](../frameworks/springboot) | **Spring Boot 3.4** | `eclipse-temurin:21-jre-alpine` | PostgreSQL / MySQL / MariaDB + Spring Data JPA + Flyway migrations |
+| [`larakube dotnet:new {name}`](../frameworks/dotnet) | **ASP.NET Core 9.0** | `mcr.microsoft.com/dotnet/aspnet:9.0-alpine` | PostgreSQL / MySQL / MariaDB + Entity Framework Core (`dotnet ef database update`) |
+| [`larakube gin:new {name}`](../frameworks/gin) | **Gin (Go)** | `alpine:3.20` (~15MB multi-stage binary) | PostgreSQL / MySQL / MariaDB + GORM + `golang-migrate` |
+| [`larakube axum:new {name}`](../frameworks/axum) | **Axum (Rust)** | `alpine:3.20` (~10MB multi-stage binary) | PostgreSQL / MySQL / MariaDB + SQLx (`sqlx migrate run`) |
+| [`larakube nestjs:new {name}`](../frameworks/nestjs) | **NestJS** | `node:22-alpine` | PostgreSQL / MySQL / MariaDB + Prisma + `@nestjs/terminus` |
+| [`larakube adonisjs:new {name}`](../frameworks/adonisjs) | **AdonisJS v6** | `node:22-alpine` | PostgreSQL / MySQL / MariaDB + Lucid ORM (`node ace migration:run`) |
 
 ### Key Scaffolding Flags
 - **`--fast`**: Bypasses interactive prompts and applies optimized defaults (PostgreSQL, Redis, MinIO S3, PHP 8.4 / Node 22 / Java 21 / .NET 9).
-- **Probes**: Auto-configures Kubernetes Liveness, Readiness, and Startup probes tailored to each framework's health endpoint (`/healthz`, `/actuator/health`, `/up`, `/wp-includes/version.php`).
+- **Probes**: Auto-configures Kubernetes Liveness, Readiness, and Startup probes tailored to each framework's health endpoint (`/healthz`, `/actuator/health`, `/up`, `/wp/wp-includes/version.php`).
 
 ## `kustomize {environment?}`
 The "Manifest Preview." Renders and prints the final, merged Kubernetes manifests for a given environment — exactly what would be `kubectl apply`'d by `up` / `heal` / `cloud:deploy`.

@@ -1,0 +1,49 @@
+---
+sidebar_position: 12
+title: ASP.NET Core
+description: Scaffold an ASP.NET Core 9.0 Web API with LaraKube CLI — Entity Framework Core, and your choice of database, cache, storage and search. Kubernetes deployment for .NET is still being built.
+---
+
+import FrameworkHeader from '@site/src/components/FrameworkHeader';
+
+# ASP.NET Core on Kubernetes
+
+<FrameworkHeader slug="dotnet" />
+
+`dotnet:new` starts an ASP.NET Core 9.0 Web API with Microsoft's own template, set up with Entity Framework Core and the services you pick.
+
+:::danger Not deployable yet
+`dotnet:new` creates the app and its Kubernetes manifests, but there's no production image for it yet: it warns *No production image template for .NET Core yet* and skips the Dockerfile. With no image, `larakube up` has nothing to run and `cloud:deploy` has nothing to ship. [NestJS](./nestjs) is the first framework through this path, and the rest follow one at a time.
+:::
+
+## 🚀 Create a project
+
+```bash
+larakube dotnet:new api
+```
+
+LaraKube CLI runs `dotnet new webapi` inside the .NET 9 SDK container, so you don't need the SDK on your machine, then asks:
+
+| Choice | Options | With `--fast` |
+|---|---|---|
+| **Database** (Entity Framework Core) | PostgreSQL *(recommended, via Npgsql)*, MySQL (Pomelo), MariaDB | PostgreSQL |
+| **Cache** | Redis *(recommended)*, Memcached | Redis |
+| **Object storage** | None, MinIO *(recommended)*, SeaweedFS, Garage | MinIO |
+| **Search** | None, Meilisearch, Typesense | None |
+
+## 🧱 What your app is set up for
+
+| Piece | Detail |
+|---|---|
+| **Runtime** | ASP.NET Core 9.0, listening on port 8080 |
+| **Migrations** | `dotnet ef database update` — set up in the project, not yet run on deploy |
+| **Health check** | `/healthz` |
+
+## 🏘️ Plex Commons
+
+.NET apps will join the shared [Plex Commons](../deployment/multiple-projects#going-further-plex) for their database, cache and storage once this scaffolder is verified.
+
+## ➡️ Next
+
+- [Cluster Tools and your apps](../architecture/cluster-tools-and-your-apps)
+- [All frameworks](./)

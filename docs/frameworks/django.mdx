@@ -1,0 +1,50 @@
+---
+sidebar_position: 7
+title: Django
+description: Scaffold a Django app with LaraKube CLI — Gunicorn with Uvicorn workers, automatic migrations, and your choice of database, cache, storage and search. Kubernetes deployment for Django is still being built.
+---
+
+import FrameworkHeader from '@site/src/components/FrameworkHeader';
+
+# Django on Kubernetes
+
+<FrameworkHeader slug="django" />
+
+`django:new` starts a Django project with Django's own tooling and prepares it to run as a production service: Gunicorn with Uvicorn workers, migrations, a health check and the services you pick.
+
+:::danger Not deployable yet
+`django:new` creates the app and its Kubernetes manifests, but there's no production image for it yet: it warns *No production image template for Django yet* and skips the Dockerfile. With no image, `larakube up` has nothing to run and `cloud:deploy` has nothing to ship. [NestJS](./nestjs) is the first framework through this path, and the rest follow one at a time.
+:::
+
+## 🚀 Create a project
+
+```bash
+larakube django:new portal
+```
+
+LaraKube CLI runs `django-admin startproject` inside a `python:3.12-slim` container, so you don't need Python on your machine, then asks:
+
+| Choice | Options | With `--fast` |
+|---|---|---|
+| **Database** | PostgreSQL *(recommended)*, MySQL, MariaDB | PostgreSQL |
+| **Cache** | Redis *(recommended)*, Memcached, Database | Redis |
+| **Object storage** | None (local filesystem), MinIO *(recommended)*, SeaweedFS, Garage | MinIO |
+| **Search** | None, Meilisearch, Typesense | None |
+
+## 🧱 What your app is set up for
+
+| Piece | Detail |
+|---|---|
+| **Server** | Gunicorn with Uvicorn workers, listening on port 8000 |
+| **Migrations** | `python manage.py migrate` — set up in the project, not yet run on deploy |
+| **Health check** | `/healthz` |
+| **Commands** | `larakube art` and `larakube run` proxy to `python manage.py` |
+
+## 🏘️ Plex Commons
+
+Django apps will join the shared [Plex Commons](../deployment/multiple-projects#going-further-plex) for their database, cache and storage once this scaffolder is verified.
+
+## ➡️ Next
+
+- [Cluster Tools and your apps](../architecture/cluster-tools-and-your-apps)
+- [All frameworks](./)

@@ -1,0 +1,71 @@
+---
+sidebar_position: 15
+title: Docusaurus
+description: Deploy a Docusaurus documentation site to your own Kubernetes cluster with LaraKube CLI — hot reload locally and Caddy in production.
+---
+
+import FrameworkHeader from '@site/src/components/FrameworkHeader';
+
+# Docusaurus on Kubernetes
+
+<FrameworkHeader slug="docusaurus" />
+
+Docusaurus builds documentation sites into plain files — this site is one. LaraKube CLI runs its dev server with live reload on your machine, and serves the built site from a tiny Caddy image in production.
+
+:::caution Not yet verified
+The Docusaurus scaffolder has not been run end to end yet. Try it, but don't promise it to a client until this badge turns green.
+:::
+
+## 🚀 Create a project
+
+```bash
+larakube docs:new handbook
+```
+
+LaraKube CLI runs the official `create-docusaurus` inside a `node:24-alpine` container and hands you its wizard.
+
+| Flag | What it does |
+|---|---|
+| `--template=classic` | Pass a `create-docusaurus` template through and skip its wizard |
+| `--typescript` | Use the TypeScript variant, skipping the language prompt |
+| `--fast` | Skip the wizard and take `classic` with TypeScript |
+
+### Already have a Docusaurus project?
+
+Run this from its root instead:
+
+```bash
+larakube init
+```
+
+LaraKube CLI recognises Docusaurus from its Docusaurus config and pre-selects it; pass `--framework=` to skip the picker. It adds the same `Dockerfile.static`, `Caddyfile` and Kubernetes manifests that a new project gets. Add `--dry-run` to see the list first without writing anything.
+
+## 🧱 What LaraKube CLI adds
+
+| File | What it does |
+|---|---|
+| `Dockerfile.static` and `Caddyfile` | Builds the site inside Docker and serves `build/` from Caddy |
+| `.infrastructure/` | Kubernetes manifests: a dev-server pod locally, the Caddy image in the cloud |
+
+Docusaurus has no browser environment-variable prefix; put build-time values in `customFields` in `docusaurus.config`.
+
+## 💻 Run it locally
+
+```bash
+cd handbook
+larakube up
+```
+
+The dev server runs inside the cluster on port 3000. It polls for file changes, because file-change events don't reliably reach a container from a mounted folder on macOS.
+
+## ☁️ Deploy
+
+```bash
+larakube env production
+larakube cloud:deploy production
+```
+
+## ➡️ Next
+
+- [Cluster Tools and your apps](../architecture/cluster-tools-and-your-apps)
+- [All frameworks](./)

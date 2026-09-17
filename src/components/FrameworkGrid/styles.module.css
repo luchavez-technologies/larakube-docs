@@ -1,0 +1,53 @@
+.group {
+  margin-bottom: 2.5rem;
+}
+
+.groupTitle {
+  margin-bottom: 1rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.5rem 1rem;
+  border-radius: 20px;
+  border: 1px solid var(--ifm-contents-border-color);
+  background: var(--larakube-card-bg, var(--ifm-card-background-color));
+  color: var(--ifm-font-color-base);
+  text-align: center;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover {
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+  transform: translateY(-4px);
+  border-color: var(--ifm-color-primary);
+}
+
+.logo {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+
+.name {
+  font-weight: 700;
+}
+
+.command {
+  font-size: 0.75rem;
+}
+
+.status {
+  font-size: 0.75rem;
+  opacity: 0.8;
+}

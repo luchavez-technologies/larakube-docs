@@ -176,7 +176,9 @@ Both environments typically share **one Plex Commons** for their data, but each 
 
 ## 4️⃣ Plex Commons — share services, save RAM
 
-Instead of every app/env running duplicate `mysql` + `redis` + storage Pods, **Plex** runs **one shared set** in the `larakube-shared` namespace — the **Commons**. Each app joins as an isolated **tenant**.
+Instead of every app/env running duplicate `mysql` + `redis` + storage Pods, **Plex** runs **one shared set** in the `larakube-plex` namespace — the **Commons**. Each app joins as an isolated **tenant**.
+
+➡️ Ready-made tools like Outline share the same Commons: [Cluster Tools and Your Apps](./cluster-tools-and-your-apps).
 
 ```mermaid
 flowchart TB
@@ -187,7 +189,7 @@ flowchart TB
       subgraph A2["blog-production"]
         BW@{ img: "/icons/laravel.svg", label: "web Pods", pos: "b", w: 40, h: 150 }
       end
-      subgraph COMMONS["larakube-shared · Plex Commons — one set of services"]
+      subgraph COMMONS["larakube-plex · Plex Commons — one set of services"]
         CM@{ img: "/icons/mariadb.svg", label: "MariaDB · db shop · db blog", pos: "b", w: 40, h: 150 }
         CR@{ img: "/icons/redis.svg", label: "Redis · DB 0 · DB 1", pos: "b", w: 40, h: 150 }
         CO@{ img: "/icons/minio.svg", label: "MinIO · bucket shop · blog", pos: "b", w: 40, h: 150 }
@@ -231,7 +233,7 @@ flowchart TB
         BP@{ img: "/icons/laravel.svg", label: "blog-production", pos: "b", w: 40, h: 150 }
         BS@{ img: "/icons/laravel.svg", label: "blog-staging", pos: "b", w: 40, h: 150 }
       end
-      subgraph COMMONS["larakube-shared · Plex Commons"]
+      subgraph COMMONS["larakube-plex · Plex Commons"]
         CM@{ img: "/icons/mariadb.svg", label: "MariaDB", pos: "b", w: 40, h: 150 }
         CR@{ img: "/icons/redis.svg", label: "Redis", pos: "b", w: 40, h: 150 }
         CO@{ img: "/icons/minio.svg", label: "MinIO", pos: "b", w: 40, h: 150 }

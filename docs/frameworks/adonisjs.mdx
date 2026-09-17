@@ -1,0 +1,50 @@
+---
+sidebar_position: 6
+title: AdonisJS
+description: Scaffold an AdonisJS v6 API with LaraKube CLI — TypeScript, Lucid ORM, Redis, and your choice of storage and search. Kubernetes deployment for AdonisJS is still being built.
+---
+
+import FrameworkHeader from '@site/src/components/FrameworkHeader';
+
+# AdonisJS on Kubernetes
+
+<FrameworkHeader slug="adonisjs" />
+
+If you like Laravel's batteries-included style but write TypeScript, AdonisJS is the closest match — and `adonisjs:new` sets it up with Lucid ORM and the services you pick.
+
+:::danger Not deployable yet
+`adonisjs:new` creates the app and its Kubernetes manifests, but there's no production image for it yet: it warns *No production image template for AdonisJS yet* and skips the Dockerfile. With no image, `larakube up` has nothing to run and `cloud:deploy` has nothing to ship. [NestJS](./nestjs) is the first framework through this path, and the rest follow one at a time.
+:::
+
+## 🚀 Create a project
+
+```bash
+larakube adonisjs:new api
+```
+
+LaraKube CLI runs the official `npm create adonisjs@latest` (the API starter kit) inside a Node container, then asks:
+
+| Choice | Options | With `--fast` |
+|---|---|---|
+| **Database** (through Lucid ORM) | PostgreSQL *(recommended)*, MySQL, MariaDB | PostgreSQL |
+| **Cache** | Redis *(recommended, via @adonisjs/redis)*, Memcached | Redis |
+| **Object storage** | None, MinIO *(recommended)*, SeaweedFS, Garage | MinIO |
+| **Search** | None, Meilisearch, Typesense | None |
+
+## 🧱 What your app is set up for
+
+| Piece | Detail |
+|---|---|
+| **Runtime** | Node.js, listening on port 3333 |
+| **Migrations** | `node ace migration:run --force` — set up in the project, not yet run on deploy |
+| **Health check** | `/healthz` |
+| **Commands** | `larakube art` and `larakube run` proxy to `node ace` |
+
+## 🏘️ Plex Commons
+
+AdonisJS apps will join the shared [Plex Commons](../deployment/multiple-projects#going-further-plex) for their database, cache and storage once this scaffolder is verified.
+
+## ➡️ Next
+
+- [Cluster Tools and your apps](../architecture/cluster-tools-and-your-apps)
+- [All frameworks](./)

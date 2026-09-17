@@ -1,0 +1,49 @@
+---
+sidebar_position: 9
+title: Gin
+description: Scaffold a Go web service with Gin and LaraKube CLI — GORM, go-redis, golang-migrate, and your choice of database, cache, storage and search. Kubernetes deployment for Gin is still being built.
+---
+
+import FrameworkHeader from '@site/src/components/FrameworkHeader';
+
+# Gin (Go) on Kubernetes
+
+<FrameworkHeader slug="gin" />
+
+`gin:new` writes a Go web service on Gin with GORM for the database, go-redis for the cache and the services you pick — the kind of service that compiles to one small binary.
+
+:::danger Not deployable yet
+`gin:new` creates the app and its Kubernetes manifests, but there's no production image for it yet: it warns *No production image template for Gin (Go) yet* and skips the Dockerfile. With no image, `larakube up` has nothing to run and `cloud:deploy` has nothing to ship. [NestJS](./nestjs) is the first framework through this path, and the rest follow one at a time.
+:::
+
+## 🚀 Create a project
+
+```bash
+larakube gin:new api
+```
+
+Go has no single official project generator, so LaraKube CLI writes the starting files itself, then asks:
+
+| Choice | Options | With `--fast` |
+|---|---|---|
+| **Database** (through GORM) | PostgreSQL *(recommended, via pgx)*, MySQL, MariaDB | PostgreSQL |
+| **Cache** | Redis *(recommended, via go-redis/v9)*, Memcached | Redis |
+| **Object storage** | None, MinIO *(recommended)*, SeaweedFS, Garage | MinIO |
+| **Search** | None, Meilisearch, Typesense | None |
+
+## 🧱 What your app is set up for
+
+| Piece | Detail |
+|---|---|
+| **Server** | Gin, listening on port 8080 |
+| **Migrations** | `golang-migrate` — set up in the project, not yet run on deploy |
+| **Health check** | `/healthz` |
+
+## 🏘️ Plex Commons
+
+Gin apps will join the shared [Plex Commons](../deployment/multiple-projects#going-further-plex) for their database, cache and storage once this scaffolder is verified.
+
+## ➡️ Next
+
+- [Cluster Tools and your apps](../architecture/cluster-tools-and-your-apps)
+- [All frameworks](./)

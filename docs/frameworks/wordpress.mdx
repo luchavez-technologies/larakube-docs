@@ -1,0 +1,73 @@
+---
+sidebar_position: 4
+title: WordPress
+description: Deploy WordPress to your own Kubernetes cluster with LaraKube CLI — Bedrock's Composer-managed layout, a web root outside your code, uploads on a volume, generated salts, and a database from the shared Plex Commons.
+---
+
+import FrameworkHeader from '@site/src/components/FrameworkHeader';
+
+# WordPress on Kubernetes
+
+<FrameworkHeader slug="wordpress" />
+
+LaraKube CLI runs WordPress the way [Roots Bedrock](https://roots.io/bedrock/) does: plugins and core managed by Composer, configuration in `.env`, and a web root that keeps your code out of reach. You get the production image, the Kubernetes manifests and the wiring Bedrock expects.
+
+:::caution Not yet verified
+The WordPress scaffolder is written but has not been run end to end yet. Try it, but don't promise it to a client until this badge turns green.
+:::
+
+## 🚀 Create a project
+
+```bash
+larakube wordpress:new blog
+```
+
+`wp:new` is an alias. LaraKube CLI runs `composer create-project roots/bedrock` inside a container, then asks:
+
+| Choice | Options | With `--fast` |
+|---|---|---|
+| **PHP version** | Supported PHP versions | PHP 8.4 |
+| **Database** | MySQL, MariaDB — the two WordPress supports | MySQL |
+| **Cache** | Redis *(recommended)*, Memcached | Redis |
+| **Object storage** for media | MinIO *(recommended)*, SeaweedFS, Garage | MinIO |
+| **Search** | None, Typesense (with the "Search with Typesense" plugin), Meilisearch (no maintained official plugin) | None |
+
+Search plugins are installed by you; LaraKube CLI provisions the engine.
+
+## 🧱 What LaraKube CLI sets up
+
+| What | Why |
+|---|---|
+| **Web root at `web/`** | Bedrock serves only `web/`, so `vendor/` and your config are never reachable over HTTP |
+| **`WP_HOME`, `WP_SITEURL`, `WP_ENV`** in `.env` | Bedrock refuses to start without them |
+| **Salts**, generated once per env file | Never regenerated on later runs, so nobody gets logged out; each environment gets its own |
+| **Uploads on a volume** at `web/app/uploads` | Media survives pod restarts and redeploys, and is kept out of the image |
+| **`DB_NAME` and `DB_USER`** | Mapped from the database values every environment already receives |
+| **Health check** at `/wp/wp-includes/version.php` | Answers without touching the database, so a database blip doesn't restart the pod |
+
+## 🏘️ Shared services from the Plex Commons
+
+After scaffolding, `wordpress:new` joins the cluster's [Plex Commons](../deployment/multiple-projects#going-further-plex) for its database, cache and storage. Pass `--no-plex` to keep your own pods.
+
+## 💻 Run it locally
+
+```bash
+cd blog
+larakube up
+```
+
+Open the site and WordPress's installer takes it from there.
+
+## ☁️ Deploy
+
+```bash
+larakube env production
+larakube cloud:deploy production
+```
+
+The production image carries what `composer install` produced. There's no Node build step, because Bedrock has none.
+
+## ➡️ Next
+
+- [Cluster Tools and your apps](../architecture/cluster-tools-and-your-apps)
+- [All frameworks](./)

@@ -96,7 +96,7 @@ Because the node and its RAM are shared, a runaway app *can* affect its neighbor
 
 ## 🏘️ Going further: share a Commons with Plex {#going-further-plex}
 
-The approach above keeps each app's data services separate (or external). **Plex** goes one step further: multiple apps **share** a single set of backing services — the **Commons** — on the node, each tenant getting its own isolated database, login, Redis logical DB, and S3 bucket (exactly like several apps sharing one managed database). That reclaims the RAM wasted by running duplicate data services and pushes the cheap box further. See [The Scaling Journey](./scaling-journey) for where this fits.
+The approach above keeps each app's data services separate (or external). **Plex** goes one step further: multiple apps **share** a single set of backing services — the **Commons** — on the node, each tenant getting its own isolated database, login, Redis logical DB, and S3 bucket (exactly like several apps sharing one managed database). That reclaims the RAM wasted by running duplicate data services and pushes the cheap box further. See [The Scaling Journey](./scaling-journey) for where this fits, and [Cluster Tools and Your Apps](../architecture/cluster-tools-and-your-apps) for how ready-made tools like Outline share the same Commons.
 
 The Commons can run any mix of:
 

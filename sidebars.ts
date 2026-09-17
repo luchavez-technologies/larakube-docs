@@ -50,9 +50,42 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'category',
+      label: '🧩 Frameworks',
+      link: {type: 'doc', id: 'frameworks/index'},
+      items: [
+        {
+          type: 'category',
+          label: 'PHP',
+          items: ['frameworks/laravel', 'frameworks/statamic', 'frameworks/wordpress'],
+        },
+        {
+          type: 'category',
+          label: 'JavaScript & TypeScript',
+          items: ['frameworks/nextjs', 'frameworks/nestjs', 'frameworks/adonisjs'],
+        },
+        {
+          type: 'category',
+          label: 'Python',
+          items: ['frameworks/django', 'frameworks/fastapi'],
+        },
+        {
+          type: 'category',
+          label: 'Go, Rust, Java & .NET',
+          items: ['frameworks/gin', 'frameworks/axum', 'frameworks/springboot', 'frameworks/dotnet'],
+        },
+        {
+          type: 'category',
+          label: 'Static sites',
+          items: ['frameworks/vite', 'frameworks/astro', 'frameworks/docusaurus'],
+        },
+      ],
+    },
+    {
+      type: 'category',
       label: 'Architecture Concepts',
       items: [
         'architecture/at-a-glance',
+        'architecture/cluster-tools-and-your-apps',
         'architecture/infrastructure',
         'architecture/provisioning',
         'architecture/blueprint-anatomy',
@@ -70,6 +103,15 @@ const sidebars: SidebarsConfig = {
         'foundations/safety-reliability',
         'foundations/dual-mcp',
         'foundations/tooling',
+      ],
+    },
+    {
+      type: 'category',
+      label: '🧰 Cluster Tools',
+      items: [
+        'tools/index',
+        'tools/mail',
+        'tools/webmail',
       ],
     },
     {

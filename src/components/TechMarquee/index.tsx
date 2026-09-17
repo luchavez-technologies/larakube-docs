@@ -20,10 +20,10 @@ const TECHS = [
   { name: 'Vue.js', icon: '/icons/vue.svg', color: '#4FC08D' },
   { name: 'Svelte', icon: '/icons/svelte.svg', color: '#FF3E00' },
   { name: 'Filament', icon: '/icons/filament.jpg', color: '#FBBF24' },
-  { name: 'Tailwind', icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/tailwindcss.svg', color: '#06B6D4' },
-  { name: 'Kubernetes', icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/kubernetes.svg', color: '#326CE5' },
-  { name: 'Docker', icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/docker.svg', color: '#2496ED' },
-  { name: 'Traefik', icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/traefikproxy.svg', color: '#24A1C1' },
+  { name: 'Tailwind', icon: '/icons/tailwindcss.svg', color: '#06B6D4' },
+  { name: 'Kubernetes', icon: '/icons/kubernetes.svg', color: '#326CE5' },
+  { name: 'Docker', icon: '/icons/docker.svg', color: '#2496ED' },
+  { name: 'Traefik', icon: '/icons/traefikproxy.svg', color: '#24A1C1' },
 ];
 
 export default function TechMarquee() {

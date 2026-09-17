@@ -70,6 +70,7 @@ metadata:
 
     traefik.ingress.kubernetes.io/router.tls.certresolver: letsencrypt
 
+    external-dns.alpha.kubernetes.io/cloudflare-proxied: "true"
 spec:
   rules:
     - host: cli.larakube.app

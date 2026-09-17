@@ -47,7 +47,8 @@
             "offline": false,
             "tunnel": null,
             "securityAudit": null,
-            "ciVpn": false
+            "ciVpn": false,
+            "proxied": false
         },
         "production": {
             "ingress": "traefik",
@@ -88,7 +89,8 @@
                 "dependencyAudit": true,
                 "trivy": true
             },
-            "ciVpn": false
+            "ciVpn": false,
+            "proxied": true
         }
     },
     "githubActions": true,

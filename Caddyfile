@@ -18,7 +18,18 @@
 		-Server
 	}
 
+	redir /docs/architecture/CLOUD_STRATEGY /docs/deployment/scaling-journey 301
+	redir /docs/architecture/CLOUD_STRATEGY/ /docs/deployment/scaling-journey 301
+	redir /docs/deployment/gitops /docs/deployment/github-actions 301
+	redir /docs/deployment/gitops/ /docs/deployment/github-actions 301
+
 	
-	try_files {path} /index.html
+	try_files {path} {path}/index.html {path}.html
 	file_server
+
+	
+	handle_errors 404 {
+		rewrite * /404.html
+		file_server
+	}
 }

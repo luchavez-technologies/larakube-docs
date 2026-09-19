@@ -39,7 +39,7 @@ Most Cluster Tools reside in the dedicated `larakube-shared` Kubernetes namespac
 
 This creates a deliberate blast-radius boundary:
 1. **Isolated from Tenants:** They are structurally separated from your actual project code and databases (each app's own `{name}-{environment}` namespace).
-2. **Secret Constraints:** By default, Kubernetes Pods cannot query the API for arbitrary secrets. If an attacker exploits a Remote Code Execution (RCE) vulnerability inside an `n8n` pod, they only have access to the `flow-secrets` explicitly mounted into that container. They cannot read Metabase's database password or any production app secrets.
+2. **Secret Constraints:** By default, Kubernetes Pods cannot query the API for arbitrary secrets. If an attacker exploits a Remote Code Execution (RCE) vulnerability inside an `n8n` pod, they only have access to that instance's own Secret (`flow-n8n-secrets-<instance>`) explicitly mounted into that container. They cannot read Metabase's database password or any production app secrets.
 3. **Opt-in VPN Whitelisting:** Using the `--vpn-only` flag on installation instructs Traefik to inject NetBird zero-trust IP whitelisting middleware, meaning the tool's attack surface isn't even exposed to the public web.
 
 ### A Note on Network Policies & Integrations

@@ -5,7 +5,7 @@ import type * as Preset from '@docusaurus/preset-classic';
 
 const config: Config = {
   title: 'LaraKube CLI',
-  tagline: 'Kubernetes for Laravel from Development to Deployment',
+  tagline: 'Your apps and your team’s tools, on servers you own',
   favicon: 'img/larakube-logo.svg',
 
   url: 'https://cli.larakube.app',

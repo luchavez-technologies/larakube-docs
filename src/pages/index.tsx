@@ -1,462 +1,449 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState } from 'react';
 import clsx from 'clsx';
 import Link from '@docusaurus/Link';
-import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import Head from '@docusaurus/Head';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
+import ThemedImage from '@theme/ThemedImage';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
 import styles from './index.module.css';
-import HexagonGrid from '../components/HexagonGrid';
-import EcosystemCarousel from '../components/EcosystemCarousel';
-import GeminiTerminal from '../components/GeminiTerminal';
-import ArchitectureBuilder from '../components/ArchitectureBuilder';
-import TechMarquee from '../components/TechMarquee';
-import GraduationPath from '../components/GraduationPath';
+import Icon from '../components/Landing/Icon';
+import type { IconName } from '../components/Landing/icons';
+import { brands } from '../components/Landing/brands';
+import {
+  toolGroups,
+  toolCount,
+  deployableFrameworks,
+  scaffoldFrameworks,
+  driverGroups,
+  clouds,
+  builtIn,
+  installCommand,
+  type Framework,
+  type Driver,
+} from '../components/Landing/data';
 
-const AnchorLink = ({ id, title }: { id: string, title: string }) => {
+const GITHUB = 'https://github.com/luchavez-technologies/larakube-cli';
+const DISCORD = 'https://discord.gg/g2pFhpEh9G';
+const SPONSOR = 'https://github.com/sponsors/luchavez-technologies';
+
+type TermLine =
+  | { kind: 'command'; text: string }
+  | { kind: 'output'; text: string }
+  | { kind: 'table'; rows: string[][] }
+  | { kind: 'note'; text: string };
+
+/** A trimmed `tool:list --installed`; the real table has more columns (Mail, Rotation, Secrets, VPN). */
+const TOOL_TABLE = [
+  ['', 'Service', 'URL', 'SSO'],
+  ['●', 'Zitadel', 'sso.acme.example', '—'],
+  ['●', 'Matrix', 'chat.acme.example', '✅'],
+  ['●', 'Outline', 'notes.acme.example', '✅'],
+  ['●', 'Forgejo', 'git.acme.example', '✅'],
+  ['●', 'Grafana', 'grafana.acme.example', '✅'],
+];
+
+/** Output lines are the CLI's own success messages. */
+const HERO_SESSION: TermLine[] = [
+  { kind: 'command', text: 'larakube cloud:create production --provider=hetzner' },
+  { kind: 'output', text: '✅ Hetzner server ready at 203.0.113.10' },
+  { kind: 'command', text: 'larakube sso:init production' },
+  { kind: 'output', text: '✅ Zitadel is live.' },
+  { kind: 'command', text: 'larakube cloud:deploy production' },
+  { kind: 'output', text: "✅ Deployed 'acme' to 'production' (namespace-scoped, ns: acme-production)." },
+  { kind: 'command', text: 'larakube tool:list production --installed' },
+  { kind: 'table', rows: TOOL_TABLE },
+  { kind: 'note', text: '● installed (5)   ○ available' },
+];
+
+function TermTable({ rows }: { rows: string[][] }) {
+  const [head, ...body] = rows;
+
+  return (
+    <table className={styles.termTable}>
+      <thead>
+        <tr>{head.map((cell, i) => <th key={i}>{cell}</th>)}</tr>
+      </thead>
+      <tbody>
+        {body.map((row, r) => (
+          <tr key={r}>
+            {row.map((cell, i) => <td key={i} className={clsx(cell === '●' && styles.termOk)}>{cell}</td>)}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+const STEPS: { icon: IconName; title: string; body: string; command: string; to: string }[] = [
+  { icon: 'laptop', title: 'Start locally', body: 'Scaffold a project and run it on a local cluster with hot reload.', command: 'larakube new', to: '/docs/onboarding/first-app' },
+  { icon: 'cloud', title: 'Get a server', body: 'Provision and harden a server on the cloud you choose, or bring your own.', command: 'cloud:create', to: '/docs/deployment/cloud-create' },
+  { icon: 'users', title: 'Add your tools', body: `Install chat, a wiki, single sign-on or any of the ${toolCount} tools, with HTTPS included.`, command: 'sso:init', to: '/docs/architecture/cluster-tools-and-your-apps' },
+  { icon: 'rocket', title: 'Ship it', body: 'Build the image, push it and roll it out. CI does the same on every merge.', command: 'cloud:deploy', to: '/docs/deployment/overview' },
+];
+
+function CopyInstall({ className }: { className?: string }) {
   const [copied, setCopied] = useState(false);
 
-  const handleCopy = useCallback((e: React.MouseEvent) => {
-    e.preventDefault();
-    const url = `${window.location.origin}${window.location.pathname}#${id}`;
-    navigator.clipboard.writeText(url);
+  const copy = () => {
+    navigator.clipboard.writeText(installCommand);
     setCopied(true);
-    window.history.pushState(null, '', `#${id}`);
     setTimeout(() => setCopied(false), 2000);
-  }, [id]);
+  };
 
   return (
-    <a 
-      className={clsx(styles.anchorLink, copied && styles.anchorLinkActive)} 
-      href={`#${id}`} 
-      onClick={handleCopy}
-      title={copied ? 'Copied URL!' : title}
-    >
-      {copied ? '✓' : '#'}
-    </a>
+    <button type="button" className={clsx(styles.install, className)} onClick={copy}>
+      <span className={styles.prompt} aria-hidden="true">$</span>
+      <code>{installCommand}</code>
+      <span className={styles.installAction}>
+        <Icon name={copied ? 'check' : 'copy'} size={18} />
+        <span className={styles.srOnly}>{copied ? 'Copied' : 'Copy install command'}</span>
+      </span>
+    </button>
   );
-};
+}
 
-function HomepageHeader() {
-  const {siteConfig} = useDocusaurusContext();
+function SectionHeading({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
-    <header className={styles.heroBanner}>
-      <HexagonGrid />
-      <div className="container" style={{position: 'relative', zIndex: 1}}>
-        <Link
-          className={styles.heroBadge}
-          to="https://github.com/luchavez-technologies/larakube-cli">
-          <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
-            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
-          </svg>
-          Free &amp; Open Source
-        </Link>
-        <br />
-        <img
-          src={useBaseUrl('/img/larakube-logo.svg')}
-          alt="LaraKube CLI Logo"
-          className={styles.heroLogo}
-        />
-        <Heading as="h1" className={styles.heroTitle}>
-          {siteConfig.title}
-        </Heading>
-        <p className={styles.heroSubtitle}>
-          Industrial-strength Kubernetes orchestration for the modern Laravel Architect. 
-          Zero host dependencies. Production-grade stability. AI-native DNA.
-        </p>
-        <div className={styles.buttons}>
-          <Link
-            className={clsx('button button--lg', styles.heroButton, styles.primaryButton)}
-            to="/docs">
-            Get Started 🚀
+    <div className={styles.sectionHeading}>
+      <Heading as="h2" id={id} className={styles.h2}>
+        {title}
+      </Heading>
+      <p className={styles.lede}>{children}</p>
+    </div>
+  );
+}
+
+function Hero() {
+  return (
+    <header className={clsx(styles.hero, styles.dark)}>
+      <div className={clsx(styles.container, styles.heroGrid)}>
+        <div className={styles.heroText}>
+          <Link className={styles.pill} to={GITHUB}>
+            <Icon name="heart" size={14} className={styles.pillIcon} />
+            Free and open source
           </Link>
-          <Link
-            className={clsx('button button--lg', styles.heroButton, styles.secondaryButton)}
-            to="/blog">
-            Read the Blog ✍️
-          </Link>
-          <Link
-            className={clsx('button button--lg', styles.heroButton, styles.discordButton)}
-            to="https://discord.gg/g2pFhpEh9G">
-            Join Discord 💬
-          </Link>
+          <Heading as="h1" className={styles.h1}>
+            Your apps and your team’s tools, on servers you own.
+          </Heading>
+          <p className={styles.heroLede}>
+            LaraKube CLI provisions a hardened server on DigitalOcean, Hetzner, Google Cloud or AWS, deploys your apps
+            to it, and installs {toolCount} self-hosted tools with one command each. It writes plain Kubernetes manifests
+            into your repo, so nothing is locked in.
+          </p>
+          <CopyInstall />
+          <div className={styles.heroActions}>
+            <Link className={clsx(styles.button, styles.buttonPrimary)} to="/docs">
+              <Icon name="book" size={18} />
+              Read the docs
+            </Link>
+            <Link className={clsx(styles.button, styles.buttonGhost)} to="/docs/onboarding/first-app">
+              <Icon name="rocket" size={18} />
+              Deploy your first app
+            </Link>
+          </div>
+        </div>
+
+        <div
+          className={styles.terminal}
+          role="img"
+          aria-label="Example session: create a hardened server, add single sign-on, deploy the app, then list the five tools now running on it.">
+          <div className={styles.terminalBar} aria-hidden="true">
+            <span /><span /><span />
+            <em>~/acme</em>
+          </div>
+          <div className={styles.termBody} aria-hidden="true">
+            {HERO_SESSION.map((line, i) => (
+              <div key={i} className={styles.termLine} style={{ '--i': i } as React.CSSProperties}>
+                {line.kind === 'command' && (<><span className={styles.prompt}>$ </span><span className={styles.termCommand}>{line.text}</span></>)}
+                {line.kind === 'output' && <span className={styles.termOutput}>{line.text}</span>}
+                {line.kind === 'table' && <TermTable rows={line.rows} />}
+                {line.kind === 'note' && <span className={styles.termNote}><span className={styles.termOk}>●</span>{line.text.slice(1)}</span>}
+              </div>
+            ))}
+            <div className={styles.termLine} style={{ '--i': HERO_SESSION.length } as React.CSSProperties}>
+              <span className={styles.prompt}>$ </span><span className={styles.cursor} />
+            </div>
+          </div>
         </div>
       </div>
     </header>
   );
 }
 
-function TypingTerminal() {
-  const fullText = 'curl -fsSL https://cli.larakube.app/install.sh | bash';
-  const [displayText, setDisplayText] = useState('');
-  const [copied, setCopied] = useState(false);
-
-  useEffect(() => {
-    let timeoutId: ReturnType<typeof setTimeout>;
-    let index = 0;
-
-    const runAnimation = () => {
-      if (index <= fullText.length) {
-        setDisplayText(fullText.substring(0, index));
-        index++;
-        timeoutId = setTimeout(runAnimation, 50);
-      } else {
-        // Wait 10 seconds after finished typing, then reset and repeat
-        timeoutId = setTimeout(() => {
-          index = 0;
-          runAnimation();
-        }, 10000);
-      }
-    };
-
-    runAnimation();
-    return () => clearTimeout(timeoutId);
-  }, []);
-
-  const handleCopy = () => {
-    navigator.clipboard.writeText(fullText);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
-
+function Steps() {
   return (
-    <div 
-      className={clsx(styles.naturalTerminal, copied && styles.terminalCopied)} 
-      onClick={handleCopy}
-      title="Click to copy command"
-    >
-      <div className={styles.terminalHeader}>
-        <div className={styles.terminalButtons}>
-          <span className={styles.dot} style={{ background: '#ff5f56' }}></span>
-          <span className={styles.dot} style={{ background: '#ffbd2e' }}></span>
-          <span className={styles.dot} style={{ background: '#27c93f' }}></span>
-        </div>
-        <div className={styles.terminalTitle}>📁 larakube — install</div>
-        {copied && <div className={styles.copiedIndicator}>Copied! ✨</div>}
+    <section className={clsx(styles.section, styles.paper)}>
+      <div className={styles.container}>
+        <SectionHeading id="how-it-works" title="From a laptop to production in four commands">
+          The same blueprint runs on your machine and on your server, so what you test locally is what you deploy.
+        </SectionHeading>
+        <ol className={styles.steps}>
+          {STEPS.map((step, i) => (
+            <li key={step.title}>
+              <Link to={step.to} className={styles.step}>
+                <div className={styles.stepTop}>
+                  <span className={styles.badge}><Icon name={step.icon} size={22} /></span>
+                  <span className={styles.stepNumber}>{i + 1}</span>
+                </div>
+                <Heading as="h3" className={styles.h3}>{step.title}</Heading>
+                <p>{step.body}</p>
+                <code className={styles.chip}>{step.command}</code>
+              </Link>
+            </li>
+          ))}
+        </ol>
       </div>
-      <div className={styles.terminalBody}>
-        <div className={styles.terminalContent}>
-          <span className={styles.terminalTypewriter}>
-            {displayText}
-            <span className={styles.terminalCursor}></span>
-          </span>
-        </div>
-      </div>
-    </div>
+    </section>
   );
 }
 
-function TechItem({ name, icon }: { name: string, icon: string }) {
-  const isEmoji = !icon.startsWith('http') && !icon.includes('.');
+function Tools() {
   return (
-    <li className={styles.techItem}>
-      <span className={styles.techIcon}>
-        {isEmoji ? (
-          <span style={{fontSize: '1.2rem'}}>{icon}</span>
-        ) : (
-          <img src={icon} alt={`${name} logo`} />
-        )}
-      </span>
-      {name}
+    <section className={clsx(styles.section, styles.surface)}>
+      <div className={styles.container}>
+        <SectionHeading id="cluster-tools" title={`${toolCount} tools your team would otherwise rent per seat`}>
+          Each one is a mature open-source product. One command installs it with single sign-on, a certificate, DNS
+          and backups already wired in.
+        </SectionHeading>
+        <div className={styles.toolGroups}>
+          {toolGroups.map((group) => (
+            <div key={group.name} className={styles.toolGroup}>
+              <Heading as="h3" className={styles.h3}>{group.name}</Heading>
+              <p className={styles.groupSummary}>{group.summary}</p>
+              <ul>
+                {group.tools.map((tool) => (
+                  <li key={tool.command} className={styles.tool}>
+                    <span className={clsx(styles.badge, styles.badgeSmall)}><Icon name={tool.icon} size={18} /></span>
+                    <span>
+                      <strong>{tool.name}</strong>
+                      <small>{tool.product}</small>
+                    </span>
+                    <code className={styles.toolCommand}>{tool.command}</code>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <p className={styles.toolNote}>
+          <Icon name="terminal" size={18} />
+          <span>Every tool follows one shape: <code>larakube &lt;tool&gt;:init &lt;environment&gt;</code>.</span>
+          <Link to="/docs/architecture/cluster-tools-and-your-apps">How Cluster Tools work</Link>
+        </p>
+        <div className={styles.brands}>
+          <p className={styles.brandsLabel}>Built on open-source projects you may already know</p>
+          <ul className={styles.brandList}>
+            {brands.map((brand) => (
+              <li key={brand.slug}>
+                <svg viewBox="0 0 24 24" width={20} height={20} fill="currentColor" aria-hidden="true" focusable="false">
+                  <path d={brand.path} />
+                </svg>
+                {brand.name}
+              </li>
+            ))}
+            <li className={styles.brandMore}>and {toolCount - brands.length} more</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function FrameworkChip({ framework, muted }: { framework: Framework; muted?: boolean }) {
+  const light = useBaseUrl(framework.icon);
+  const dark = useBaseUrl(framework.darkIcon ?? framework.icon);
+
+  return (
+    <li>
+      <Link to={framework.to} className={clsx(styles.framework, muted && styles.frameworkMuted)}>
+        <ThemedImage sources={{ light, dark }} alt="" width={24} height={24} />
+        {framework.name}
+      </Link>
     </li>
   );
 }
 
+/** Any logo file, drawn as a single-colour silhouette so every driver matches. */
+function DriverLogo({ driver }: { driver: Driver }) {
+  const url = useBaseUrl(driver.logo ?? '/');
+
+  if (!driver.logo) {
+    return <Icon name="database" size={18} className={styles.driverFallback} />;
+  }
+
+  return <span className={styles.driverLogo} style={{ '--logo': `url("${url}")` } as React.CSSProperties} aria-hidden="true" />;
+}
+
+function Frameworks() {
+  return (
+    <section className={clsx(styles.section, styles.paper)}>
+      <div className={styles.container}>
+        <SectionHeading id="your-apps" title="Your own apps run beside them">
+          Laravel is where LaraKube CLI started. {deployableFrameworks.length} frameworks deploy all the way to
+          production today, and {scaffoldFrameworks.length} more can be scaffolded.
+        </SectionHeading>
+        <div className={styles.frameworkRow}>
+          <Heading as="h3" className={styles.rowLabel}>Deploys to production</Heading>
+          <ul className={styles.frameworks}>
+            {deployableFrameworks.map((f) => <FrameworkChip key={f.name} framework={f} />)}
+          </ul>
+        </div>
+        <div className={styles.frameworkRow}>
+          <Heading as="h3" className={styles.rowLabel}>Scaffolds today, deployment in progress</Heading>
+          <ul className={styles.frameworks}>
+            {scaffoldFrameworks.map((f) => <FrameworkChip key={f.name} framework={f} muted />)}
+          </ul>
+        </div>
+        <div className={styles.drivers}>
+          <p className={styles.driversLede}>
+            Each app gets its own database, cache, search and object storage, on your laptop and in production.
+          </p>
+          <div className={styles.driverGroups}>
+            {driverGroups.map((group) => (
+              <div key={group.name}>
+                <Heading as="h3" className={styles.rowLabel}>
+                  {group.name}
+                  {group.note && <span className={styles.driverNote}> · {group.note}</span>}
+                </Heading>
+                <ul className={styles.driverList}>
+                  {group.drivers.map((driver) => (
+                    <li key={driver.name}>
+                      <DriverLogo driver={driver} />
+                      {driver.name}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <p className={styles.driversFoot}>
+            Supported drivers vary by framework. <Link to="/docs/databases/overview">Databases and services</Link>
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function CloudLogo({ logo, darkLogo }: { logo: string; darkLogo?: string }) {
+  const light = useBaseUrl(logo);
+  const dark = useBaseUrl(darkLogo ?? logo);
+
+  return <ThemedImage sources={{ light, dark }} alt="" width={18} height={18} />;
+}
+
+function Clouds() {
+  return (
+    <section className={clsx(styles.section, styles.surface)}>
+      <div className={styles.container}>
+        <SectionHeading id="clouds" title="Pick a cloud. Start with one server.">
+          A single hardened server runs everything above. When you outgrow it, move to managed Kubernetes with the
+          same blueprint.
+        </SectionHeading>
+        <div className={styles.tableWrap}>
+          <table className={styles.cloudTable}>
+            <thead>
+              <tr>
+                <th scope="col">Provider</th>
+                <th scope="col">Single server (k3s)</th>
+                <th scope="col">Managed Kubernetes</th>
+              </tr>
+            </thead>
+            <tbody>
+              {clouds.map((cloud) => (
+                <tr key={cloud.name}>
+                  <th scope="row">
+                    <span className={clsx(styles.badge, styles.badgeTiny)}>
+                      {cloud.logo ? <CloudLogo logo={cloud.logo} darkLogo={cloud.darkLogo} /> : <Icon name="server" size={16} />}
+                    </span>
+                    {cloud.name}
+                  </th>
+                  <td>{cloud.server}</td>
+                  <td>{cloud.managed === '—' ? <span className={styles.none}>Not offered</span> : cloud.managed}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className={styles.sectionLink}>
+          <Link to="/docs/deployment/cloud-create">Provisioning with cloud:create</Link>
+        </p>
+      </div>
+    </section>
+  );
+}
+
+function BuiltIn() {
+  return (
+    <section className={clsx(styles.section, styles.paper, styles.dark)}>
+      <div className={styles.container}>
+        <SectionHeading id="built-in" title="The parts people forget until 2 a.m.">
+          Security, certificates, backups and access control come with the server, not as a weekend project later.
+        </SectionHeading>
+        <ul className={styles.capabilities}>
+          {builtIn.map((cap) => (
+            <li key={cap.command} className={styles.capability}>
+              <span className={styles.badge}><Icon name={cap.icon} size={22} /></span>
+              <div>
+                <Heading as="h3" className={styles.h3}>{cap.title}</Heading>
+                <p>{cap.body}</p>
+                <code className={styles.chip}>{cap.command}</code>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p className={styles.sectionLink}>
+          <Link to="/docs/security/overview">Read the security overview</Link>
+        </p>
+      </div>
+    </section>
+  );
+}
+
+function GetStarted() {
+  return (
+    <section className={clsx(styles.section, styles.surface, styles.cta)}>
+      <div className={clsx(styles.container, styles.ctaInner)}>
+        <span className={clsx(styles.badge, styles.badgeLarge)}><Icon name="terminal" size={32} /></span>
+        <Heading as="h2" id="get-started" className={styles.h2}>Install it and ship something today</Heading>
+        <p className={styles.lede}>Free, open source, and runs on macOS, Linux and Windows through WSL.</p>
+        <CopyInstall className={styles.installCentered} />
+        <ul className={styles.ctaLinks}>
+          <li><Link to={GITHUB}><Icon name="github" size={18} />Star on GitHub</Link></li>
+          <li><Link to={SPONSOR}><Icon name="heart" size={18} />Sponsor the project</Link></li>
+          <li><Link to={DISCORD}><Icon name="chat" size={18} />Join the Discord</Link></li>
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 export default function Home(): React.JSX.Element {
-  const {siteConfig} = useDocusaurusContext();
-
-  const si = (name: string) => `https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/${name}.svg`;
-
   return (
     <Layout
-      title="Industrial-Strength Kubernetes Orchestrator for Laravel"
-      description="Deploy Laravel to Kubernetes with zero host dependencies. AI-native orchestration, professional-grade stability, and industrial-strength automation.">
-      <HomepageHeader />
-      
-      <main>
-        {/* Free / Open / Yours + Core Pillars (merged) */}
-        <section id="open-and-yours" className={styles.section}>
-          <div className="container">
-            <div className={styles.textCenter}>
-              <span className={styles.techLabel}>No Catch</span>
-              <div className={clsx(styles.headingWrapper, styles.headingWrapperCentered)}>
-                <Heading as="h2" style={{fontSize: '3.5rem'}}>Free, open, and entirely yours</Heading>
-                <AnchorLink id="open-and-yours" title="Direct link to this section" />
-              </div>
-              <p style={{fontSize: '1.4rem', opacity: 0.8, marginBottom: '2rem'}}>
-                A generator you run on infrastructure you own — not a platform you rent.
-              </p>
-            </div>
-
-            <div className={styles.schematicGrid}>
-              <div className={styles.schematicNode}>
-                <div className={styles.schematicHex}>
-                  <span className={styles.hexEmoji}>🆓</span>
-                </div>
-                <Heading as="h3">Free &amp; Open Source</Heading>
-                <p>
-                  100% free and <Link to="https://github.com/luchavez-technologies/larakube-cli">open source on GitHub</Link>.
-                  No subscription, no per-seat pricing, no usage fees, no hidden costs—the CLI is the whole product.
-                </p>
-              </div>
-
-              <div className={styles.schematicNode}>
-                <div className={styles.schematicHex}>
-                  <span className={styles.hexEmoji}>📄</span>
-                </div>
-                <Heading as="h3">A Generator, Not a Lock-In</Heading>
-                <p>
-                  It writes standard Kubernetes manifests and Dockerfiles into <em>your</em> repo. The output is plain
-                  YAML and Docker that runs <b>with or without</b> LaraKube—nothing phones home, and nothing runs in
-                  your cluster on our behalf.
-                </p>
-              </div>
-
-              <div className={styles.schematicNode}>
-                <div className={styles.schematicHex}>
-                  <span className={styles.hexEmoji}>🔑</span>
-                </div>
-                <Heading as="h3">You Own Everything</Heading>
-                <p>
-                  Deploy to your own cloud account, your servers, your data—you pay the provider directly. There's no
-                  LaraKube platform in the middle, and nothing to migrate off if you walk away.
-                </p>
-              </div>
-
-              <div className={styles.schematicNode}>
-                <div className={styles.schematicHex}>
-                  <span className={styles.hexEmoji}>🚀</span>
-                </div>
-                <Heading as="h3">Standalone Engine</Heading>
-                <p>
-                  A self-contained binary with its own embedded PHP runtime—zero
-                  dependencies on your host machine, just pure orchestration.
-                </p>
-              </div>
-
-              <div className={styles.schematicNode}>
-                <div className={styles.schematicHex}>
-                  <span className={styles.hexEmoji}>💾</span>
-                </div>
-                <Heading as="h3">Shared Storage</Heading>
-                <p>
-                  True Workload Parity with shared volumes across Web, Worker, and
-                  Scheduler pods—synchronized state, zero friction.
-                </p>
-              </div>
-
-              <div className={styles.schematicNode}>
-                <div className={styles.schematicHex}>
-                  <span className={styles.hexEmoji}>🔌</span>
-                </div>
-                <Heading as="h3">Proxy-First Workflow</Heading>
-                <p>
-                  Run <code className={styles.inlineCode}>artisan</code>, <code className={styles.inlineCode}>composer</code>, and <code className={styles.inlineCode}>npm</code> straight
-                  through the CLI—commands run inside the cluster as if they were local.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* AI-Native Showcase */}
-        <section id="ai-native" className={styles.section}>
-          <div className="container">
-            <div className="row align-items-center">
-              <div className="col col--6">
-                <span className={styles.techLabel}>Model Context Protocol</span>
-                <div className={styles.headingWrapper}>
-                  <Heading as="h2" style={{fontSize: '3.5rem'}}>Dual-MCP Intelligence</Heading>
-                  <AnchorLink id="ai-native" title="Direct link to this section" />
-                </div>
-                <p style={{fontSize: '1.3rem', opacity: 0.8, lineHeight: '1.8', marginBottom: '3rem'}}>
-                  LaraKube is the first AI-native orchestrator. We've built <b>MCP</b> directly into the ecosystem, providing your AI agents with professional-grade tools to manage your entire Kubernetes fleet.
-                </p>
-                
-                <div className={styles.mcpComparison} style={{marginTop: '2rem'}}>
-                  <div style={{marginBottom: '2rem'}}>
-                    <Heading as="h4" style={{color: 'var(--ifm-color-primary)', display: 'flex', alignItems: 'center', gap: '0.5rem'}}>
-                      🛠️ The Local Mechanic (CLI)
-                    </Heading>
-                    <p style={{fontSize: '1.1rem', opacity: 0.8, marginLeft: '1.8rem'}}>
-                      Your <b>Hands</b>. Project-scoped tools for surgical code edits, blueprint patching, and orchestration execution directly on your local machine.
-                    </p>
-                  </div>
-                  <div>
-                    <Heading as="h4" style={{color: 'var(--ifm-color-primary)', display: 'flex', alignItems: 'center', gap: '0.5rem'}}>
-                      🧠 The Master Architect (Console)
-                    </Heading>
-                    <p style={{fontSize: '1.1rem', opacity: 0.8, marginLeft: '1.8rem'}}>
-                      Your <b>Eyes</b>. Cluster-wide observability providing real-time fleet health, diagnostic logs, and historical context for intelligent root-cause analysis.
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div className="col col--6">
-                <div className={styles.desktopOnly}>
-                  <GeminiTerminal />
-                </div>
-                <div className={styles.mobileOnly}>
-                  <img src={useBaseUrl('/larakube-mcp.png')} className={styles.showcaseImage} alt="LaraKube CLI MCP" />
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Scaling Roadmap */}
-        <section id="scaling-roadmap" className={styles.section}>
-          <div className="container">
-            <div className={styles.textCenter}>
-              <span className={styles.techLabel}>Scale Journey</span>
-              <div className={clsx(styles.headingWrapper, styles.headingWrapperCentered)}>
-                <Heading as="h2" style={{fontSize: '3.5rem'}}>The Scaling Roadmap</Heading>
-                <AnchorLink id="scaling-roadmap" title="Direct link to this section" />
-              </div>
-              <p style={{fontSize: '1.4rem', opacity: 0.8}}>Same Blueprint, Different Scale. From your laptop to global infrastructure.</p>
-            </div>
-
-            <GraduationPath />
-          </div>
-        </section>
-
-        {/* Laravel Ecosystem Grid */}
-        <section id="ecosystem" className={clsx(styles.section, styles.sectionDark)}>
-          <div className="container">
-            <div className={styles.textCenter}>
-              <div className={clsx(styles.headingWrapper, styles.headingWrapperCentered)}>
-                <Heading as="h2" style={{fontSize: '3.5rem'}}>🐘 Hardened for the Ecosystem</Heading>
-                <AnchorLink id="ecosystem" title="Direct link to this section" />
-              </div>
-              <p style={{fontSize: '1.4rem', opacity: 0.8, marginBottom: '2rem'}}>Professional-grade manifests for the tools you love.</p>
-            </div>
-
-            <EcosystemCarousel />
-          </div>
-        </section>
-
-        {/* Supported Tech Marquee */}
-        <section id="tech" className={clsx(styles.section, styles.sectionDark)}>
-          <div className="container">
-            <div className={styles.textCenter}>
-              <div className={clsx(styles.headingWrapper, styles.headingWrapperCentered)}>
-                <Heading as="h2" style={{fontSize: '3.5rem'}}>🏗 Supported Architecture</Heading>
-                <AnchorLink id="tech" title="Direct link to this section" />
-              </div>
-              <p style={{fontSize: '1.4rem', opacity: 0.8}}>The professional foundation for your next masterpiece.</p>
-            </div>
-
-            <TechMarquee />
-          </div>
-        </section>
-
-
-        {/* Architecture Designer */}
-        <section id="design-your-masterpiece" className={styles.section}>
-          <div className="container">
-            <div className={styles.textCenter}>
-              <span className={styles.techLabel}>Interactive Blueprinting</span>
-              <div className={clsx(styles.headingWrapper, styles.headingWrapperCentered)}>
-                <Heading as="h2" style={{fontSize: '3.5rem'}}>Design Your Masterpiece</Heading>
-                <AnchorLink id="design-your-masterpiece" title="Direct link to this section" />
-              </div>
-              <p style={{fontSize: '1.4rem', opacity: 0.8}}>Select your components and generate your unique LaraKube command.</p>
-            </div>
-
-            <ArchitectureBuilder />
-          </div>
-        </section>
-
-        {/* Contributions Section */}
-        <section id="contribute" className={styles.contributeSection}>
-          <div className="container">
-            <div className={styles.textCenter}>
-              <span className={styles.techLabel}>Open Source</span>
-              <div className={clsx(styles.headingWrapper, styles.headingWrapperCentered)}>
-                <Heading as="h2" style={{fontSize: '3.5rem'}}>Shape the Future</Heading>
-                <AnchorLink id="contribute" title="Direct link to this section" />
-              </div>
-              <p style={{fontSize: '1.4rem', opacity: 0.8}}><b>LaraKube CLI</b> is built by the community. We'd love for you to be part of it.</p>
-            </div>
-
-            <div className={styles.contributeGrid}>
-              <div className={styles.contributeCard}>
-                <Heading as="h3">📚 Improve the Docs</Heading>
-                <p style={{fontSize: '1.1rem', opacity: 0.7, marginBottom: '2rem'}}>Help us make Kubernetes more accessible. Fix a typo, add a tutorial, or improve our architectural guides.</p>
-                <div className={styles.contributeActions}>
-                  <Link className="button button--primary" href="https://github.com/luchavez-technologies/larakube-docs">Contribute to Docs</Link>
-                </div>
-              </div>
-              <div className={styles.contributeCard}>
-                <Heading as="h3">🛠 Harden the CLI</Heading>
-                <p style={{fontSize: '1.1rem', opacity: 0.7, marginBottom: '2rem'}}>The core engine is written in PHP. Help us add new features, fix bugs, or optimize the orchestration logic.</p>
-                <div className={styles.contributeActions}>
-                  <Link className="button button--primary" href="https://github.com/luchavez-technologies/larakube-cli">Contribute to CLI</Link>
-                </div>
-              </div>
-              <div className={styles.contributeCard}>
-                <Heading as="h3">💬 Join the Conversation</Heading>
-                <p style={{fontSize: '1.1rem', opacity: 0.7, marginBottom: '2rem'}}>Have questions? Want to share your "Masterpiece Blueprints"? Our community is here to help.</p>
-                <div className={styles.contributeActions}>
-                  <Link className={clsx('button', styles.discordButton)} href="https://discord.gg/g2pFhpEh9G">Join Discord</Link>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* The Human behind LaraKube CLI Section */}
-        <section id="maker" className={styles.section}>
-          <div className="container">
-            <div className={styles.architectSection}>
-              <div className={styles.makerContent}>
-                <span className={styles.techLabel}>The Maker</span>
-                <div className={clsx(styles.headingWrapper, styles.headingWrapperCentered)}>
-                  <Heading as="h2" style={{fontSize: '3rem'}}>Built by a developer, for developers</Heading>
-                  <AnchorLink id="maker" title="Direct link to this section" />
-                </div>
-                
-                <p style={{fontSize: '1.25rem', lineHeight: '1.7'}}>
-                  I built <b>LaraKube CLI</b> because, for a long time, Kubernetes felt like a wall I couldn't climb. 
-                  I'm not a Kubernetes expert—I'm a student of it, building the tool I wish I had 
-                  when I first encountered the complexity of cloud-native infrastructure.
-                </p>
-                <p style={{fontSize: '1.25rem', lineHeight: '1.7'}}>
-                  <b>LaraKube CLI</b> is my journey of translating "Expert-Speak" into something we can all use 
-                  to build robust applications. If you're also learning, I hope this tool makes your 
-                  path a little smoother. Let's build something great together.
-                </p>
-
-                <div style={{marginTop: '2rem', marginBottom: '2rem'}}>
-                  <Heading as="h3" style={{margin: 0}}>James Carlo Luchavez</Heading>
-                  <p className={styles.makerTitle}>Systems Learner & Builder</p>
-                </div>
-
-                <div className={styles.buttons} style={{justifyContent: 'center', gap: '1rem', flexWrap: 'wrap'}}>
-                  <Link className="button button--primary button--lg" style={{borderRadius: '100px'}} href="https://www.linkedin.com/in/luchaveztech/">Say Hello 👋 on LinkedIn</Link>
-                  <Link className="button button--outline button--primary button--lg" style={{borderRadius: '100px'}} href="https://github.com/sponsors/luchavez-technologies">Sponsor 💖 on GitHub</Link>
-                  <Link className="button button--outline button--primary button--lg" style={{borderRadius: '100px'}} href="https://github.com/luchavez-technologies/larakube-cli">View 🐙 on GitHub</Link>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Final CTA */}
-        <section className={clsx(styles.section, styles.ctaSection)}>
-          <div className="container">
-            <img 
-              src={useBaseUrl('/img/larakube-logo.svg')} 
-              alt="LaraKube CLI Logo" 
-              style={{width: '120px', marginBottom: '3rem', filter: 'drop-shadow(0 0 30px var(--larakube-glow))'}} 
-            />
-            <Heading as="h2" style={{fontSize: '4rem', marginBottom: '1rem'}}>Ready to Orchestrate?</Heading>
-            <p style={{fontSize: '1.6rem', opacity: '0.5', marginBottom: '4rem'}}>The future of professional Laravel development is here.</p>
-            <TypingTerminal />
-          </div>
-        </section>
-      </main>
+      title="Your apps and your team's tools, on servers you own"
+      description={`LaraKube CLI provisions a hardened server on DigitalOcean, Hetzner, Google Cloud or AWS, deploys your apps, and installs ${toolCount} self-hosted tools with one command each. Free and open source.`}>
+      <Head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap"
+        />
+      </Head>
+      <div className={styles.landing}>
+        <Hero />
+        <main>
+          <Steps />
+          <Tools />
+          <Frameworks />
+          <Clouds />
+          <BuiltIn />
+          <GetStarted />
+        </main>
+      </div>
     </Layout>
   );
 }

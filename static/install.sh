@@ -5,7 +5,25 @@
 
 set -e
 
-echo "🚀 LaraKube Installer starting..."
+# Channel: stable (default) or canary — the tip of develop, republished under a
+# single "canary" release tag on every push. Set either way:
+#   curl -fsSL https://cli.larakube.app/install.sh | bash -s -- --canary
+#   curl -fsSL https://cli.larakube.app/install.sh | LARAKUBE_CHANNEL=canary bash
+CHANNEL="${LARAKUBE_CHANNEL:-stable}"
+for arg in "$@"; do
+    case "$arg" in
+        --canary) CHANNEL="canary" ;;
+        --stable) CHANNEL="stable" ;;
+        *) echo "❌ Error: unknown option '$arg' (expected --canary or --stable)"; exit 1 ;;
+    esac
+done
+
+if [ "$CHANNEL" == "canary" ]; then
+    echo "🚀 LaraKube Installer starting (canary channel)..."
+    echo "⚠️  Canary is the tip of develop and may be broken. Use --stable for releases."
+else
+    echo "🚀 LaraKube Installer starting..."
+fi
 
 # 1. Detect OS and Architecture
 OS=$(uname -s | tr '[:upper:]' '[:lower:]')
@@ -41,22 +59,32 @@ if command -v larakube &> /dev/null; then
 fi
 
 BINARY_NAME="larakube-$OS-$ARCH"
-LATEST_RELEASE_URL="https://github.com/luchavez-technologies/larakube-cli/releases/latest/download/$BINARY_NAME"
+REPO="https://github.com/luchavez-technologies/larakube-cli/releases"
+if [ "$CHANNEL" == "canary" ]; then
+    RELEASE_URL="$REPO/download/canary/$BINARY_NAME"
+else
+    RELEASE_URL="$REPO/latest/download/$BINARY_NAME"
+fi
 
 # 3. Download LaraKube Standalone CLI
 echo "📦 Downloading standalone LaraKube CLI for $OS ($ARCH)..."
-HTTP_STATUS=$(curl -sL -w "%{http_code}" -o /tmp/larakube "$LATEST_RELEASE_URL")
+# A fixed /tmp path lets any other local user pre-create a symlink there and
+# have the `sudo mv` below follow it. mktemp picks an unpredictable name in a
+# directory only this user can traverse.
+TMP_DIR=$(mktemp -d)
+trap 'rm -rf "$TMP_DIR"' EXIT
+TMP_BINARY="$TMP_DIR/larakube"
+HTTP_STATUS=$(curl -sL -w "%{http_code}" -o "$TMP_BINARY" "$RELEASE_URL")
 
 if [ "$HTTP_STATUS" -ne 200 ]; then
     echo "❌ Error: Download failed with status $HTTP_STATUS"
-    echo "URL: $LATEST_RELEASE_URL"
+    echo "URL: $RELEASE_URL"
     exit 1
 fi
 
 # 4. Global Installation
 echo "🚚 Installing LaraKube to /usr/local/bin/larakube (requires sudo)..."
-sudo mv /tmp/larakube /usr/local/bin/larakube
-sudo chmod +x /usr/local/bin/larakube
+sudo install -m 0755 "$TMP_BINARY" /usr/local/bin/larakube
 
 # 5. Global Configuration Initialization
 echo "⚙️ Initializing global configuration..."

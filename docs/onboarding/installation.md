@@ -16,6 +16,33 @@ curl -fsSL https://cli.larakube.app/install.sh | bash
 
 > 🔐 **Note:** The installer will ask for your `sudo` password to move the binary into your global `/usr/local/bin` directory.
 
+### Installing a canary build
+
+Canary is the tip of `develop`, republished on every push. Use it when you need
+a fix or feature that has not reached a tagged release yet — it is unstable by
+definition and may be broken.
+
+```bash
+curl -fsSL https://cli.larakube.app/install.sh | bash -s -- --canary
+```
+
+This is the path to use on **WSL and Linux**, where Homebrew is not available.
+On macOS you can use Homebrew instead:
+
+```bash
+brew install luchavez-technologies/larakube/larakube-canary
+```
+
+Once installed, move between channels at any time:
+
+```bash
+larakube update            # latest stable release
+larakube update --canary   # latest canary build
+```
+
+A Homebrew-managed install updates through `brew` instead, and `larakube update`
+will say so rather than replacing the binary behind Homebrew's back.
+
 ---
 
 ## 🔌 AI & MCP Configuration

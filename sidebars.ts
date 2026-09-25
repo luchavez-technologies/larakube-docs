@@ -32,6 +32,7 @@ const sidebars: SidebarsConfig = {
       label: 'Getting Started',
       items: [
         'onboarding/installation',
+        'onboarding/cluster-tools-only',
         {
           type: 'category',
           label: 'Operating Systems',

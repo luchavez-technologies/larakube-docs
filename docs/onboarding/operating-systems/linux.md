@@ -1,11 +1,11 @@
 ---
 sidebar_position: 3
 title: Linux
-description: How to run LaraKube on Linux using native k3s.
+description: How to run LaraKube CLI on Linux using native k3s.
 ---
 # 🐧 Linux
 
-On Linux, LaraKube runs k3s as a native system service — no VM, no translation layer, just Kubernetes running directly on your machine.
+On Linux, LaraKube CLI runs k3s as a native system service — no VM, no translation layer, just Kubernetes running directly on your machine.
 
 ## 🛠 Prerequisites
 
@@ -24,7 +24,15 @@ curl -fsSL https://cli.larakube.app/install.sh | bash
 larakube setup
 ```
 
-This installs Docker Engine (if needed), sets up a k3s cluster, and optionally installs k9s for browsing the cluster.
+`setup` first asks what this machine is for. Choose **Local development** for the
+above: it installs a container runtime if needed, sets up a k3s cluster, and
+offers `kubectl`, k9s and the other developer CLI tools.
+
+:::tip Only here for the Cluster Tools?
+Choose **Cluster Tools and remote clusters** instead — no container runtime, no
+local k3s, just `kubectl` and OpenTofu. See
+[Cluster Tools Without a Dev Setup](/docs/onboarding/cluster-tools-only).
+:::
 
 ### 3. Trust SSL
 ```bash

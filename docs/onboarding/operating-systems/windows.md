@@ -1,7 +1,7 @@
 ---
 sidebar_position: 2
 title: Windows
-description: How to run LaraKube on Windows using WSL2 and k3s.
+description: How to run LaraKube CLI on Windows using WSL2 and k3s.
 ---
 # 🪟 Windows (WSL2)
 
@@ -15,6 +15,12 @@ We do not support running LaraKube CLI directly in PowerShell or CMD. You will e
 
 1. **WSL2 (Ubuntu Recommended)**: Install via `wsl --install`, or install **Ubuntu from the Microsoft Store** — this tends to cause fewer headaches than the distro `wsl --install` provisions by default.
 2. That's it — `larakube setup` handles Docker Engine and the cluster for you.
+
+:::tip Only here for the Cluster Tools?
+Self-hosting chat, a wiki or single sign-on needs no container runtime at all —
+pick **Cluster Tools and remote clusters** when `larakube setup` asks. See
+[Cluster Tools Without a Dev Setup](/docs/onboarding/cluster-tools-only).
+:::
 
 :::tip Already using Docker Desktop?
 You don't need to uninstall it — but we recommend **quitting Docker Desktop** (right-click its tray icon → Quit) before running `larakube setup`, so a native Docker Engine can be installed inside WSL2 instead of relying on Docker Desktop's integration.
@@ -65,7 +71,7 @@ larakube up
 
 ## 📐 Why WSL2 + k3s?
 
-LaraKube's local development model mounts your project directory directly into the running pods so code changes are reflected instantly without rebuilding images. For this to work, the Kubernetes node must share the same filesystem as your terminal session.
+LaraKube CLI's local development model mounts your project directory directly into the running pods so code changes are reflected instantly without rebuilding images. For this to work, the Kubernetes node must share the same filesystem as your terminal session.
 
 k3s running inside WSL2 satisfies this — it IS your WSL2 environment. Docker Engine installed directly in WSL2 runs in the same environment too, so both k3s and `docker build` share your project files at their real paths.
 

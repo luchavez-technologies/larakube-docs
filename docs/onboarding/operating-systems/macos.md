@@ -1,20 +1,36 @@
 ---
 sidebar_position: 1
 title: macOS
-description: How to run LaraKube on macOS using OrbStack or Docker Desktop.
+description: How to run LaraKube CLI on macOS, for local development with OrbStack or for Cluster Tools alone.
 ---
 # 🍎 macOS
 
-LaraKube CLI is a first-class citizen on macOS. For the most stable and high-performance experience, we recommend using **OrbStack**.
-
-:::warning `larakube setup` does not run on macOS
-`larakube setup` and native k3s require a Linux kernel. On macOS, Kubernetes runs inside a Linux VM managed by OrbStack or Docker Desktop — use their built-in Kubernetes instead.
-:::
+LaraKube CLI is a first-class citizen on macOS. What you need to install depends
+entirely on what you plan to do with it, and `larakube setup` asks which it is.
 
 ## 🛠 Prerequisites
 
-1. **OrbStack** (Recommended) or **Docker Desktop**: The engine that will run your containers and Kubernetes nodes.
-2. **Homebrew**: For managing local dependencies.
+### If you only want Cluster Tools
+
+Self-hosting chat, a wiki, single sign-on or any other Cluster Tool needs **no
+container runtime at all** — those are installed with `kubectl` against a cluster,
+and nothing is built on your Mac. `larakube setup` installs `kubectl` for you.
+
+See [Cluster Tools Without a Dev Setup](/docs/onboarding/cluster-tools-only), and
+skip the rest of this page.
+
+### If you want to build and deploy your own apps
+
+1. **OrbStack** (recommended) or **Docker Desktop** — the engine that runs your
+   containers and Kubernetes nodes.
+2. **Homebrew** — optional, but the smoothest way to manage local dependencies.
+
+:::warning `larakube setup` does not install a cluster on macOS
+Native k3s needs a Linux kernel. On macOS, Kubernetes runs inside a Linux VM
+managed by OrbStack or Docker Desktop — enable their built-in Kubernetes instead.
+`larakube setup` still runs, and still installs `kubectl`, Traefik and your
+developer CLI tools; it just won't provide the runtime or the cluster itself.
+:::
 
 ## 🚀 Setup Instructions
 
@@ -55,19 +71,28 @@ curl -fsSL https://cli.larakube.app/install.sh | bash
 
 ### 2. Enable Kubernetes
 
-LaraKube needs a Kubernetes cluster running locally. Enable the built-in one from your container engine:
+LaraKube CLI needs a Kubernetes cluster running locally. Enable the built-in one from your container engine:
 
 - **OrbStack**: Settings → Kubernetes → toggle **On**
 - **Docker Desktop**: Settings → Kubernetes → check **Enable Kubernetes**
 
-LaraKube automatically detects these contexts.
+LaraKube CLI automatically detects these contexts.
 
-### 3. Trust SSL
+### 3. Set up this machine
+```bash
+larakube setup
+```
+
+Choose **Local development**. With a runtime already running, that is the default
+answer. It installs `kubectl`, deploys Traefik, configures wildcard DNS through
+dnsmasq, and offers the developer CLI tools.
+
+### 4. Trust SSL
 ```bash
 larakube trust
 ```
 
-### 4. Create and start your first app
+### 5. Create and start your first app
 ```bash
 larakube new my-app
 cd my-app
@@ -76,4 +101,4 @@ larakube up
 
 ## 📐 Why OrbStack?
 
-OrbStack runs a Linux VM with built-in Kubernetes that starts in seconds, uses less memory than Docker Desktop, and mounts your Mac filesystem into the VM with near-native performance. LaraKube uses Kustomize patches specifically tuned for macOS to resolve common volume permission issues in `storage/` and `bootstrap/cache/`.
+OrbStack runs a Linux VM with built-in Kubernetes that starts in seconds, uses less memory than Docker Desktop, and mounts your Mac filesystem into the VM with near-native performance. LaraKube CLI uses Kustomize patches specifically tuned for macOS to resolve common volume permission issues in `storage/` and `bootstrap/cache/`.

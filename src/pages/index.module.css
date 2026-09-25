@@ -243,6 +243,16 @@
   margin-inline: auto;
 }
 
+/* The canary command is the quieter twin of the stable one, never the headline. */
+.installGhost {
+  background: none;
+  border-style: dashed;
+}
+
+.installGhost code {
+  color: var(--lk-soft);
+}
+
 /* ---------- Hero ---------- */
 
 .hero {
@@ -908,6 +918,41 @@
 
 .ctaInner .h2 {
   max-width: none;
+}
+
+.canary {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 660px;
+  margin-top: 8px;
+  padding-top: 28px;
+  border-top: 1px solid var(--lk-line);
+}
+
+.canaryNote {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  color: var(--lk-soft);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.canaryNote svg {
+  flex: none;
+  margin-top: 3px;
+}
+
+.canaryNote code {
+  font-family: var(--lk-mono);
+  font-size: 0.875em;
+  background: none;
+  border: 0;
+  padding: 0;
 }
 
 .ctaLinks {

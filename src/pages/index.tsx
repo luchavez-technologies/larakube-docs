@@ -20,6 +20,7 @@ import {
   clouds,
   builtIn,
   installCommand,
+  canaryInstallCommand,
   type Framework,
   type Driver,
 } from '../components/Landing/data';
@@ -83,11 +84,11 @@ const STEPS: { icon: IconName; title: string; body: string; command: string; to:
   { icon: 'rocket', title: 'Ship it', body: 'Build the image, push it and roll it out. CI does the same on every merge.', command: 'cloud:deploy', to: '/docs/deployment/overview' },
 ];
 
-function CopyInstall({ className }: { className?: string }) {
+function CopyInstall({ command = installCommand, className }: { command?: string; className?: string }) {
   const [copied, setCopied] = useState(false);
 
   const copy = () => {
-    navigator.clipboard.writeText(installCommand);
+    navigator.clipboard.writeText(command);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -95,7 +96,7 @@ function CopyInstall({ className }: { className?: string }) {
   return (
     <button type="button" className={clsx(styles.install, className)} onClick={copy}>
       <span className={styles.prompt} aria-hidden="true">$</span>
-      <code>{installCommand}</code>
+      <code>{command}</code>
       <span className={styles.installAction}>
         <Icon name={copied ? 'check' : 'copy'} size={18} />
         <span className={styles.srOnly}>{copied ? 'Copied' : 'Copy install command'}</span>
@@ -410,6 +411,17 @@ function GetStarted() {
         <Heading as="h2" id="get-started" className={styles.h2}>Install it and ship something today</Heading>
         <p className={styles.lede}>Free, open source, and runs on macOS, Linux and Windows through WSL.</p>
         <CopyInstall className={styles.installCentered} />
+        <div className={styles.canary}>
+          <p className={styles.canaryNote}>
+            <Icon name="bug" size={18} />
+            <span>
+              <strong>Help test what ships next.</strong> The canary channel is the tip of <code>develop</code>,
+              rebuilt on every push. It replaces your stable install, so keep it for a spare machine or a project you
+              can afford to break — then <Link to={`${GITHUB}/issues`}>tell us what broke</Link>.
+            </span>
+          </p>
+          <CopyInstall command={canaryInstallCommand} className={clsx(styles.installCentered, styles.installGhost)} />
+        </div>
         <ul className={styles.ctaLinks}>
           <li><Link to={GITHUB}><Icon name="github" size={18} />Star on GitHub</Link></li>
           <li><Link to={SPONSOR}><Icon name="heart" size={18} />Sponsor the project</Link></li>

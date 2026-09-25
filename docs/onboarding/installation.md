@@ -26,8 +26,14 @@ definition and may be broken.
 curl -fsSL https://cli.larakube.app/install.sh | bash -s -- --canary
 ```
 
+The installer puts canary at `/usr/local/bin/larakube`, **replacing** a stable
+build already installed there. That is deliberate — `--canary` is an explicit
+choice — but it means `larakube` is the canary from then on, until you switch
+back with `larakube update` or re-run the installer with `--stable`.
+
 This is the path to use on **WSL and Linux**, where Homebrew is not available.
-On macOS you can use Homebrew instead:
+On macOS you can use Homebrew instead, which installs canary **side by side**
+with stable as a separate `larakube-canary` command:
 
 ```bash
 brew install luchavez-technologies/larakube/larakube-canary

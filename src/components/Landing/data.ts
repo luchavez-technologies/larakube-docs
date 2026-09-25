@@ -172,3 +172,6 @@ export const builtIn: Capability[] = [
 ];
 
 export const installCommand = 'curl -fsSL https://cli.larakube.app/install.sh | bash';
+
+/** Same installer, canary channel — it replaces the stable binary rather than sitting beside it. */
+export const canaryInstallCommand = 'curl -fsSL https://cli.larakube.app/install.sh | bash -s -- --canary';

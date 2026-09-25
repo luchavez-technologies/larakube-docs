@@ -21,6 +21,7 @@ done
 if [ "$CHANNEL" == "canary" ]; then
     echo "🚀 LaraKube Installer starting (canary channel)..."
     echo "⚠️  Canary is the tip of develop and may be broken. Use --stable for releases."
+    echo "   It installs as 'larakube', replacing any stable build already on this machine."
 else
     echo "🚀 LaraKube Installer starting..."
 fi
@@ -84,6 +85,12 @@ fi
 
 # 4. Global Installation
 echo "🚚 Installing LaraKube to /usr/local/bin/larakube (requires sudo)..."
+# A Mac with no Homebrew, or Homebrew under /opt/homebrew, has no
+# /usr/local/bin at all. `install` writes to a temp name in the destination
+# first, so a missing directory surfaces as ENOENT on a random filename
+# ("/usr/local/bin/INS@uTpZsZ: No such file or directory") rather than as
+# anything that names the real cause.
+sudo mkdir -p /usr/local/bin
 sudo install -m 0755 "$TMP_BINARY" /usr/local/bin/larakube
 
 # 5. Global Configuration Initialization

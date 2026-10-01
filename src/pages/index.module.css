@@ -118,6 +118,7 @@
 
 .sectionHeading {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
   margin-bottom: 56px;
 }
@@ -286,6 +287,10 @@
 
 .heroText {
   display: grid;
+  /* An implicit column grows to the widest child, and the nowrap install
+     command is wider than a phone; the heading and lede then size to that
+     column instead of the screen. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 28px;
   justify-items: start;
   min-width: 0;
@@ -784,6 +789,7 @@
 
 .driverList {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
   margin: 0;
   padding: 0;
@@ -912,6 +918,7 @@
 
 .ctaInner {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   gap: 24px;
   text-align: center;
@@ -923,6 +930,7 @@
 
 .canary {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   gap: 14px;
   width: 100%;

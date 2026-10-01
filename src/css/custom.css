@@ -27,3 +27,74 @@
   --ifm-color-primary-lightest: #85c4ff;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
 }
+
+/* ---------- Mobile ---------- */
+
+/* Long unbroken strings (URLs, flags, resource names) wrap instead of
+   pushing the page wider than the screen. Code blocks keep scrolling. */
+.markdown a,
+.markdown :not(pre) > code,
+.markdown li,
+.markdown td,
+.markdown th {
+  overflow-wrap: anywhere;
+}
+
+/* Diagrams and images never exceed the column; a wide diagram scrolls. */
+.markdown img,
+.markdown video {
+  max-width: 100%;
+  height: auto;
+}
+
+.docusaurus-mermaid-container {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+@media (max-width: 996px) {
+  :root {
+    --ifm-code-font-size: 90%;
+  }
+
+  .markdown pre,
+  .markdown table {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 576px) {
+  /* Infima's headings are sized for a desktop column. */
+  :root {
+    --ifm-h1-font-size: 2rem;
+    --ifm-h2-font-size: 1.6rem;
+    --ifm-h3-font-size: 1.3rem;
+    --ifm-h4-font-size: 1.1rem;
+    --ifm-heading-margin-bottom: 0.75rem;
+  }
+
+  .markdown table th,
+  .markdown table td {
+    padding: 0.5rem 0.65rem;
+  }
+
+  /* Keep the first screen about the content, not the chrome. */
+  .navbar__title {
+    font-size: 1rem;
+  }
+}
+
+/* Touch screens: menu and sidebar links at a tappable height. */
+@media (hover: none) and (pointer: coarse) {
+  .menu__link,
+  .navbar-sidebar .menu__link,
+  .pagination-nav__link {
+    padding-block: 0.65rem;
+  }
+
+  .table-of-contents__link,
+  .footer__link-item {
+    display: inline-block;
+    padding-block: 0.25rem;
+  }
+}

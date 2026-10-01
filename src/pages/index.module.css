@@ -64,7 +64,7 @@
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding-inline: 24px;
+  padding-inline: max(24px, env(safe-area-inset-left)) max(24px, env(safe-area-inset-right));
 }
 
 .srOnly {
@@ -418,6 +418,7 @@
   color: var(--lk-term-text);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+  overflow-x: auto;
 }
 
 .terminal .prompt {
@@ -1017,5 +1018,46 @@
 
   .toolNote a {
     margin-left: 0;
+  }
+
+  .container {
+    padding-inline: max(20px, env(safe-area-inset-left)) max(20px, env(safe-area-inset-right));
+  }
+
+  .heroGrid {
+    gap: 40px;
+  }
+
+  .heroActions {
+    gap: 10px;
+  }
+
+  .heroActions .button {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  .install {
+    display: flex;
+    width: 100%;
+  }
+
+  .termBody {
+    padding: 16px;
+    font-size: 0.75rem;
+  }
+
+  .drivers {
+    margin-top: 40px;
+    padding-top: 32px;
+  }
+
+  .driverGroups {
+    gap: 28px 20px;
+  }
+
+  .cloudTable th,
+  .cloudTable td {
+    padding: 12px 16px;
   }
 }

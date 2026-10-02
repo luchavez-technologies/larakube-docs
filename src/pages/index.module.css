@@ -1070,15 +1070,30 @@
   }
 }
 
-.shot {
-  min-width: 0;
+/* The hero is one column: copy on top, a full-width carousel below it. */
+.hero .heroGrid {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  text-align: center;
 }
 
-.shot img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 12px;
-  border: 1px solid var(--lk-term-line);
-  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.6);
+.hero .heroText {
+  justify-items: center;
+  max-width: 760px;
+}
+
+.hero .heroActions {
+  justify-content: center;
+}
+
+.hero > .container {
+  padding-bottom: 56px;
+}
+
+.heroCli {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  margin-top: 40px;
+  text-align: center;
 }

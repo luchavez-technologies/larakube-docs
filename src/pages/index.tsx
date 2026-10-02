@@ -9,6 +9,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 import styles from './index.module.css';
 import { brand } from '../brand';
+import HeroCarousel from '../components/Landing/HeroCarousel';
 import Icon from '../components/Landing/Icon';
 import type { IconName } from '../components/Landing/icons';
 import { brands } from '../components/Landing/brands';
@@ -96,17 +97,14 @@ function Hero() {
               Read the docs
             </Link>
           </div>
-          <p className={styles.heroLede}>Prefer the terminal? {brand.cli} does the same from the command line.</p>
-          <CopyInstall />
         </div>
 
-        <div className={styles.shot}>
-          <img
-            src={useBaseUrl('/img/desktop/fleet.png')}
-            alt={`${brand.desktop} showing the fleet dashboard: servers, projects and recent activity.`}
-            width={1800}
-            height={1030}
-          />
+      </div>
+      <div className={styles.container}>
+        <HeroCarousel />
+        <div className={styles.heroCli}>
+          <p className={styles.heroLede}>Prefer the terminal? {brand.cli} does the same from the command line.</p>
+          <CopyInstall />
         </div>
       </div>
     </header>

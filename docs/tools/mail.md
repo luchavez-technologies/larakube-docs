@@ -110,7 +110,7 @@ Open `https://mail.<domain>` and follow the setup wizard. You can configure Stal
 - **Region Name**: `us-east-1`
 - **Bucket**: `stalwart`
 - **Access Key**: `larakube` (or select env var `STALWART_S3_KEY_ID`)
-- **Secret Key**: Select env var `STALWART_S3_SECRET_KEY` (or literal key from `larakube mail:show`)
+- **Secret Key**: Select env var `STALWART_S3_SECRET_KEY` (or literal key from `larakube stalwart:show`)
 
 #### Cache Store (Valkey / Redis)
 - **Redis URL**: `redis://redis.larakube-plex.svc.cluster.local:6379/0`

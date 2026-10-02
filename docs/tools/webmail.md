@@ -78,7 +78,7 @@ Bulwark v1.7.8+ includes its own dedicated **Admin Portal** located at `https://
 
 ## Logging in
 
-By default, team members log in at `https://webmail.<domain>` using the **mailbox address + password** generated via [`mail:create`](./mail.md). Bulwark securely authenticates directly with Stalwart over JMAP. Once installed, `mail:create` and `mail:show <email>` display the webmail URL alongside IMAP/SMTP credentials.
+By default, team members log in at `https://webmail.<domain>` using the **mailbox address + password** generated via [`mail:create`](./mail.md). Bulwark securely authenticates directly with Stalwart over JMAP. Once installed, `mail:create` and `stalwart:show <email>` display the webmail URL alongside IMAP/SMTP credentials.
 
 ## Single sign-on (optional)
 

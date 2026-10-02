@@ -2,6 +2,7 @@ import React, {useEffect, useState} from 'react';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
 import Link from '@docusaurus/Link';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 
 import styles from './download.module.css';
 import {brand} from '../brand';
@@ -40,6 +41,7 @@ const TOOLS = [
 ];
 
 export default function Download(): React.JSX.Element {
+  const setupShot = useBaseUrl('/img/desktop/setup.png');
   const [os, setOs] = useState<Os>('linux');
   const [channel, setChannel] = useState<Channel>('stable');
   const [release, setRelease] = useState<Release | null>(null);
@@ -184,6 +186,7 @@ export default function Download(): React.JSX.Element {
               Open <strong>Setup</strong> in the app. It checks what is on your machine and installs the missing
               command-line tools with one click each. You only install Docker or Podman yourself.
             </p>
+            <img className={styles.shot} src={setupShot} alt={`The ${brand.desktop} Setup page listing the tools it checks.`} />
             <table className={styles.table}>
               <thead>
                 <tr>

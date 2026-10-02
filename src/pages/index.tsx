@@ -30,54 +30,6 @@ const GITHUB = 'https://github.com/luchavez-technologies/larakube-cli';
 const DISCORD = 'https://discord.gg/g2pFhpEh9G';
 const SPONSOR = 'https://github.com/sponsors/luchavez-technologies';
 
-type TermLine =
-  | { kind: 'command'; text: string }
-  | { kind: 'output'; text: string }
-  | { kind: 'table'; rows: string[][] }
-  | { kind: 'note'; text: string };
-
-/** A trimmed `tool:list --installed`; the real table has more columns (Mail, Rotation, Secrets, VPN). */
-const TOOL_TABLE = [
-  ['', 'Service', 'URL', 'SSO'],
-  ['●', 'Zitadel', 'sso.acme.example', '—'],
-  ['●', 'Matrix', 'chat.acme.example', '✅'],
-  ['●', 'Outline', 'notes.acme.example', '✅'],
-  ['●', 'Forgejo', 'git.acme.example', '✅'],
-  ['●', 'Grafana', 'grafana.acme.example', '✅'],
-];
-
-/** Output lines are the CLI's own success messages. */
-const HERO_SESSION: TermLine[] = [
-  { kind: 'command', text: 'larakube cloud:create production --provider=hetzner' },
-  { kind: 'output', text: '✅ Hetzner server ready at 203.0.113.10' },
-  { kind: 'command', text: 'larakube zitadel:init production' },
-  { kind: 'output', text: '✅ Zitadel is live.' },
-  { kind: 'command', text: 'larakube cloud:deploy production' },
-  { kind: 'output', text: "✅ Deployed 'acme' to 'production' (namespace-scoped, ns: acme-production)." },
-  { kind: 'command', text: 'larakube tool:list production --installed' },
-  { kind: 'table', rows: TOOL_TABLE },
-  { kind: 'note', text: '● installed (5)   ○ available' },
-];
-
-function TermTable({ rows }: { rows: string[][] }) {
-  const [head, ...body] = rows;
-
-  return (
-    <table className={styles.termTable}>
-      <thead>
-        <tr>{head.map((cell, i) => <th key={i}>{cell}</th>)}</tr>
-      </thead>
-      <tbody>
-        {body.map((row, r) => (
-          <tr key={r}>
-            {row.map((cell, i) => <td key={i} className={clsx(cell === '●' && styles.termOk)}>{cell}</td>)}
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  );
-}
-
 const STEPS: { icon: IconName; title: string; body: string; command: string; to: string }[] = [
   { icon: 'laptop', title: 'Start locally', body: 'Scaffold a project and run it on a local cluster with hot reload.', command: 'larakube new', to: '/docs/onboarding/first-app' },
   { icon: 'cloud', title: 'Get a server', body: 'Provision and harden a server on the cloud you choose, or bring your own.', command: 'cloud:create', to: '/docs/deployment/cloud-create' },
@@ -148,27 +100,13 @@ function Hero() {
           <CopyInstall />
         </div>
 
-        <div
-          className={styles.terminal}
-          role="img"
-          aria-label="Example session: create a hardened server, add single sign-on, deploy the app, then list the five tools now running on it.">
-          <div className={styles.terminalBar} aria-hidden="true">
-            <span /><span /><span />
-            <em>~/acme</em>
-          </div>
-          <div className={styles.termBody} aria-hidden="true">
-            {HERO_SESSION.map((line, i) => (
-              <div key={i} className={styles.termLine} style={{ '--i': i } as React.CSSProperties}>
-                {line.kind === 'command' && (<><span className={styles.prompt}>$ </span><span className={styles.termCommand}>{line.text}</span></>)}
-                {line.kind === 'output' && <span className={styles.termOutput}>{line.text}</span>}
-                {line.kind === 'table' && <TermTable rows={line.rows} />}
-                {line.kind === 'note' && <span className={styles.termNote}><span className={styles.termOk}>●</span>{line.text.slice(1)}</span>}
-              </div>
-            ))}
-            <div className={styles.termLine} style={{ '--i': HERO_SESSION.length } as React.CSSProperties}>
-              <span className={styles.prompt}>$ </span><span className={styles.cursor} />
-            </div>
-          </div>
+        <div className={styles.shot}>
+          <img
+            src={useBaseUrl('/img/desktop/fleet.png')}
+            alt={`${brand.desktop} showing the fleet dashboard: servers, projects and recent activity.`}
+            width={1800}
+            height={1030}
+          />
         </div>
       </div>
     </header>

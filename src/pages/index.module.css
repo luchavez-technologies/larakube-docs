@@ -1069,3 +1069,16 @@
     padding: 12px 16px;
   }
 }
+
+.shot {
+  min-width: 0;
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--lk-term-line);
+  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.6);
+}

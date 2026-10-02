@@ -37,7 +37,7 @@ const TOOLS = [
   {name: brand.cli, why: 'Runs every action the app performs.', how: 'Setup installs it.'},
   {name: 'kubectl', why: 'Talks to your Kubernetes clusters.', how: 'Setup installs it.'},
   {name: 'OpenTofu', why: 'Creates new cloud servers.', how: 'Setup installs it.'},
-  {name: 'Docker or Podman', why: 'Builds your apps before deploying them.', how: 'You install one of them yourself.'},
+  {name: 'Podman', why: 'Builds your apps before deploying them.', how: 'Setup installs it (Linux and WSL).'},
 ];
 
 export default function Download(): React.JSX.Element {
@@ -184,7 +184,7 @@ export default function Download(): React.JSX.Element {
             <Heading as="h2">First launch: Setup installs the rest</Heading>
             <p>
               Open <strong>Setup</strong> in the app. It checks what is on your machine and installs the missing
-              command-line tools with one click each. You only install Docker or Podman yourself.
+              command-line tools with one click each, including Podman on Linux and WSL.
             </p>
             <img className={styles.shot} src={setupShot} alt={`The ${brand.desktop} Setup page listing the tools it checks.`} />
             <table className={styles.table}>

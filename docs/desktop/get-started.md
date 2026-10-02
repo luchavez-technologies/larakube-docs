@@ -25,7 +25,8 @@ The first time you open the app it takes you to **Setup**. Setup checks your com
 | kubectl | Talks to your Kubernetes clusters | Setup, one click |
 | OpenTofu | Creates new cloud servers | Setup, one click |
 | AWS CLI, Google Cloud CLI | Only for servers on those clouds | Setup, one click |
-| Docker or Podman | Builds your apps before deploying them | You |
+| Podman (Linux and WSL) | Builds your apps before deploying them | Setup, one click |
+| Docker | Same job, instead of Podman | You |
 | Git | Needed to deploy Laravel apps | You |
 
 ![The Setup page](/img/desktop/setup.webp)

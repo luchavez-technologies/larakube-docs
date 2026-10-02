@@ -88,6 +88,7 @@ const config: Config = {
           position: 'left',
           label: 'Documentation',
         },
+        {to: '/download', label: 'Download', position: 'left'},
         {to: '/blog', label: 'Blog', position: 'left'},
         {
           href: 'https://github.com/luchavez-technologies/larakube-cli',

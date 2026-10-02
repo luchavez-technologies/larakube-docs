@@ -16,6 +16,12 @@ const sidebars: SidebarsConfig = {
   tutorialSidebar: [
     {
       type: 'category',
+      label: 'LaraKube Desktop',
+      link: {type: 'doc', id: 'desktop/get-started'},
+      items: ['desktop/windows', 'desktop/servers', 'desktop/tools', 'desktop/projects'],
+    },
+    {
+      type: 'category',
       label: 'Prologue',
       items: ['index', 'architecture/philosophy'],
     },
@@ -29,7 +35,7 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'category',
-      label: 'Getting Started',
+      label: 'Getting Started (CLI)',
       items: [
         'onboarding/installation',
         'onboarding/cluster-tools-only',

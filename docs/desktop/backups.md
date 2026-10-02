@@ -37,4 +37,4 @@ Once a backup exists, the list shows when each was taken, its size and how many 
 Backups need the AWS CLI on this computer to list what is stored. Install it from **Setup** if the page asks.
 :::
 
-Every action here is a [`backup:*` command](/docs/commands/overview) of the LaraKube CLI, and shows in **Activity**.
+Every action here is a `backup:*` command of the LaraKube CLI, and shows in **Activity**.

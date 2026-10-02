@@ -5,9 +5,11 @@ import styles from './HeroCarousel.module.css';
 import {brand} from '../../brand';
 
 const SLIDES = [
-  {src: '/img/desktop/fleet.png', title: 'Your fleet at a glance', alt: 'the fleet dashboard with servers, projects and recent activity'},
-  {src: '/img/desktop/tools.png', title: 'Install tools in a click', alt: 'the Tools page with installed and available cluster tools'},
-  {src: '/img/desktop/setup.png', title: 'Setup installs what it needs', alt: 'the Setup page checking command-line tools and cloud accounts'},
+  {src: '/img/desktop/fleet.webp', title: 'Your fleet at a glance', alt: 'the fleet dashboard with servers, projects and recent activity'},
+  {src: '/img/desktop/create-server.webp', title: 'Create a server in minutes', alt: 'the Create a server page with DigitalOcean, Hetzner, Google Cloud and AWS'},
+  {src: '/img/desktop/tools.webp', title: 'Install tools in a click', alt: 'the Tools page with installed and available cluster tools'},
+  {src: '/img/desktop/create-project.webp', title: 'Start an app in any framework', alt: 'the New project page with Laravel selected'},
+  {src: '/img/desktop/setup.webp', title: 'Setup installs what it needs', alt: 'the Setup page checking command-line tools and cloud accounts'},
 ];
 
 const INTERVAL_MS = 5000;
@@ -16,7 +18,8 @@ const INTERVAL_MS = 5000;
 export default function HeroCarousel(): React.JSX.Element {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
-  const urls = [useBaseUrl(SLIDES[0].src), useBaseUrl(SLIDES[1].src), useBaseUrl(SLIDES[2].src)];
+  const base = useBaseUrl('/');
+  const urls = SLIDES.map((slide) => `${base}${slide.src.replace(/^\//, '')}`);
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -37,8 +40,6 @@ export default function HeroCarousel(): React.JSX.Element {
             className={i === index ? styles.slideOn : styles.slide}
             src={urls[i]}
             alt={`${brand.desktop}: ${slide.alt}`}
-            width={2400}
-            height={1373}
             aria-hidden={i !== index}
             loading={i === 0 ? 'eager' : 'lazy'}
           />

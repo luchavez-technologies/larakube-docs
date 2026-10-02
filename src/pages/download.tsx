@@ -41,7 +41,7 @@ const TOOLS = [
 ];
 
 export default function Download(): React.JSX.Element {
-  const setupShot = useBaseUrl('/img/desktop/setup.png');
+  const setupShot = useBaseUrl('/img/desktop/setup.webp');
   const [os, setOs] = useState<Os>('linux');
   const [channel, setChannel] = useState<Channel>('stable');
   const [release, setRelease] = useState<Release | null>(null);

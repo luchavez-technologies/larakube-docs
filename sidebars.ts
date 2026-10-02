@@ -18,7 +18,7 @@ const sidebars: SidebarsConfig = {
       type: 'category',
       label: 'LaraKube Desktop',
       link: {type: 'doc', id: 'desktop/get-started'},
-      items: ['desktop/windows', 'desktop/servers', 'desktop/tools', 'desktop/projects'],
+      items: ['desktop/windows', 'desktop/servers', 'desktop/tools', 'desktop/projects', 'desktop/backups'],
     },
     {
       type: 'category',

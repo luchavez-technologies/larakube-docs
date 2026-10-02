@@ -17,7 +17,12 @@ Go to the [download page](/download). It detects your system and offers the righ
 
 ## 2. Let Setup install what it needs
 
-The first time you open the app it takes you to **Setup**. Setup checks your computer and shows what is missing.
+The first time you open the app it takes you to **Setup**. Setup first asks what the computer is for:
+
+- **Install tools on a server:** create servers and set up chat, a wiki, sign-in and more. Nothing runs on this computer.
+- **Build and run apps here:** the same, plus creating apps and running them on this computer.
+
+Setup then checks your computer and shows what is missing.
 
 | Tool | What for | Installed by |
 | --- | --- | --- |
@@ -30,6 +35,8 @@ The first time you open the app it takes you to **Setup**. Setup checks your com
 | Git | Needed to deploy Laravel apps | You |
 
 ![The Setup page](/img/desktop/setup.webp)
+
+If you chose to build apps here, press **Set up local development**. It installs a local Kubernetes cluster (k3s) and needs administrator access for a few minutes. Desktop allows that only while the setup runs and removes it afterwards.
 
 Setup also lists your **cloud accounts**. DigitalOcean and Hetzner use an API token that you save in **Settings**. Amazon Web Services and Google Cloud connect from Setup itself.
 

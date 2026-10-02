@@ -8,6 +8,7 @@ import ThemedImage from '@theme/ThemedImage';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
 import styles from './index.module.css';
+import { brand } from '../brand';
 import Icon from '../components/Landing/Icon';
 import type { IconName } from '../components/Landing/icons';
 import { brands } from '../components/Landing/brands';
@@ -49,7 +50,7 @@ const TOOL_TABLE = [
 const HERO_SESSION: TermLine[] = [
   { kind: 'command', text: 'larakube cloud:create production --provider=hetzner' },
   { kind: 'output', text: '✅ Hetzner server ready at 203.0.113.10' },
-  { kind: 'command', text: 'larakube sso:init production' },
+  { kind: 'command', text: 'larakube zitadel:init production' },
   { kind: 'output', text: '✅ Zitadel is live.' },
   { kind: 'command', text: 'larakube cloud:deploy production' },
   { kind: 'output', text: "✅ Deployed 'acme' to 'production' (namespace-scoped, ns: acme-production)." },
@@ -80,7 +81,7 @@ function TermTable({ rows }: { rows: string[][] }) {
 const STEPS: { icon: IconName; title: string; body: string; command: string; to: string }[] = [
   { icon: 'laptop', title: 'Start locally', body: 'Scaffold a project and run it on a local cluster with hot reload.', command: 'larakube new', to: '/docs/onboarding/first-app' },
   { icon: 'cloud', title: 'Get a server', body: 'Provision and harden a server on the cloud you choose, or bring your own.', command: 'cloud:create', to: '/docs/deployment/cloud-create' },
-  { icon: 'users', title: 'Add your tools', body: `Install chat, a wiki, single sign-on or any of the ${toolCount} tools, with HTTPS included.`, command: 'sso:init', to: '/docs/architecture/cluster-tools-and-your-apps' },
+  { icon: 'users', title: 'Add your tools', body: `Install chat, a wiki, single sign-on or any of the ${toolCount} tools, with HTTPS included.`, command: 'zitadel:init', to: '/docs/architecture/cluster-tools-and-your-apps' },
   { icon: 'rocket', title: 'Ship it', body: 'Build the image, push it and roll it out. CI does the same on every merge.', command: 'cloud:deploy', to: '/docs/deployment/overview' },
 ];
 
@@ -129,21 +130,22 @@ function Hero() {
             Your apps and your team’s tools, on servers you own.
           </Heading>
           <p className={styles.heroLede}>
-            LaraKube CLI provisions a hardened server on DigitalOcean, Hetzner, Google Cloud or AWS, deploys your apps
-            to it, and installs {toolCount} self-hosted tools with one command each. It writes plain Kubernetes manifests
-            into your repo, so nothing is locked in.
+            {brand.desktop} creates a hardened server on DigitalOcean, Hetzner, Google Cloud or AWS, deploys your apps
+            to it, and installs {toolCount} self-hosted tools in a click. It writes plain Kubernetes manifests into
+            your repo, so nothing is locked in.
           </p>
-          <CopyInstall />
           <div className={styles.heroActions}>
-            <Link className={clsx(styles.button, styles.buttonPrimary)} to="/docs">
+            <Link className={clsx(styles.button, styles.buttonPrimary)} to="/download">
+              <Icon name="rocket" size={18} />
+              Download {brand.desktop}
+            </Link>
+            <Link className={clsx(styles.button, styles.buttonGhost)} to="/docs">
               <Icon name="book" size={18} />
               Read the docs
             </Link>
-            <Link className={clsx(styles.button, styles.buttonGhost)} to="/docs/onboarding/first-app">
-              <Icon name="rocket" size={18} />
-              Deploy your first app
-            </Link>
           </div>
+          <p className={styles.heroLede}>Prefer the terminal? {brand.cli} does the same from the command line.</p>
+          <CopyInstall />
         </div>
 
         <div
@@ -436,7 +438,7 @@ export default function Home(): React.JSX.Element {
   return (
     <Layout
       title="Your apps and your team's tools, on servers you own"
-      description={`LaraKube CLI provisions a hardened server on DigitalOcean, Hetzner, Google Cloud or AWS, deploys your apps, and installs ${toolCount} self-hosted tools with one command each. Free and open source.`}>
+      description={`${brand.desktop} creates a hardened server on DigitalOcean, Hetzner, Google Cloud or AWS, deploys your apps, and installs ${toolCount} self-hosted tools. Free and open source.`}>
       <Head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

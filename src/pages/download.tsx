@@ -4,6 +4,7 @@ import Heading from '@theme/Heading';
 import Link from '@docusaurus/Link';
 
 import styles from './download.module.css';
+import {brand} from '../brand';
 import {installCommand, canaryInstallCommand} from '../components/Landing/data';
 
 const REPO = 'luchavez-technologies/larakube-desktop';
@@ -32,7 +33,7 @@ function pick(assets: Asset[], os: Os): Asset | undefined {
 const mb = (bytes: number) => `${Math.round(bytes / 1024 / 1024)} MB`;
 
 const TOOLS = [
-  {name: 'LaraKube CLI', why: 'Runs every action the app performs.', how: 'Setup installs it.'},
+  {name: brand.cli, why: 'Runs every action the app performs.', how: 'Setup installs it.'},
   {name: 'kubectl', why: 'Talks to your Kubernetes clusters.', how: 'Setup installs it.'},
   {name: 'OpenTofu', why: 'Creates new cloud servers.', how: 'Setup installs it.'},
   {name: 'Docker or Podman', why: 'Builds your apps before deploying them.', how: 'You install one of them yourself.'},
@@ -74,11 +75,11 @@ export default function Download(): React.JSX.Element {
   const label = os === 'windows' ? 'Windows (WSL)' : os === 'mac' ? 'macOS' : 'Linux';
 
   return (
-    <Layout title="Download LaraKube Desktop" description="Download LaraKube Desktop for Windows (WSL) or Linux.">
+    <Layout title={`Download ${brand.desktop}`} description={`Download ${brand.desktop} for Windows (WSL) or Linux.`}>
       <main className={styles.page}>
         <div className={styles.inner}>
           <Heading as="h1" className={styles.title}>
-            Download LaraKube Desktop
+            Download {brand.desktop}
           </Heading>
           <p className={styles.lead}>
             Create servers, install your team&rsquo;s tools and deploy apps without touching a terminal. Detected:{' '}
@@ -138,7 +139,7 @@ export default function Download(): React.JSX.Element {
             <section>
               <Heading as="h2">On Windows, use WSL</Heading>
               <p>
-                LaraKube Desktop runs inside Windows Subsystem for Linux. You need Windows 11 (it shows Linux apps in
+                {brand.desktop} runs inside Windows Subsystem for Linux. You need Windows 11 (it shows Linux apps in
                 a normal window).
               </p>
               <ol>

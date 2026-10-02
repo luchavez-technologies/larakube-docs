@@ -4,9 +4,9 @@ sidebar_position: 3
 
 # Webmail (Bulwark)
 
-`larakube webmail:init` deploys [Bulwark](https://bulwarkmail.org/) — a modern, JMAP-native
+`larakube bulwark:init` deploys [Bulwark](https://bulwarkmail.org/) — a modern, JMAP-native
 webmail client built specifically for [Stalwart](./mail.md) — into the `larakube-shared`
-namespace. It's the browser-based mailbox your team uses, the same way `chat:init` gives them
+namespace. It's the browser-based mailbox your team uses, the same way `matrix:init` gives them
 a webmail UI. Stalwart itself ships without webmail (its own web UI is for administration),
 so this is what turns "you need Apple Mail / Thunderbird" into "just open a URL".
 
@@ -28,10 +28,10 @@ Bulwark is **AGPL-3.0**. LaraKube CLI runs the official unmodified image, so the
 trigger (modify + redistribute as a service) doesn't apply — same posture as Zitadel.
 :::
 
-## `larakube webmail:init`
+## `larakube bulwark:init`
 
 ```bash
-larakube webmail:init [environment] [options]
+larakube bulwark:init [environment] [options]
 ```
 
 | Option | Description |
@@ -43,9 +43,9 @@ larakube webmail:init [environment] [options]
 | `--vpn-only` | Restrict access behind NetBird VPN IP whitelisting. |
 | `--remove` | Tear down Bulwark (Deployment, Service, ingress, PVC, secret). |
 
-`webmail:init` **refuses to deploy unless Stalwart is installed** and a mail host is configured
+`bulwark:init` **refuses to deploy unless Stalwart is installed** and a mail host is configured
 for the environment — Bulwark is a client for Stalwart, so there's nothing to point it at
-otherwise. Run [`mail:init`](./mail.md) first.
+otherwise. Run [`stalwart:init`](./mail.md) first.
 
 It deploys Bulwark configured headlessly (no setup wizard) — `JMAP_SERVER_URL` is pointed at
 your **public** Stalwart host (`https://mail.<domain>`), a generated session secret is synced,
@@ -82,7 +82,7 @@ By default, team members log in at `https://webmail.<domain>` using the **mailbo
 
 ## Single sign-on (optional)
 
-If you've deployed Zitadel (`sso:init`), you can put webmail behind SSO:
+If you've deployed Zitadel (`zitadel:init`), you can put webmail behind SSO:
 
 ```bash
 larakube sso:wire webmail
@@ -111,6 +111,6 @@ browser adds a locale segment, register that variant in Zitadel too.
 
 ## VPN-only access
 
-`webmail:init --vpn-only` (or `vpn:wire webmail` after the fact) restricts the
+`bulwark:init --vpn-only` (or `vpn:wire webmail` after the fact) restricts the
 webmail ingress to NetBird VPN peers via a Traefik `ipAllowList` middleware — the same mechanism
 every other `--vpn-only` tool uses.

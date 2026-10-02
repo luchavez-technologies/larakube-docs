@@ -4,7 +4,7 @@ sidebar_position: 2
 
 # Mail Server (Stalwart)
 
-`larakube mail:init` deploys [Stalwart](https://stalw.art/) — an all-in-one, Rust-based mail
+`larakube stalwart:init` deploys [Stalwart](https://stalw.art/) — an all-in-one, Rust-based mail
 server (SMTP, IMAP, JMAP, POP3, plus CalDAV/CardDAV) — into the `larakube-shared` namespace.
 `larakube mail:wire` then points your other tools (n8n, Vaultwarden…) at it so their
 invite and notification emails are sent through your own mail server.
@@ -24,7 +24,7 @@ invite and notification emails are sent through your own mail server.
   80/443.
 - **Firewall ports are opened automatically (cloud VPS).** Klipper binds the mail ports on the
   node, but two firewalls still default-deny them: the DigitalOcean cloud firewall and the host
-  UFW. On a cloud deploy, `mail:init` opens all five (`25/465/587/993/4190`) on **both** layers —
+  UFW. On a cloud deploy, `stalwart:init` opens all five (`25/465/587/993/4190`) on **both** layers —
   a dedicated `larakube-mail-fw-<droplet>` cloud firewall (so your Terraform-managed base firewall
   is never touched) plus UFW over SSH — and `--remove` closes them again. On a managed cluster
   (DOKS) the `LoadBalancer` Service provisions a real cloud load balancer that exposes the ports
@@ -33,14 +33,14 @@ invite and notification emails are sent through your own mail server.
 :::note Webmail is a separate tool
 Stalwart's web UI is for **administration and account self-service** — it is not a webmail client.
 Your team can read and send mail with a standard IMAP/JMAP client (Apple Mail, Thunderbird, the Gmail
-app, etc.), **or** with a browser at [`larakube webmail:init`](./webmail.md), which deploys the
+app, etc.), **or** with a browser at [`larakube bulwark:init`](./webmail.md), which deploys the
 Bulwark JMAP webmail UI on top of Stalwart.
 :::
 
-## `larakube mail:init`
+## `larakube stalwart:init`
 
 ```bash
-larakube mail:init [environment] [options]
+larakube stalwart:init [environment] [options]
 ```
 
 | Option | Description |
@@ -80,7 +80,7 @@ pre-seed), so the install is a one-time manual step per environment.
 The wizard is reliable on a **clean** store but loops if it finds half-written state from a previous
 attempt (`An item with the same key already exists`). To avoid that:
 
-1. Start clean — `larakube mail:init <env> --remove` wipes the PVC, then `larakube mail:init <env>`.
+1. Start clean — `larakube stalwart:init <env> --remove` wipes the PVC, then `larakube stalwart:init <env>`.
 2. Complete the wizard in **one pass** — do not press Back or refresh mid-way.
 3. On the final "Setup complete" screen, **restart Stalwart once** so it loads the config from its
    store: `larakube mail:restart <env>`. After it restarts, `/admin` shows a normal login instead of
@@ -121,7 +121,7 @@ On the final "Setup complete" screen, click **Save**, then apply the changes wit
 larakube mail:restart <env>
 ```
 
-After restarting, `/admin` presents the standard login screen. Sign in with `admin` and the password `mail:init` printed.
+After restarting, `/admin` presents the standard login screen. Sign in with `admin` and the password `stalwart:init` printed.
 
 ### 2. Valid TLS on the mail ports (DNS-01)
 

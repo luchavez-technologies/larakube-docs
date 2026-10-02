@@ -1,7 +1,7 @@
 ---
 sidebar_position: 4
 title: Metrics & Monitoring
-description: Deploy a cluster-wide Prometheus, Grafana, and Loki stack with monitor:init, then auto-wire per-service exporters for MySQL, PostgreSQL, and Redis on every larakube up.
+description: Deploy a cluster-wide Prometheus, Grafana, and Loki stack with grafana:init, then auto-wire per-service exporters for MySQL, PostgreSQL, and Redis on every larakube up.
 ---
 # Metrics & Monitoring
 
@@ -11,7 +11,7 @@ LaraKube CLI ships this as one opt-in command. It deploys a complete, pre-wired 
 
 ## The Stack
 
-`monitor:init` installs five components into `larakube-shared`:
+`grafana:init` installs five components into `larakube-shared`:
 
 | Component | Role |
 | --- | --- |
@@ -30,7 +30,7 @@ The stack lives in `larakube-shared` and observes **every** project on the clust
 ## Installing Locally
 
 ```bash
-larakube monitor:init
+larakube grafana:init
 ```
 
 This brings the stack up and prints the access details:
@@ -44,7 +44,7 @@ This brings the stack up and prints the access details:
 ```
 
 - **Grafana** is published at `grafana.{your-dev-tld}` — `grafana.kube` by default, or `grafana.test`/`grafana.localhost` if you've changed your TLD with `larakube config:tld`.
-- The **admin password** is generated on first install and stored in the `grafana-admin` Secret. Re-running `monitor:init` reuses it, so the password is stable across upgrades.
+- The **admin password** is generated on first install and stored in the `grafana-admin` Secret. Re-running `grafana:init` reuses it, so the password is stable across upgrades.
 - Prometheus and Loki are **in-cluster only** — there's no public ingress for them; you reach them through Grafana.
 
 ## Per-Service Exporters
@@ -57,7 +57,7 @@ The stack above gives you cluster and log visibility. To get **database and cach
 | PostgreSQL | `postgres-exporter` (port 9187) |
 | Redis | `redis_exporter` (port 9121) |
 
-This is **demand-driven and opt-in by presence**: exporters are wired only when the monitoring stack is actually running. If you never run `monitor:init`, `larakube up` does no monitoring work at all. Install the stack and your existing apps pick up exporters on their next `up` — no reconfiguration.
+This is **demand-driven and opt-in by presence**: exporters are wired only when the monitoring stack is actually running. If you never run `grafana:init`, `larakube up` does no monitoring work at all. Install the stack and your existing apps pick up exporters on their next `up` — no reconfiguration.
 
 :::tip SQLite, Memcached, and the `database` cache get no exporter
 There's no meaningful metrics exporter for SQLite or Memcached, and the `database` cache driver is just rows in your app's own database — already covered by the DB exporter. These are skipped silently.
@@ -68,10 +68,10 @@ There's no meaningful metrics exporter for SQLite or Memcached, and the `databas
 Monitoring is opt-in **per environment** — you might want it on `production` but not on `staging`. So you install it directly against the target cluster's context:
 
 ```bash
-larakube monitor:init --context my-prod-cluster --env production
+larakube grafana:init --context my-prod-cluster --env production
 ```
 
-Because a cloud cluster has no local dev TLD, `monitor:init` **prompts for the Grafana host** the first time:
+Because a cloud cluster has no local dev TLD, `grafana:init` **prompts for the Grafana host** the first time:
 
 ```
 What host should Grafana use in 'production'?
@@ -96,7 +96,7 @@ Grafana's local ingress carries your dev TLD, so it's re-pointed automatically o
 ## Removing the Stack
 
 ```bash
-larakube monitor:init --remove
+larakube grafana:init --remove
 ```
 
 This tears down Prometheus, Grafana, Loki, Promtail, and kube-state-metrics — plus their PVCs and cluster RBAC — from `larakube-shared`. Your projects are untouched; their exporters simply stop being reconciled on the next `up` (since the stack is no longer present).
@@ -104,7 +104,7 @@ This tears down Prometheus, Grafana, Loki, Promtail, and kube-state-metrics — 
 ## Command Reference
 
 ```bash
-larakube monitor:init [options]
+larakube grafana:init [options]
 ```
 
 | Option | Description |

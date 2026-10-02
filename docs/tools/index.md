@@ -4,7 +4,7 @@ sidebar_position: 1
 
 # Cluster Tools Architecture
 
-LaraKube CLI installs ready-made software — **Cluster Tools** — with one command per tool, like `larakube notes:init`. They run beside your own apps without cluttering their namespaces; [Cluster Tools and Your Apps](../architecture/cluster-tools-and-your-apps) explains how the two share one cluster and one Commons.
+LaraKube CLI installs ready-made software — **Cluster Tools** — with one command per tool, like `larakube outline:init`. They run beside your own apps without cluttering their namespaces; [Cluster Tools and Your Apps](../architecture/cluster-tools-and-your-apps) explains how the two share one cluster and one Commons.
 
 Current suite includes:
 - **Metabase (Insights)**: Business intelligence and beautiful data dashboards.

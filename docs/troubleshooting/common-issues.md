@@ -90,16 +90,16 @@ Restarting k3s restarts its embedded containerd too, which kills and restarts **
 ```bash
 larakube secrets:unseal <environment>
 ```
-This unseals OpenBao using the key already stored in-cluster (the `openbao-bootstrap` Secret in `larakube-secrets`, written once by `secrets:init`) — no manual key handling required.
+This unseals OpenBao using the key already stored in-cluster (the `openbao-bootstrap` Secret in `larakube-secrets`, written once by `openbao:init`) — no manual key handling required.
 
 If ExternalSecrets are still showing a stale failed condition a minute after unsealing (the `ClusterSecretStore` and per-tool `ExternalSecret` resources cache their own validation state and don't always re-check immediately), force a re-check:
 ```bash
 kubectl annotate clustersecretstore openbao force-sync=$(date +%s) --overwrite
 kubectl annotate externalsecret <name> -n <namespace> force-sync=$(date +%s) --overwrite
 ```
-Or simply re-run the affected tool's `:init` command (e.g. `larakube git:init <environment>`) — most `:init` commands already wait for their `ExternalSecret` to report a fresh sync before finishing.
+Or simply re-run the affected tool's `:init` command (e.g. `larakube forgejo:init <environment>`) — most `:init` commands already wait for their `ExternalSecret` to report a fresh sync before finishing.
 
-**To avoid getting caught out again:** after running `dashboard:trust` or `cluster:setup` on a cluster that has `secrets:init` deployed, make `larakube secrets:unseal <environment>` a habit — right after, not whenever someone happens to notice something else is broken.
+**To avoid getting caught out again:** after running `dashboard:trust` or `cluster:setup` on a cluster that has `openbao:init` deployed, make `larakube secrets:unseal <environment>` a habit — right after, not whenever someone happens to notice something else is broken.
 
 ## 🚀 Vite / HMR Issues
 **Symptom:** Your frontend changes aren't reflecting, or you see Vite connection errors in the browser console.

@@ -2,9 +2,10 @@ import 'dotenv/config';
 import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
+import {brand} from './src/brand';
 
 const config: Config = {
-  title: 'LaraKube CLI',
+  title: brand.name,
   tagline: 'Your apps and your team’s tools, on servers you own',
   favicon: 'img/larakube-logo.svg',
 
@@ -76,7 +77,7 @@ const config: Config = {
     ],
     image: 'img/larakube-logo.svg', // Fallback social image
     navbar: {
-      title: 'LaraKube CLI',
+      title: brand.name,
       logo: {
         alt: 'LaraKube Logo',
         src: 'img/larakube-logo.svg',

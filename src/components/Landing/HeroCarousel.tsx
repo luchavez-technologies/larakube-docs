@@ -37,8 +37,8 @@ export default function HeroCarousel(): React.JSX.Element {
             className={i === index ? styles.slideOn : styles.slide}
             src={urls[i]}
             alt={`${brand.desktop}: ${slide.alt}`}
-            width={1800}
-            height={1030}
+            width={2400}
+            height={1373}
             aria-hidden={i !== index}
             loading={i === 0 ? 'eager' : 'lazy'}
           />

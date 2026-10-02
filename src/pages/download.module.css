@@ -86,3 +86,8 @@
   border-radius: 12px;
   border: 1px solid var(--ifm-color-emphasis-300);
 }
+
+.channel:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

@@ -5,3 +5,6 @@ export const brand = {
   desktop: 'LaraKube Desktop',
   cli: 'LaraKube CLI',
 } as const;
+
+/** Flip to true when the first stable Desktop release (v0.0.1) is published. Until then only canary exists. */
+export const stableReleased = false;

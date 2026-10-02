@@ -5,7 +5,7 @@ import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
 import styles from './download.module.css';
-import {brand} from '../brand';
+import {brand, stableReleased} from '../brand';
 import {installCommand, canaryInstallCommand} from '../components/Landing/data';
 
 const REPO = 'luchavez-technologies/larakube-desktop';
@@ -13,8 +13,23 @@ const RELEASES = `https://github.com/${REPO}/releases`;
 
 type Os = 'windows' | 'linux' | 'mac';
 type Channel = 'stable' | 'canary';
-type Asset = {name: string; browser_download_url: string; size: number};
-type Release = {tag_name: string; name: string; assets: Asset[]; html_url: string};
+
+/**
+ * The release workflow publishes every installer under a fixed name, so these
+ * links need no GitHub API call (which allows only 60 per hour per network, far
+ * too few for a room of people sharing one Wi-Fi).
+ */
+const FILES = {
+  linux: 'LaraKube-Desktop-linux-x64.AppImage',
+  deb: 'LaraKube-Desktop-linux-x64.deb',
+  macArm: 'LaraKube-Desktop-mac-arm64.dmg',
+  macIntel: 'LaraKube-Desktop-mac-x64.dmg',
+} as const;
+
+const downloadUrl = (channel: Channel, file: string) =>
+  channel === 'canary'
+    ? `${RELEASES}/download/canary/${file}`
+    : `${RELEASES}/latest/download/${file}`;
 
 function detectOs(): Os {
   if (typeof navigator === 'undefined') return 'linux';
@@ -23,15 +38,6 @@ function detectOs(): Os {
   if (ua.includes('mac')) return 'mac';
   return 'linux';
 }
-
-/** The installer a visitor should get: Windows users run the Linux build inside WSL. */
-function pick(assets: Asset[], os: Os): Asset | undefined {
-  const find = (re: RegExp) => assets.find((a) => re.test(a.name));
-  if (os === 'mac') return find(/arm64.*\.dmg$/i) ?? find(/\.dmg$/i);
-  return find(/\.AppImage$/i) ?? find(/\.deb$/i);
-}
-
-const mb = (bytes: number) => `${Math.round(bytes / 1024 / 1024)} MB`;
 
 const TOOLS = [
   {name: brand.cli, why: 'Runs every action the app performs.', how: 'Setup installs it.'},
@@ -43,36 +49,9 @@ const TOOLS = [
 export default function Download(): React.JSX.Element {
   const setupShot = useBaseUrl('/img/desktop/setup.webp');
   const [os, setOs] = useState<Os>('linux');
-  const [channel, setChannel] = useState<Channel>('stable');
-  const [release, setRelease] = useState<Release | null>(null);
-  const [failed, setFailed] = useState(false);
-  const [missing, setMissing] = useState(false);
-
+  const [channel, setChannel] = useState<Channel>(stableReleased ? 'stable' : 'canary');
   useEffect(() => setOs(detectOs()), []);
 
-  useEffect(() => {
-    let live = true;
-    setRelease(null);
-    setFailed(false);
-    setMissing(false);
-    const url =
-      channel === 'canary'
-        ? `https://api.github.com/repos/${REPO}/releases/tags/canary`
-        : `https://api.github.com/repos/${REPO}/releases/latest`;
-    fetch(url)
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then((data: Release) => live && setRelease(data))
-      .catch((e: Error) => {
-        if (!live) return;
-        if (e.message === '404') setMissing(true);
-        else setFailed(true);
-      });
-    return () => {
-      live = false;
-    };
-  }, [channel]);
-
-  const asset = release ? pick(release.assets, os) : undefined;
   const cli = channel === 'canary' ? canaryInstallCommand : installCommand;
   const label = os === 'windows' ? 'Windows (WSL)' : os === 'mac' ? 'macOS' : 'Linux';
 
@@ -94,42 +73,27 @@ export default function Download(): React.JSX.Element {
                 key={c}
                 role="tab"
                 aria-selected={channel === c}
+                disabled={c === 'stable' && !stableReleased}
                 className={channel === c ? styles.channelOn : styles.channel}
                 onClick={() => setChannel(c)}>
-                {c === 'stable' ? 'Stable' : 'Canary'}
+                {c === 'stable' ? (stableReleased ? 'Stable' : 'Stable (soon)') : 'Canary'}
               </button>
             ))}
           </div>
 
           <div className={styles.card}>
-            {missing && (
-              <p>
-                There is no stable release yet. Try the <strong>Canary</strong> build, or watch the{' '}
-                <Link href={RELEASES}>releases page</Link>.
-              </p>
+            <a className={styles.button} href={downloadUrl(channel, os === 'mac' ? FILES.macArm : FILES.linux)}>
+              Download {channel === 'canary' ? 'canary' : 'stable'}
+            </a>
+            <p className={styles.dim}>
+              {os === 'mac' ? 'For Apple silicon (M1 or newer).' : 'AppImage for 64-bit Linux.'}{' '}
+              {os === 'mac' && <a href={downloadUrl(channel, FILES.macIntel)}>Intel Mac</a>}
+              {os !== 'mac' && <a href={downloadUrl(channel, FILES.deb)}>.deb package</a>}
+            </p>
+            {!stableReleased && (
+              <p className={styles.dim}>There is no stable release yet. Canary is the newest build, so it may be broken.</p>
             )}
-            {failed && (
-              <p>
-                Couldn&rsquo;t reach GitHub. Get it from the <Link href={RELEASES}>releases page</Link>.
-              </p>
-            )}
-            {!failed && !missing && !release && <p className={styles.dim}>Looking up the latest build&hellip;</p>}
-            {release && asset && (
-              <>
-                <a className={styles.button} href={asset.browser_download_url}>
-                  Download {release.tag_name === 'canary' ? 'canary' : release.tag_name}
-                </a>
-                <p className={styles.dim}>
-                  {asset.name} &middot; {mb(asset.size)}
-                </p>
-              </>
-            )}
-            {release && !asset && (
-              <p>
-                No {label} build in this release yet. See the <Link href={release.html_url}>release page</Link>.
-              </p>
-            )}
-            {channel === 'canary' && (
+            {channel === 'canary' && stableReleased && (
               <p className={styles.dim}>Canary is the tip of develop and may be broken. Stable is the safe choice.</p>
             )}
             <p className={styles.dim}>

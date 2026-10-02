@@ -31,8 +31,15 @@ const downloadUrl = (channel: Channel, file: string) =>
     ? `${RELEASES}/download/canary/${file}`
     : `${RELEASES}/latest/download/${file}`;
 
+/** Fetch, make executable and start the Linux build from inside Ubuntu. */
+const wslCommand = (channel: Channel) =>
+  `curl -fL -o LaraKube-Desktop.AppImage ${downloadUrl(channel, FILES.linux)}\nchmod +x LaraKube-Desktop.AppImage\n./LaraKube-Desktop.AppImage`;
+
 function detectOs(): Os {
   if (typeof navigator === 'undefined') return 'linux';
+  // ?os=windows|linux|mac shows another system's instructions.
+  const forced = new URLSearchParams(window.location.search).get('os');
+  if (forced === 'windows' || forced === 'linux' || forced === 'mac') return forced;
   const ua = navigator.userAgent.toLowerCase();
   if (ua.includes('win')) return 'windows';
   if (ua.includes('mac')) return 'mac';
@@ -83,7 +90,7 @@ export default function Download(): React.JSX.Element {
 
           <div className={styles.card}>
             <a className={styles.button} href={downloadUrl(channel, os === 'mac' ? FILES.macArm : FILES.linux)}>
-              Download {channel === 'canary' ? 'canary' : 'stable'}
+              {os === 'windows' ? 'Download the Linux build (for WSL)' : `Download ${channel === 'canary' ? 'canary' : 'stable'}`}
             </a>
             <p className={styles.dim}>
               {os === 'mac' ? 'For Apple silicon (M1 or newer).' : 'AppImage for 64-bit Linux.'}{' '}
@@ -103,23 +110,29 @@ export default function Download(): React.JSX.Element {
 
           {os === 'windows' && (
             <section>
-              <Heading as="h2">On Windows, use WSL</Heading>
+              <Heading as="h2">On Windows, run it inside WSL</Heading>
               <p>
-                {brand.desktop} runs inside Windows Subsystem for Linux. You need Windows 11 (it shows Linux apps in
-                a normal window).
+                {brand.desktop} runs inside Windows Subsystem for Linux, which is why the download is the Linux build.
+                You need Windows 11, which shows Linux apps in a normal window.
               </p>
               <ol>
                 <li>
-                  Open PowerShell as administrator and run <code>wsl --install</code>, then restart.
+                  Open PowerShell as administrator, run <code>wsl --install</code>, and restart.
                 </li>
-                <li>Open the Ubuntu app.</li>
+                <li>Open the <strong>Ubuntu</strong> app. The next commands run there, not in Windows.</li>
                 <li>
-                  Download the Linux file above into Ubuntu, make it executable, and start it:
+                  Download and start {brand.desktop} in one go (this saves the file inside Ubuntu, so you do not need
+                  the button above):
                   <pre>
-                    <code>chmod +x LaraKube*.AppImage{'\n'}./LaraKube*.AppImage</code>
+                    <code>{wslCommand(channel)}</code>
                   </pre>
                 </li>
               </ol>
+              <p>
+                If it says it cannot run because of <code>FUSE</code>, run{' '}
+                <code>sudo apt install -y libfuse2t64</code> (or <code>libfuse2</code> on older Ubuntu) and try again, or
+                start it with <code>./LaraKube-Desktop.AppImage --appimage-extract-and-run</code>.
+              </p>
             </section>
           )}
 

@@ -32,10 +32,10 @@ function pick(assets: Asset[], os: Os): Asset | undefined {
 const mb = (bytes: number) => `${Math.round(bytes / 1024 / 1024)} MB`;
 
 const TOOLS = [
-  {name: 'LaraKube CLI', why: 'Runs every action the app performs.', how: 'Installed for you below.'},
-  {name: 'kubectl', why: 'Talks to your Kubernetes clusters.', how: 'Setup → Tools & logins installs it.'},
-  {name: 'OpenTofu', why: 'Creates new cloud servers.', how: 'Setup → Tools & logins installs it.'},
-  {name: 'Docker or Podman', why: 'Builds your apps before deploying them.', how: 'Install Docker, or Podman through the CLI.'},
+  {name: 'LaraKube CLI', why: 'Runs every action the app performs.', how: 'Setup installs it.'},
+  {name: 'kubectl', why: 'Talks to your Kubernetes clusters.', how: 'Setup installs it.'},
+  {name: 'OpenTofu', why: 'Creates new cloud servers.', how: 'Setup installs it.'},
+  {name: 'Docker or Podman', why: 'Builds your apps before deploying them.', how: 'You install one of them yourself.'},
 ];
 
 export default function Download(): React.JSX.Element {
@@ -145,7 +145,7 @@ export default function Download(): React.JSX.Element {
                 <li>
                   Open PowerShell as administrator and run <code>wsl --install</code>, then restart.
                 </li>
-                <li>Open the Ubuntu app, then run the install command below.</li>
+                <li>Open the Ubuntu app.</li>
                 <li>
                   Download the Linux file above into Ubuntu, make it executable, and start it:
                   <pre>
@@ -178,11 +178,11 @@ export default function Download(): React.JSX.Element {
           )}
 
           <section>
-            <Heading as="h2">Then install the tools it needs</Heading>
-            <p>Install the LaraKube CLI first. Desktop checks for the rest and installs them for you.</p>
-            <pre>
-              <code>{cli}</code>
-            </pre>
+            <Heading as="h2">First launch: Setup installs the rest</Heading>
+            <p>
+              Open <strong>Setup</strong> in the app. It checks what is on your machine and installs the missing
+              command-line tools with one click each. You only install Docker or Podman yourself.
+            </p>
             <table className={styles.table}>
               <thead>
                 <tr>
@@ -202,8 +202,8 @@ export default function Download(): React.JSX.Element {
               </tbody>
             </table>
             <p>
-              Then <strong>Deploy your first app</strong> or install a tool from the Tools page. See the{' '}
-              <Link to="/docs">documentation</Link>.
+              Prefer the terminal? The CLI installs on its own: <code>{cli}</code>. Then <strong>Deploy your first
+              app</strong> or install a tool from the Tools page. See the <Link to="/docs">documentation</Link>.
             </p>
           </section>
         </div>

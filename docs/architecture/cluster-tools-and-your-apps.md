@@ -13,7 +13,7 @@ Two kinds of things run on a LaraKube CLI cluster. From the outside they look th
 | | **Cluster Tools** | **Your apps** |
 |---|---|---|
 | **What it is** | Ready-made software: an Outline wiki, a Twenty CRM, Matrix chat, Zitadel single sign-on… | Code you write: [Laravel, Next.js, Django and the rest](../frameworks/) |
-| **Installed by** | That tool's `:init`, e.g. `larakube outline:init` | `larakube new`, `nextjs:new` or another scaffolder, or `larakube init` in an existing repo |
+| **Installed by** | That tool's `:init`, e.g. `larakube tool:init --tool=outline` | `larakube new`, `nextjs:new` or another scaffolder, or `larakube init` in an existing repo |
 | **Where its manifests come from** | A template shipped inside the CLI | Your project: `.infrastructure/`, a Dockerfile, a CI workflow |
 | **Has a `.larakube.json`** | No | Yes — that file is what makes a directory a project |
 | **Namespace** | `larakube-shared` (single sign-on, VPN, secrets and passwords get their own) | `{name}-{environment}`, e.g. `storefront-production` |
@@ -27,8 +27,8 @@ Two kinds of things run on a LaraKube CLI cluster. From the outside they look th
 ```mermaid
 flowchart TB
   subgraph shared["larakube-shared · Cluster Tools"]
-    notes["📚 Outline<br/>outline:init"]
-    crm["🤝 Twenty<br/>twenty:init"]
+    notes["📚 Outline<br/>tool:init --tool=outline"]
+    crm["🤝 Twenty<br/>tool:init --tool=twenty"]
   end
   subgraph storefront["storefront-production · your app"]
     next["⚛️ Next.js<br/>nextjs:new"]
@@ -57,7 +57,7 @@ Nobody gets their own copy of PostgreSQL. Each tool and each app environment get
 
 ## 🔑 Who allocates what
 
-- **A Cluster Tool allocates its own tenant while it installs.** `outline:init` creates Outline's database, Redis slot and bucket, then deploys Outline pointed at them. The tenant is named after the tool and its instance.
+- **A Cluster Tool allocates its own tenant while it installs.** `tool:init --tool=outline` creates Outline's database, Redis slot and bucket, then deploys Outline pointed at them. The tenant is named after the tool and its instance.
 - **Your app joins with `larakube plex:join`.** `new`, `statamic:new`, `wordpress:new` and `nextjs:new` run it for you straight after scaffolding; the other frameworks join as each one is verified. The tenant is named after the project and environment: `storefront` in production, `storefront_staging` in staging, `storefront_local` on your machine.
 
 :::caution 16 Redis slots, shared by both
@@ -71,10 +71,10 @@ Cluster Tools and your apps draw from the same 16 logical databases. When they r
 - **Listing them:** `tool:list` shows Cluster Tools; `plex:show` shows your apps' Commons tenants. No command shows both — `plex:show` deliberately hides tool tenants, since a tool isn't anybody's app.
 
 :::note Exceptions worth knowing
-- **Mail doesn't use the Commons on cloud.** Stalwart (`stalwart:init`) keeps its own embedded store.
+- **Mail doesn't use the Commons on cloud.** Stalwart (`tool:init --tool=stalwart`) keeps its own embedded store.
 - **Some tools can skip the Commons** with `--no-plex` and bundle their own storage: chat, desk, drive, errors, flow, git, insights and sso. The rest need it.
 - **Your app can opt out too**, with `--no-plex` on the scaffolders that join.
-- **Monitoring** (`grafana:init`) keeps Grafana's data in a Commons database by default.
+- **Monitoring** (`tool:init --tool=grafana`) keeps Grafana's data in a Commons database by default.
 - **Static sites** — Vite, Astro, Docusaurus — have no database, so there's nothing to share.
 :::
 

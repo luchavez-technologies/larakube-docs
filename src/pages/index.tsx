@@ -34,7 +34,7 @@ const SPONSOR = 'https://github.com/sponsors/luchavez-technologies';
 const STEPS: { icon: IconName; title: string; body: string; command: string; to: string }[] = [
   { icon: 'laptop', title: 'Start locally', body: 'Scaffold a project and run it on a local cluster with hot reload.', command: 'larakube new', to: '/docs/onboarding/first-app' },
   { icon: 'cloud', title: 'Get a server', body: 'Provision and harden a server on the cloud you choose, or bring your own.', command: 'cloud:create', to: '/docs/deployment/cloud-create' },
-  { icon: 'users', title: 'Add your tools', body: `Install chat, a wiki, single sign-on or any of the ${toolCount} tools, with HTTPS included.`, command: 'zitadel:init', to: '/docs/architecture/cluster-tools-and-your-apps' },
+  { icon: 'users', title: 'Add your tools', body: `Install chat, a wiki, single sign-on or any of the ${toolCount} tools, with HTTPS included.`, command: 'tool:init --tool=zitadel', to: '/docs/architecture/cluster-tools-and-your-apps' },
   { icon: 'rocket', title: 'Ship it', body: 'Build the image, push it and roll it out. CI does the same on every merge.', command: 'cloud:deploy', to: '/docs/deployment/overview' },
 ];
 

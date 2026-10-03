@@ -69,7 +69,7 @@ context:
 
 ```bash
 kubectl config get-contexts
-larakube zitadel:init production --context=my-existing-cluster
+larakube tool:init --tool=zitadel production --context=my-existing-cluster
 ```
 
 ## 4. Install tools
@@ -83,10 +83,10 @@ larakube <tool>:init <environment>
 Single sign-on first, so everything afterwards can use it:
 
 ```bash
-larakube zitadel:init production
-larakube matrix:init production
-larakube outline:init production
-larakube forgejo:init production
+larakube tool:init --tool=zitadel production
+larakube tool:init --tool=matrix production
+larakube tool:init --tool=outline production
+larakube tool:init --tool=forgejo production
 ```
 
 Each one arrives with HTTPS, DNS and a login already wired up. `larakube tool:list

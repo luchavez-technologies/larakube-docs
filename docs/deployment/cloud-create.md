@@ -15,9 +15,69 @@ You can still bring your own droplet or cluster (created by hand, or via `doctl`
 
 ## Prerequisites
 
-- A DigitalOcean account with billing enabled, and an [API token](https://cloud.digitalocean.com/account/api/tokens) (read + write) — `cloud:create` prompts for and saves this on first use.
+- **Cloud Provider Credentials**:
+  - **DigitalOcean**: An [API token](https://cloud.digitalocean.com/account/api/tokens) (read + write).
+  - **Hetzner Cloud**: A project API token.
+  - **Google Cloud**: `gcloud` authenticated CLI or Service Account JSON key.
+  - **Amazon Web Services (AWS)**: IAM user Access Key ID & Secret Access Key with EC2 access (see [AWS IAM Permissions](#aws-iam-permissions) below).
 - OpenTofu or Terraform on your PATH — `cloud:create` offers to install OpenTofu for you if neither is found.
 - An SSH key pair (for the VPS path).
+
+## AWS IAM Permissions {#aws-iam-permissions}
+
+When provisioning on AWS (`--provider=aws --vps` or creating a Dev Box), LaraKube uses OpenTofu to provision an EC2 instance, security group, SSH key pair, gp3 EBS volume, and query default VPC subnets.
+
+### Option 1: 1-Click AWS Managed Policy (Fastest)
+In the AWS IAM Console, when creating or modifying your IAM user:
+1. Select **Attach policies directly**.
+2. Search for and check **`AmazonEC2FullAccess`**.
+3. Generate an Access Key (under *Security credentials* &rarr; *CLI*) and supply it to LaraKube.
+
+### Option 2: Minimal Least-Privilege Custom Policy
+For locked-down enterprise environments that require least privilege, create a custom IAM policy in AWS with the following JSON:
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "LaraKubeEC2LeastPrivilege",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:DescribeVpcs",
+        "ec2:DescribeSubnets",
+        "ec2:DescribeInstanceTypeOfferings",
+        "ec2:DescribeImages",
+        "ec2:DescribeKeyPairs",
+        "ec2:ImportKeyPair",
+        "ec2:DeleteKeyPair",
+        "ec2:DescribeSecurityGroups",
+        "ec2:CreateSecurityGroup",
+        "ec2:DeleteSecurityGroup",
+        "ec2:AuthorizeSecurityGroupIngress",
+        "ec2:AuthorizeSecurityGroupEgress",
+        "ec2:RevokeSecurityGroupIngress",
+        "ec2:RevokeSecurityGroupEgress",
+        "ec2:DescribeInstances",
+        "ec2:DescribeInstanceStatus",
+        "ec2:RunInstances",
+        "ec2:StartInstances",
+        "ec2:StopInstances",
+        "ec2:TerminateInstances",
+        "ec2:ModifyInstanceAttribute",
+        "ec2:DescribeVolumes",
+        "ec2:CreateVolume",
+        "ec2:AttachVolume",
+        "ec2:DeleteVolume",
+        "ec2:DescribeTags",
+        "ec2:CreateTags",
+        "ec2:DeleteTags"
+      ],
+      "Resource": "*"
+    }
+  ]
+}
+```
 
 ## Provision a VPS
 

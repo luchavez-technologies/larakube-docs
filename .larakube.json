@@ -56,7 +56,7 @@
             "managed": [],
             "plex": [],
             "hosts": {
-                "web": "cli.larakube.app"
+                "web": "docs.larakube.app"
             },
             "additionalWebHosts": [],
             "addFeatures": [],

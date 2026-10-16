@@ -73,7 +73,7 @@ metadata:
     external-dns.alpha.kubernetes.io/cloudflare-proxied: "true"
 spec:
   rules:
-    - host: cli.larakube.app
+    - host: docs.larakube.app
       http:
         paths:
           - path: /
@@ -85,4 +85,4 @@ spec:
                   number: 80
   tls:
     - hosts:
-        - cli.larakube.app
+        - docs.larakube.app

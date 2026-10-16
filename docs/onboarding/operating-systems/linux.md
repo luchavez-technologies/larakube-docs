@@ -16,7 +16,7 @@ On Linux, LaraKube CLI runs k3s as a native system service — no VM, no transla
 
 ### 1. Install LaraKube CLI
 ```bash
-curl -fsSL https://cli.larakube.app/install.sh | bash
+curl -fsSL https://docs.larakube.app/install.sh | bash
 ```
 
 ### 2. Run setup

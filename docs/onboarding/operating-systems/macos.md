@@ -66,7 +66,7 @@ brew upgrade larakube
 
 #### Option B — Standalone binary
 ```bash
-curl -fsSL https://cli.larakube.app/install.sh | bash
+curl -fsSL https://docs.larakube.app/install.sh | bash
 ```
 
 ### 2. Enable Kubernetes

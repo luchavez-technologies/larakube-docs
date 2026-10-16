@@ -11,7 +11,7 @@ LaraKube CLI is designed for speed and stability. You can get up and running wit
 The fastest way to install LaraKube CLI is using our automated installer. This will download the latest **standalone binary** for your architecture, install it globally, and initialize your configuration.
 
 ```bash
-curl -fsSL https://cli.larakube.app/install.sh | bash
+curl -fsSL https://docs.larakube.app/install.sh | bash
 ```
 
 > 🔐 **Note:** The installer will ask for your `sudo` password to move the binary into your global `/usr/local/bin` directory.
@@ -23,7 +23,7 @@ a fix or feature that has not reached a tagged release yet — it is unstable by
 definition and may be broken.
 
 ```bash
-curl -fsSL https://cli.larakube.app/install.sh | bash -s -- --canary
+curl -fsSL https://docs.larakube.app/install.sh | bash -s -- --canary
 ```
 
 The installer puts canary at `/usr/local/bin/larakube`, **replacing** a stable

@@ -7,8 +7,8 @@ set -e
 
 # Channel: stable (default) or canary — the tip of develop, republished under a
 # single "canary" release tag on every push. Set either way:
-#   curl -fsSL https://cli.larakube.app/install.sh | bash -s -- --canary
-#   curl -fsSL https://cli.larakube.app/install.sh | LARAKUBE_CHANNEL=canary bash
+#   curl -fsSL https://docs.larakube.app/install.sh | bash -s -- --canary
+#   curl -fsSL https://docs.larakube.app/install.sh | LARAKUBE_CHANNEL=canary bash
 CHANNEL="${LARAKUBE_CHANNEL:-stable}"
 for arg in "$@"; do
     case "$arg" in

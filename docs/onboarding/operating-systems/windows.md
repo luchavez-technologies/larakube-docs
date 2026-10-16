@@ -45,7 +45,7 @@ Open your Ubuntu (or other Linux) terminal. All subsequent commands must be run 
 
 ### 2. Install LaraKube CLI
 ```bash
-curl -fsSL https://cli.larakube.app/install.sh | bash
+curl -fsSL https://docs.larakube.app/install.sh | bash
 ```
 
 ### 3. Run setup

@@ -30,7 +30,7 @@ are cluster-scoped, and the registry that tracks them lives in the cluster itsel
 ## 1. Install the CLI
 
 ```bash
-curl -fsSL https://cli.larakube.app/install.sh | bash
+curl -fsSL https://docs.larakube.app/install.sh | bash
 ```
 
 ## 2. Set up this machine

@@ -9,7 +9,7 @@ const config: Config = {
   tagline: 'Your apps and your team’s tools, on servers you own',
   favicon: 'img/larakube-logo.svg',
 
-  url: 'https://cli.larakube.app',
+  url: 'https://docs.larakube.app',
   baseUrl: '/',
 
   organizationName: 'Luchavez Techonologies',

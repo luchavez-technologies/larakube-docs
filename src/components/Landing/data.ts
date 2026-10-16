@@ -171,7 +171,7 @@ export const builtIn: Capability[] = [
   { title: 'Works with AI agents', body: 'Register the MCP server so your coding agent can inspect and operate the project.', command: 'mcp:register', icon: 'bot' },
 ];
 
-export const installCommand = 'curl -fsSL https://cli.larakube.app/install.sh | bash';
+export const installCommand = 'curl -fsSL https://docs.larakube.app/install.sh | bash';
 
 /** Same installer, canary channel — it replaces the stable binary rather than sitting beside it. */
-export const canaryInstallCommand = 'curl -fsSL https://cli.larakube.app/install.sh | bash -s -- --canary';
+export const canaryInstallCommand = 'curl -fsSL https://docs.larakube.app/install.sh | bash -s -- --canary';

@@ -13,7 +13,7 @@ Go to the [download page](/download). It detects your system and offers the righ
 
 - **macOS:** open the `.dmg` and drag the app to Applications. The build is not signed yet, so right-click the app and choose **Open** the first time.
 - **Linux:** make the AppImage executable and run it, or install the `.deb`.
-- **Windows:** see [Windows (WSL)](/docs/desktop/windows).
+- **Windows:** run the installer. The build is not signed yet, so when SmartScreen warns you, choose **More info** then **Run anyway**. See [Windows](/docs/desktop/windows) for what Setup does on first run.
 
 ## 2. Let Setup install what it needs
 

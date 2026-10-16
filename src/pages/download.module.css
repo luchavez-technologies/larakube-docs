@@ -52,19 +52,31 @@
 }
 
 .button {
-  display: inline-block;
-  padding: 0.8rem 1.6rem;
-  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem 2rem;
+  border-radius: 10px;
   background: #d1261b;
   color: #fff;
+  font-size: 1.1rem;
   font-weight: 700;
   text-decoration: none;
+  box-shadow: 0 4px 14px rgba(209, 38, 27, 0.4);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
 }
 
 .button:hover {
   background: #b01f16;
   color: #fff;
   text-decoration: none;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(209, 38, 27, 0.5);
+}
+
+.button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(209, 38, 27, 0.4);
 }
 
 .dim {

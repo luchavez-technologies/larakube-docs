@@ -20,6 +20,7 @@ type Channel = 'stable' | 'canary';
  * too few for a room of people sharing one Wi-Fi).
  */
 const FILES = {
+  win: 'LaraKube-Desktop-windows-x64-setup.exe',
   linux: 'LaraKube-Desktop-linux-x64.AppImage',
   deb: 'LaraKube-Desktop-linux-x64.deb',
   macArm: 'LaraKube-Desktop-mac-arm64.dmg',
@@ -31,9 +32,8 @@ const downloadUrl = (channel: Channel, file: string) =>
     ? `${RELEASES}/download/canary/${file}`
     : `${RELEASES}/latest/download/${file}`;
 
-/** Fetch, make executable and start the Linux build from inside Ubuntu. */
-const wslCommand = (channel: Channel) =>
-  `curl -fL -o LaraKube-Desktop.AppImage ${downloadUrl(channel, FILES.linux)}\nchmod +x LaraKube-Desktop.AppImage\n./LaraKube-Desktop.AppImage`;
+const fileFor = (os: Os, channel: Channel) =>
+  downloadUrl(channel, os === 'windows' ? FILES.win : os === 'mac' ? FILES.macArm : FILES.linux);
 
 function detectOs(): Os {
   if (typeof navigator === 'undefined') return 'linux';
@@ -60,10 +60,10 @@ export default function Download(): React.JSX.Element {
   useEffect(() => setOs(detectOs()), []);
 
   const cli = channel === 'canary' ? canaryInstallCommand : installCommand;
-  const label = os === 'windows' ? 'Windows (WSL)' : os === 'mac' ? 'macOS' : 'Linux';
+  const label = os === 'windows' ? 'Windows' : os === 'mac' ? 'macOS' : 'Linux';
 
   return (
-    <Layout title={`Download ${brand.desktop}`} description={`Download ${brand.desktop} for Windows (WSL) or Linux.`}>
+    <Layout title={`Download ${brand.desktop}`} description={`Download ${brand.desktop} for Windows, macOS or Linux.`}>
       <main className={styles.page}>
         <div className={styles.inner}>
           <Heading as="h1" className={styles.title}>
@@ -89,13 +89,20 @@ export default function Download(): React.JSX.Element {
           </div>
 
           <div className={styles.card}>
-            <a className={styles.button} href={downloadUrl(channel, os === 'mac' ? FILES.macArm : FILES.linux)}>
-              {os === 'windows' ? 'Download the Linux build (for WSL)' : `Download ${channel === 'canary' ? 'canary' : 'stable'}`}
+            <a className={styles.button} href={fileFor(os, channel)}>
+              <svg viewBox="0 0 24 24" width={20} height={20} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              {`Download ${channel === 'canary' ? 'canary' : 'stable'}`}
             </a>
             <p className={styles.dim}>
-              {os === 'mac' ? 'For Apple silicon (M1 or newer).' : 'AppImage for 64-bit Linux.'}{' '}
+              {os === 'windows' && '.exe installer for 64-bit Windows.'}
+              {os === 'mac' && 'For Apple silicon (M1 or newer).'}
+              {os === 'linux' && 'AppImage for 64-bit Linux.'}{' '}
               {os === 'mac' && <a href={downloadUrl(channel, FILES.macIntel)}>Intel Mac</a>}
-              {os !== 'mac' && <a href={downloadUrl(channel, FILES.deb)}>.deb package</a>}
+              {os === 'linux' && <a href={downloadUrl(channel, FILES.deb)}>.deb package</a>}
             </p>
             {!stableReleased && (
               <p className={styles.dim}>There is no stable release yet. Canary is the newest build, so it may be broken.</p>
@@ -110,28 +117,10 @@ export default function Download(): React.JSX.Element {
 
           {os === 'windows' && (
             <section>
-              <Heading as="h2">On Windows, run it inside WSL</Heading>
+              <Heading as="h2">On Windows</Heading>
               <p>
-                {brand.desktop} runs inside Windows Subsystem for Linux, which is why the download is the Linux build.
-                You need Windows 11, which shows Linux apps in a normal window.
-              </p>
-              <ol>
-                <li>
-                  Open PowerShell as administrator, run <code>wsl --install</code>, and restart.
-                </li>
-                <li>Open the <strong>Ubuntu</strong> app. The next commands run there, not in Windows.</li>
-                <li>
-                  Download and start {brand.desktop} in one go (this saves the file inside Ubuntu, so you do not need
-                  the button above):
-                  <pre>
-                    <code>{wslCommand(channel)}</code>
-                  </pre>
-                </li>
-              </ol>
-              <p>
-                If it says it cannot run because of <code>FUSE</code>, run{' '}
-                <code>sudo apt install -y libfuse2t64</code> (or <code>libfuse2</code> on older Ubuntu) and try again, or
-                start it with <code>./LaraKube-Desktop.AppImage --appimage-extract-and-run</code>.
+                Run the installer and follow the prompts. The build isn&rsquo;t signed yet, so Windows SmartScreen
+                will warn you — choose <strong>More info</strong>, then <strong>Run anyway</strong>.
               </p>
             </section>
           )}

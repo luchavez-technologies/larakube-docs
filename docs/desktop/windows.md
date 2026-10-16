@@ -1,33 +1,25 @@
 ---
 sidebar_position: 2
-title: Windows (WSL)
-description: Run LaraKube Desktop on Windows through the Windows Subsystem for Linux.
+title: Windows
+description: Install LaraKube Desktop natively on Windows.
 ---
-# Windows (WSL)
+# Windows
 
-On Windows, LaraKube Desktop runs inside the Windows Subsystem for Linux (WSL), the same way the [LaraKube CLI](/docs/onboarding/operating-systems/windows) does.
+LaraKube Desktop installs like a normal Windows app — no manual WSL setup, no Ubuntu app to open. You never see a
+terminal.
 
-:::note New in 0.0.1
-Running Desktop through WSL is new in 0.0.1. If something does not work, please [tell us](https://github.com/luchavez-technologies/larakube-desktop/issues).
-:::
+Under the hood, the LaraKube CLI itself still needs Linux, so the app turns on WSL and imports its own private Linux
+(separate from any Ubuntu you may already have) the first time you run Setup. This part of Windows support is newer
+than macOS and Linux, so if something looks off, please [tell us](https://github.com/luchavez-technologies/larakube-desktop/issues).
 
 ## What you need
 
-- **Windows 11.** It shows Linux apps in a normal window (WSLg).
-- **WSL with Ubuntu.**
+- **Windows 10 or 11, 64-bit**, with virtualization enabled (on by default on most machines).
 
 ## Steps
 
-1. Open PowerShell as administrator, run `wsl --install`, and restart.
-2. Open the **Ubuntu** app.
-3. Download and start it inside Ubuntu (the file is saved in Ubuntu, not in Windows):
-
-   ```bash
-   curl -fL -o LaraKube-Desktop.AppImage https://github.com/luchavez-technologies/larakube-desktop/releases/download/canary/LaraKube-Desktop-linux-x64.AppImage
-   chmod +x LaraKube-Desktop.AppImage
-   ./LaraKube-Desktop.AppImage
-   ```
-
-   If it complains about `FUSE`, run `sudo apt install -y libfuse2t64` (or `libfuse2` on older Ubuntu), or start it with `./LaraKube-Desktop.AppImage --appimage-extract-and-run`.
-
-4. Continue with [Setup](/docs/desktop/get-started#2-let-setup-install-what-it-needs).
+1. Download the installer from the [download page](/download) and run it.
+2. The build isn't signed yet, so Windows SmartScreen will warn you. Choose **More info**, then **Run anyway**.
+3. Open **Setup**. It turns on WSL (one administrator prompt, possibly one restart) and downloads LaraKube's own
+   Linux image — you don't install or configure anything by hand.
+4. Continue with the rest of [Setup](/docs/desktop/get-started#2-let-setup-install-what-it-needs).

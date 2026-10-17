@@ -5,7 +5,7 @@ import {FRAMEWORKS, FRAMEWORK_GROUPS, STATUS_LABELS} from '@site/src/data/framew
 import styles from './styles.module.css';
 
 /** Every framework, grouped by language, each card linking to its page. */
-export default function FrameworkGrid(): JSX.Element {
+export default function FrameworkGrid(): React.JSX.Element {
   return (
     <div>
       {FRAMEWORK_GROUPS.map((group) => (

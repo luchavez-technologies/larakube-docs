@@ -175,3 +175,8 @@ export const installCommand = 'curl -fsSL https://docs.larakube.app/install.sh |
 
 /** Same installer, canary channel — it replaces the stable binary rather than sitting beside it. */
 export const canaryInstallCommand = 'curl -fsSL https://docs.larakube.app/install.sh | bash -s -- --canary';
+
+export const winInstallCommand = 'irm https://docs.larakube.app/install.ps1 | iex';
+
+export const winCanaryInstallCommand = '$env:LARAKUBE_CHANNEL="canary"; irm https://docs.larakube.app/install.ps1 | iex';
+

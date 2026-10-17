@@ -4,7 +4,7 @@ import {COMMONS_LABELS, STATUS_LABELS, getFramework} from '@site/src/data/framew
 import styles from './styles.module.css';
 
 /** The logo, command and honest status that open every framework page. */
-export default function FrameworkHeader({slug}: {slug: string}): JSX.Element {
+export default function FrameworkHeader({slug}: {slug: string}): React.JSX.Element {
   const framework = getFramework(slug);
   const commands = [framework.command, ...framework.aliases];
 

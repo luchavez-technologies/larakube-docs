@@ -3,12 +3,33 @@ sidebar_position: 1
 title: Installation
 description: Professional installation guide for LaraKube CLI. Learn how to install the standalone binary and prepare your environment for Laravel on Kubernetes.
 ---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 # Installation
 
 LaraKube CLI is designed for speed and stability. You can get up and running with a single command, or choose a manual installation if you prefer more control.
 
 ## ⚡️ One-Step Installation (Recommended)
-The fastest way to install LaraKube CLI is using our automated installer. This will download the latest **standalone binary** for your architecture, install it globally, and initialize your configuration.
+
+The fastest way to install LaraKube CLI is using our automated installer. This downloads the latest **standalone binary** for your architecture, installs it globally, and initializes your configuration.
+
+<Tabs groupId="operating-system">
+  <TabItem value="windows" label="Windows (PowerShell)" default>
+
+Open **Windows Terminal** (PowerShell) and run:
+
+```powershell
+irm https://docs.larakube.app/install.ps1 | iex
+```
+
+> 💡 **Note:** Installs `larakube.exe` into `$HOME\.larakube\bin` and automatically adds it to your user `PATH`. Windows Terminal commands automatically orchestrate the underlying WSL2 Kubernetes engine.
+
+  </TabItem>
+  <TabItem value="macos-linux" label="macOS & Linux">
+
+Open your terminal and run:
 
 ```bash
 curl -fsSL https://docs.larakube.app/install.sh | bash
@@ -16,38 +37,42 @@ curl -fsSL https://docs.larakube.app/install.sh | bash
 
 > 🔐 **Note:** The installer will ask for your `sudo` password to move the binary into your global `/usr/local/bin` directory.
 
+  </TabItem>
+</Tabs>
+
 ### Installing a canary build
 
-Canary is the tip of `develop`, republished on every push. Use it when you need
-a fix or feature that has not reached a tagged release yet — it is unstable by
-definition and may be broken.
+Canary is the tip of `develop`, republished on every push. Use it when you need a fix or feature that has not reached a tagged release yet — it is unstable by definition and may be broken.
+
+<Tabs groupId="operating-system">
+  <TabItem value="windows" label="Windows (PowerShell)" default>
+
+```powershell
+$env:LARAKUBE_CHANNEL="canary"; irm https://docs.larakube.app/install.ps1 | iex
+```
+
+  </TabItem>
+  <TabItem value="macos-linux" label="macOS & Linux">
 
 ```bash
 curl -fsSL https://docs.larakube.app/install.sh | bash -s -- --canary
 ```
 
-The installer puts canary at `/usr/local/bin/larakube`, **replacing** a stable
-build already installed there. That is deliberate — `--canary` is an explicit
-choice — but it means `larakube` is the canary from then on, until you switch
-back with `larakube update` or re-run the installer with `--stable`.
-
-This is the path to use on **WSL and Linux**, where Homebrew is not available.
-On macOS you can use Homebrew instead, which installs canary **side by side**
-with stable as a separate `larakube-canary` command:
+On macOS, you can also install canary side-by-side using Homebrew:
 
 ```bash
 brew install luchavez-technologies/larakube/larakube-canary
 ```
 
-Once installed, move between channels at any time:
+  </TabItem>
+</Tabs>
+
+Once installed, you can move between channels at any time:
 
 ```bash
 larakube update            # latest stable release
 larakube update --canary   # latest canary build
 ```
-
-A Homebrew-managed install updates through `brew` instead, and `larakube update`
-will say so rather than replacing the binary behind Homebrew's back.
 
 ---
 
@@ -97,7 +122,7 @@ larakube about
 To enjoy seamless HTTPS without browser warnings, you should trust the LaraKube Local CA on your host machine.
 
 ```bash
-# Works on macOS, Linux, and Windows WSL2
+# Works on macOS, Linux, and Windows (PowerShell / Windows Terminal)
 larakube trust
 ```
 

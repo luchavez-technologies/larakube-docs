@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import clsx from 'clsx';
 import Link from '@docusaurus/Link';
 import Head from '@docusaurus/Head';
@@ -23,6 +23,8 @@ import {
   builtIn,
   installCommand,
   canaryInstallCommand,
+  winInstallCommand,
+  winCanaryInstallCommand,
   type Framework,
   type Driver,
 } from '../components/Landing/data';
@@ -38,19 +40,40 @@ const STEPS: { icon: IconName; title: string; body: string; command: string; to:
   { icon: 'rocket', title: 'Ship it', body: 'Build the image, push it and roll it out. CI does the same on every merge.', command: 'cloud:deploy', to: '/docs/deployment/overview' },
 ];
 
-function CopyInstall({ command = installCommand, className }: { command?: string; className?: string }) {
+function detectOs(): 'windows' | 'mac' | 'linux' {
+  if (typeof navigator === 'undefined') return 'linux';
+  const forced = new URLSearchParams(window.location.search).get('os');
+  if (forced === 'windows' || forced === 'linux' || forced === 'mac') return forced;
+  const ua = navigator.userAgent.toLowerCase();
+  if (ua.includes('win')) return 'windows';
+  if (ua.includes('mac')) return 'mac';
+  return 'linux';
+}
+
+function CopyInstall({ command, isCanary, className }: { command?: string; isCanary?: boolean; className?: string }) {
   const [copied, setCopied] = useState(false);
+  const [isWin, setIsWin] = useState(false);
+
+  useEffect(() => {
+    setIsWin(detectOs() === 'windows');
+  }, []);
+
+  const activeCommand = command ?? (
+    isWin
+      ? (isCanary ? winCanaryInstallCommand : winInstallCommand)
+      : (isCanary ? canaryInstallCommand : installCommand)
+  );
 
   const copy = () => {
-    navigator.clipboard.writeText(command);
+    navigator.clipboard.writeText(activeCommand);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
   return (
     <button type="button" className={clsx(styles.install, className)} onClick={copy}>
-      <span className={styles.prompt} aria-hidden="true">$</span>
-      <code>{command}</code>
+      <span className={styles.prompt} aria-hidden="true">{isWin ? '>' : '$'}</span>
+      <code>{activeCommand}</code>
       <span className={styles.installAction}>
         <Icon name={copied ? 'check' : 'copy'} size={18} />
         <span className={styles.srOnly}>{copied ? 'Copied' : 'Copy install command'}</span>
@@ -358,7 +381,7 @@ function GetStarted() {
               can afford to break — then <Link to={`${GITHUB}/issues`}>tell us what broke</Link>.
             </span>
           </p>
-          <CopyInstall command={canaryInstallCommand} className={clsx(styles.installCentered, styles.installGhost)} />
+          <CopyInstall isCanary className={clsx(styles.installCentered, styles.installGhost)} />
         </div>
         <ul className={styles.ctaLinks}>
           <li><Link to={GITHUB}><Icon name="github" size={18} />Star on GitHub</Link></li>

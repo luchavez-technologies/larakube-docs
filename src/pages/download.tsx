@@ -6,7 +6,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 import styles from './download.module.css';
 import {brand, stableReleased} from '../brand';
-import {installCommand, canaryInstallCommand} from '../components/Landing/data';
+import {installCommand, canaryInstallCommand, winInstallCommand, winCanaryInstallCommand} from '../components/Landing/data';
 
 const REPO = 'luchavez-technologies/larakube-desktop';
 const RELEASES = `https://github.com/${REPO}/releases`;
@@ -59,7 +59,9 @@ export default function Download(): React.JSX.Element {
   const [channel, setChannel] = useState<Channel>(stableReleased ? 'stable' : 'canary');
   useEffect(() => setOs(detectOs()), []);
 
-  const cli = channel === 'canary' ? canaryInstallCommand : installCommand;
+  const cli = os === 'windows'
+    ? (channel === 'canary' ? winCanaryInstallCommand : winInstallCommand)
+    : (channel === 'canary' ? canaryInstallCommand : installCommand);
   const label = os === 'windows' ? 'Windows' : os === 'mac' ? 'macOS' : 'Linux';
 
   return (

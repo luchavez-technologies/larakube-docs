@@ -1,160 +1,287 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
 import styles from './download.module.css';
-import {brand, stableReleased} from '../brand';
-import {installCommand, canaryInstallCommand, winInstallCommand, winCanaryInstallCommand} from '../components/Landing/data';
+import { brand, stableReleased } from '../brand';
+import Icon from '../components/Landing/Icon';
+import {
+  installCommand,
+  canaryInstallCommand,
+  winInstallCommand,
+  winCanaryInstallCommand,
+} from '../components/Landing/data';
+import {
+  FILES,
+  downloadUrl,
+  type Channel,
+} from '../components/Landing/DownloadDropdown';
 
 const REPO = 'luchavez-technologies/larakube-desktop';
 const RELEASES = `https://github.com/${REPO}/releases`;
 
-type Os = 'windows' | 'linux' | 'mac';
-type Channel = 'stable' | 'canary';
+type Os = 'mac' | 'windows' | 'linux';
 
-/**
- * The release workflow publishes every installer under a fixed name, so these
- * links need no GitHub API call (which allows only 60 per hour per network, far
- * too few for a room of people sharing one Wi-Fi).
- */
-const FILES = {
-  win: 'LaraKube-Desktop-windows-x64-setup.exe',
-  linux: 'LaraKube-Desktop-linux-x64.AppImage',
-  deb: 'LaraKube-Desktop-linux-x64.deb',
-  macArm: 'LaraKube-Desktop-mac-arm64.dmg',
-  macIntel: 'LaraKube-Desktop-mac-x64.dmg',
-} as const;
-
-const downloadUrl = (channel: Channel, file: string) =>
-  channel === 'canary'
-    ? `${RELEASES}/download/canary/${file}`
-    : `${RELEASES}/latest/download/${file}`;
-
-const fileFor = (os: Os, channel: Channel) =>
-  downloadUrl(channel, os === 'windows' ? FILES.win : os === 'mac' ? FILES.macArm : FILES.linux);
-
-function detectOs(): Os {
-  if (typeof navigator === 'undefined') return 'linux';
-  // ?os=windows|linux|mac shows another system's instructions.
+function detectInitialOs(): Os {
+  if (typeof navigator === 'undefined') return 'mac';
   const forced = new URLSearchParams(window.location.search).get('os');
   if (forced === 'windows' || forced === 'linux' || forced === 'mac') return forced;
   const ua = navigator.userAgent.toLowerCase();
   if (ua.includes('win')) return 'windows';
-  if (ua.includes('mac')) return 'mac';
-  return 'linux';
+  if (ua.includes('linux')) return 'linux';
+  return 'mac';
 }
 
 const TOOLS = [
-  {name: brand.cli, why: 'Runs every action the app performs.', how: 'Setup installs it.'},
-  {name: 'kubectl', why: 'Talks to your Kubernetes clusters.', how: 'Setup installs it.'},
-  {name: 'OpenTofu', why: 'Creates new cloud servers.', how: 'Setup installs it.'},
-  {name: 'Podman', why: 'Builds your apps before deploying them.', how: 'Setup installs it (Linux and WSL).'},
+  { name: brand.cli, why: 'Runs every action the app performs.', how: 'Setup installs it.' },
+  { name: 'kubectl', why: 'Talks to your Kubernetes clusters.', how: 'Setup installs it.' },
+  { name: 'OpenTofu', why: 'Creates new cloud servers.', how: 'Setup installs it.' },
+  { name: 'Podman', why: 'Builds your apps before deploying them.', how: 'Setup installs it (Linux and WSL).' },
 ];
 
 export default function Download(): React.JSX.Element {
   const setupShot = useBaseUrl('/img/desktop/setup.webp');
-  const [os, setOs] = useState<Os>('linux');
+  const [os, setOs] = useState<Os>('mac');
+  const [detectedOs, setDetectedOs] = useState<Os | null>(null);
   const [channel, setChannel] = useState<Channel>(stableReleased ? 'stable' : 'canary');
-  useEffect(() => setOs(detectOs()), []);
+  const [copiedCli, setCopiedCli] = useState(false);
 
-  const cli = os === 'windows'
-    ? (channel === 'canary' ? winCanaryInstallCommand : winInstallCommand)
-    : (channel === 'canary' ? canaryInstallCommand : installCommand);
-  const label = os === 'windows' ? 'Windows' : os === 'mac' ? 'macOS' : 'Linux';
+  useEffect(() => {
+    const detected = detectInitialOs();
+    setOs(detected);
+    setDetectedOs(detected);
+  }, []);
+
+  const cliCommand =
+    os === 'windows'
+      ? channel === 'canary'
+        ? winCanaryInstallCommand
+        : winInstallCommand
+      : channel === 'canary'
+      ? canaryInstallCommand
+      : installCommand;
+
+  const copyCli = () => {
+    navigator.clipboard.writeText(cliCommand);
+    setCopiedCli(true);
+    setTimeout(() => setCopiedCli(false), 2000);
+  };
 
   return (
-    <Layout title={`Download ${brand.desktop}`} description={`Download ${brand.desktop} for Windows, macOS or Linux.`}>
+    <Layout
+      title={`Download ${brand.desktop}`}
+      description={`Download ${brand.desktop} for macOS, Windows or Linux.`}
+    >
       <main className={styles.page}>
         <div className={styles.inner}>
           <Heading as="h1" className={styles.title}>
             Download {brand.desktop}
           </Heading>
           <p className={styles.lead}>
-            Create servers, install your team&rsquo;s tools and deploy apps without touching a terminal. Detected:{' '}
-            <strong>{label}</strong>.
+            Create servers, install your team&rsquo;s tools and deploy apps without touching a terminal.
           </p>
 
-          <div className={styles.channels} role="tablist" aria-label="Release channel">
-            {(['stable', 'canary'] as Channel[]).map((c) => (
+          <div className={styles.topControls}>
+            <div className={styles.platformTabs} role="tablist" aria-label="Select Operating System">
               <button
-                key={c}
+                type="button"
                 role="tab"
-                aria-selected={channel === c}
-                disabled={c === 'stable' && !stableReleased}
-                className={channel === c ? styles.channelOn : styles.channel}
-                onClick={() => setChannel(c)}>
-                {c === 'stable' ? (stableReleased ? 'Stable' : 'Stable (soon)') : 'Canary'}
+                aria-selected={os === 'mac'}
+                className={`${styles.platformTab} ${os === 'mac' ? styles.platformTabActive : ''}`}
+                onClick={() => setOs('mac')}
+              >
+                <Icon name="apple" size={16} />
+                <span>macOS</span>
               </button>
-            ))}
+              <button
+                type="button"
+                role="tab"
+                aria-selected={os === 'windows'}
+                className={`${styles.platformTab} ${os === 'windows' ? styles.platformTabActive : ''}`}
+                onClick={() => setOs('windows')}
+              >
+                <Icon name="windows" size={16} />
+                <span>Windows</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={os === 'linux'}
+                className={`${styles.platformTab} ${os === 'linux' ? styles.platformTabActive : ''}`}
+                onClick={() => setOs('linux')}
+              >
+                <Icon name="linux" size={16} />
+                <span>Linux</span>
+              </button>
+            </div>
+
+            <div className={styles.channels} role="tablist" aria-label="Release channel">
+              {(['stable', 'canary'] as Channel[]).map((c) => (
+                <button
+                  key={c}
+                  type="button"
+                  role="tab"
+                  aria-selected={channel === c}
+                  disabled={c === 'stable' && !stableReleased}
+                  className={channel === c ? styles.channelOn : styles.channel}
+                  onClick={() => setChannel(c)}
+                >
+                  {c === 'stable' ? (stableReleased ? 'Stable' : 'Stable (soon)') : 'Canary'}
+                </button>
+              ))}
+            </div>
           </div>
 
           <div className={styles.card}>
-            <a className={styles.button} href={fileFor(os, channel)}>
-              <svg viewBox="0 0 24 24" width={20} height={20} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                <polyline points="7 10 12 15 17 10" />
-                <line x1="12" y1="15" x2="12" y2="3" />
-              </svg>
-              {`Download ${channel === 'canary' ? 'canary' : 'stable'}`}
-            </a>
-            <p className={styles.dim}>
-              {os === 'windows' && '.exe installer for 64-bit Windows.'}
-              {os === 'mac' && 'For Apple silicon (M1 or newer).'}
-              {os === 'linux' && 'AppImage for 64-bit Linux.'}{' '}
-              {os === 'mac' && <a href={downloadUrl(channel, FILES.macIntel)}>Intel Mac</a>}
-              {os === 'linux' && <a href={downloadUrl(channel, FILES.deb)}>.deb package</a>}
-            </p>
+            {detectedOs === os && (
+              <div className={styles.detectedBanner}>
+                <Icon name="check" size={14} />
+                <span>Auto-detected for your current operating system</span>
+              </div>
+            )}
+
+            {os === 'mac' && (
+              <>
+                <div className={styles.downloadButtons}>
+                  <a className={styles.button} href={downloadUrl(channel, FILES.macArm)}>
+                    <Icon name="apple" size={20} />
+                    <span>Download for Mac (Apple Silicon)</span>
+                  </a>
+                  <a className={styles.buttonSecondary} href={downloadUrl(channel, FILES.macIntel)}>
+                    <Icon name="apple" size={18} />
+                    <span>Intel Mac (.dmg)</span>
+                  </a>
+                </div>
+                <p className={styles.dim}>
+                  Requires macOS 12 (Monterey) or later. The build is in preview: right-click the app and choose <strong>Open</strong> the first time.
+                </p>
+              </>
+            )}
+
+            {os === 'windows' && (
+              <>
+                <div className={styles.downloadButtons}>
+                  <a className={styles.button} href={downloadUrl(channel, FILES.win)}>
+                    <Icon name="windows" size={20} />
+                    <span>Download for Windows (AMD64)</span>
+                  </a>
+                </div>
+                <p className={styles.dim}>
+                  Requires 64-bit Windows 10/11 with WSL2. When Windows SmartScreen appears, choose <strong>More info</strong> &rarr; <strong>Run anyway</strong>.
+                </p>
+              </>
+            )}
+
+            {os === 'linux' && (
+              <>
+                <div className={styles.downloadButtons}>
+                  <a className={styles.button} href={downloadUrl(channel, FILES.linuxAppImage)}>
+                    <Icon name="linux" size={20} />
+                    <span>Download AppImage (64-bit)</span>
+                  </a>
+                  <a className={styles.buttonSecondary} href={downloadUrl(channel, FILES.linuxDeb)}>
+                    <Icon name="download" size={18} />
+                    <span>Debian / Ubuntu (.deb)</span>
+                  </a>
+                </div>
+                <p className={styles.dim}>
+                  Requires glibc 2.31+ or modern systemd Linux distributions with rootless Podman.
+                </p>
+              </>
+            )}
+
             {!stableReleased && (
-              <p className={styles.dim}>There is no stable release yet. Canary is the newest build, so it may be broken.</p>
+              <p className={styles.dim}>
+                There is no stable release yet. Canary is the newest automated build.
+              </p>
             )}
             {channel === 'canary' && stableReleased && (
-              <p className={styles.dim}>Canary is the tip of develop and may be broken. Stable is the safe choice.</p>
+              <p className={styles.dim}>
+                Canary is built from the tip of develop. Stable is recommended for production.
+              </p>
             )}
-            <p className={styles.dim}>
-              <Link href={RELEASES}>All builds</Link>
-            </p>
           </div>
 
-          {os === 'windows' && (
-            <section>
-              <Heading as="h2">On Windows</Heading>
-              <p>
-                Run the installer and follow the prompts. The build isn&rsquo;t signed yet, so Windows SmartScreen
-                will warn you — choose <strong>More info</strong>, then <strong>Run anyway</strong>.
-              </p>
-            </section>
-          )}
+          <section>
+            <Heading as="h2">All Platforms & Architectures</Heading>
+            <p className={styles.dim}>Need an installer for a teammate on another operating system? Grab direct builds below:</p>
+            <div className={styles.matrixGrid}>
+              <div className={styles.matrixCard}>
+                <div className={styles.matrixHeader}>
+                  <Icon name="apple" size={18} />
+                  <span>macOS</span>
+                </div>
+                <div className={styles.matrixList}>
+                  <a className={styles.matrixLink} href={downloadUrl(channel, FILES.macArm)}>
+                    <Icon name="download" size={14} />
+                    <span>Apple Silicon (.dmg)</span>
+                  </a>
+                  <a className={styles.matrixLink} href={downloadUrl(channel, FILES.macIntel)}>
+                    <Icon name="download" size={14} />
+                    <span>Intel x86_64 (.dmg)</span>
+                  </a>
+                </div>
+              </div>
 
-          {os === 'linux' && (
-            <section>
-              <Heading as="h2">Run it</Heading>
-              <pre>
-                <code>chmod +x LaraKube*.AppImage{'\n'}./LaraKube*.AppImage</code>
-              </pre>
-              <p>
-                Or install the <code>.deb</code> with <code>sudo apt install ./larakube-desktop*.deb</code>.
-              </p>
-            </section>
-          )}
+              <div className={styles.matrixCard}>
+                <div className={styles.matrixHeader}>
+                  <Icon name="windows" size={18} />
+                  <span>Windows</span>
+                </div>
+                <div className={styles.matrixList}>
+                  <a className={styles.matrixLink} href={downloadUrl(channel, FILES.win)}>
+                    <Icon name="download" size={14} />
+                    <span>Windows x64 (.exe)</span>
+                  </a>
+                </div>
+              </div>
 
-          {os === 'mac' && (
-            <section>
-              <Heading as="h2">On macOS</Heading>
-              <p>
-                The build isn&rsquo;t signed yet. Right-click the app and choose Open the first time.
-              </p>
-            </section>
-          )}
+              <div className={styles.matrixCard}>
+                <div className={styles.matrixHeader}>
+                  <Icon name="linux" size={18} />
+                  <span>Linux</span>
+                </div>
+                <div className={styles.matrixList}>
+                  <a className={styles.matrixLink} href={downloadUrl(channel, FILES.linuxAppImage)}>
+                    <Icon name="download" size={14} />
+                    <span>AppImage x64</span>
+                  </a>
+                  <a className={styles.matrixLink} href={downloadUrl(channel, FILES.linuxDeb)}>
+                    <Icon name="download" size={14} />
+                    <span>Debian / Ubuntu (.deb)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section>
+            <Heading as="h2">Prefer the Command Line?</Heading>
+            <p>
+              The LaraKube CLI provides all core features directly in your shell. Run this in your terminal:
+            </p>
+            <div className={styles.cliBox}>
+              <code>{cliCommand}</code>
+              <button type="button" className={styles.cliCopyBtn} onClick={copyCli}>
+                <Icon name={copiedCli ? 'check' : 'copy'} size={14} />
+                <span>{copiedCli ? 'Copied' : 'Copy'}</span>
+              </button>
+            </div>
+          </section>
 
           <section>
             <Heading as="h2">First launch: Setup installs the rest</Heading>
             <p>
-              Open <strong>Setup</strong> in the app. It checks what is on your machine and installs the missing
+              Open <strong>Setup</strong> in the app. It checks what is on your machine and installs missing
               command-line tools with one click each, including Podman on Linux and WSL.
             </p>
-            <img className={styles.shot} src={setupShot} alt={`The ${brand.desktop} Setup page listing the tools it checks.`} />
+            <img
+              className={styles.shot}
+              src={setupShot}
+              alt={`The ${brand.desktop} Setup page listing the tools it checks.`}
+            />
             <table className={styles.table}>
               <thead>
                 <tr>
@@ -174,8 +301,8 @@ export default function Download(): React.JSX.Element {
               </tbody>
             </table>
             <p>
-              Prefer the terminal? The CLI installs on its own: <code>{cli}</code>. Then <strong>Deploy your first
-              app</strong> or install a tool from the Tools page. See the <Link to="/docs">documentation</Link>.
+              Ready to learn more? Check out the <Link to="/docs">documentation</Link> and the{' '}
+              <Link to="/docs/onboarding/first-app">First App Tutorial</Link>.
             </p>
           </section>
         </div>

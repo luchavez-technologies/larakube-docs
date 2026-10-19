@@ -56,9 +56,9 @@ larakube setup
 ```
 
 Running `larakube setup` from Windows Terminal:
-- Configures `%USERPROFILE%\.wslconfig` with **mirrored networking** (`networkingMode=mirrored`) so all local ports and `.dev.test` domains route seamlessly to Windows localhost without NAT hurdles.
+- Configures `%USERPROFILE%\.wslconfig` with **mirrored networking** (`networkingMode=mirrored`) so all local ports and `.test` domains route seamlessly to Windows localhost without NAT hurdles.
 - Synchronizes the inner WSL CLI engine (`larakube-linux-x64`).
-- Installs Docker Engine and k3s inside WSL2.
+- Installs Docker Engine and k3s inside WSL2 with Traefik configured on `hostNetwork: true`.
 - Prompts for a clean WSL restart if `.wslconfig` networking was updated.
 
 ### 3. Trust SSL Certificates
@@ -67,7 +67,7 @@ Running `larakube setup` from Windows Terminal:
 larakube trust
 ```
 
-This uses native `certutil.exe` to register the LaraKube Local Root CA into the Windows Certificate Store. Edge, Chrome, and Brave on Windows will immediately trust your local `.dev.test` HTTPS domains.
+This uses native `certutil.exe` to register the LaraKube Local Root CA into the Windows Certificate Store. Edge, Chrome, and Brave on Windows will immediately trust your local `.test` HTTPS domains.
 
 ### 4. Create and Start Your First App
 
@@ -78,6 +78,23 @@ larakube up
 ```
 
 All operational verbs (`up`, `down`, `artisan`, `composer`, `npm`, `heal`) execute seamlessly through the WSL bridge while keeping you in Windows Terminal.
+
+During `larakube up`, LaraKube syncs your project domains (`my-app.test`, `traefik.test`, etc.) into Windows `hosts` (`C:\Windows\System32\drivers\etc\hosts`) mapping to `127.0.0.1` with a single UAC prompt.
+
+---
+
+## 🌐 Local Networking & DNS Architecture
+
+On Windows, LaraKube uses a rock-solid, zero-conflict networking model:
+
+1. **RFC 2606 `.test` TLD**: All local applications default to `.test` (e.g. `https://my-app.test`).
+2. **Direct Ingress via `hostNetwork: true`**: Traefik binds directly to ports 80 and 443 in the WSL root network namespace.
+3. **WSL2 Mirrored Networking**: With `networkingMode=mirrored`, ports 80 and 443 are immediately accessible from Windows browsers at `127.0.0.1`.
+4. **Clean `hosts` Synchronization**: Domain names are resolved via `C:\Windows\System32\drivers\etc\hosts`. LaraKube synchronizes these entries during `larakube up` or `larakube hosts`.
+
+:::note Why Not DNSMasq or NRPT on Windows?
+Windows runs host services (`svchost.exe` / `SharedAccess` / Internet Connection Sharing) that listen on host port `0.0.0.0:53`. In WSL2 mirrored networking, this creates a port conflict that prevents Linux DNS forwarders like `dnsmasq` from binding port 53, resulting in connection reset errors (`Win32Exception 10054`). Syncing entries in Windows `hosts` ensures 100% reliable resolution without conflicting with Windows network services.
+:::
 
 ---
 

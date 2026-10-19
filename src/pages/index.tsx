@@ -10,6 +10,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 import styles from './index.module.css';
 import { brand } from '../brand';
 import HeroCarousel from '../components/Landing/HeroCarousel';
+import DownloadDropdown from '../components/Landing/DownloadDropdown';
 import Icon from '../components/Landing/Icon';
 import type { IconName } from '../components/Landing/icons';
 import { brands } from '../components/Landing/brands';
@@ -111,10 +112,7 @@ function Hero() {
             your repo, so nothing is locked in.
           </p>
           <div className={styles.heroActions}>
-            <Link className={clsx(styles.button, styles.buttonPrimary)} to="/download">
-              <Icon name="rocket" size={18} />
-              Download {brand.desktop}
-            </Link>
+            <DownloadDropdown />
             <Link className={clsx(styles.button, styles.buttonGhost)} to="/docs">
               <Icon name="book" size={18} />
               Read the docs

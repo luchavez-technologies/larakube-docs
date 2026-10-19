@@ -37,6 +37,7 @@ if (-not $is64Bit) {
 # 2. Paths
 $binDir = Join-Path $HOME ".larakube\bin"
 $exePath = Join-Path $binDir "larakube.exe"
+$linuxBinPath = Join-Path $binDir "larakube-linux-x64"
 
 if (-not (Test-Path $binDir)) {
     New-Item -ItemType Directory -Path $binDir -Force | Out-Null
@@ -46,13 +47,16 @@ if (-not (Test-Path $binDir)) {
 $repo = "https://github.com/luchavez-technologies/larakube-cli/releases"
 if ($Channel -eq "canary") {
     $downloadUrl = "$repo/download/canary/larakube-windows-x64.exe"
+    $linuxDownloadUrl = "$repo/download/canary/larakube-linux-x64"
 } else {
     $downloadUrl = "$repo/latest/download/larakube-windows-x64.exe"
+    $linuxDownloadUrl = "$repo/latest/download/larakube-linux-x64"
 }
 
 Write-Host "📦 Downloading standalone LaraKube CLI for Windows (x64)..." -ForegroundColor Cyan
 
 $tempFile = [System.IO.Path]::Combine([System.IO.Path]::GetTempPath(), "larakube-download-" + [System.Guid]::NewGuid().ToString("N") + ".exe")
+$tempLinuxFile = [System.IO.Path]::Combine([System.IO.Path]::GetTempPath(), "larakube-linux-download-" + [System.Guid]::NewGuid().ToString("N"))
 
 try {
     [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
@@ -62,6 +66,7 @@ try {
     $ProgressPreference = 'SilentlyContinue'
     try {
         Invoke-WebRequest -Uri $downloadUrl -OutFile $tempFile -UseBasicParsing
+        Invoke-WebRequest -Uri $linuxDownloadUrl -OutFile $tempLinuxFile -UseBasicParsing
     } finally {
         $ProgressPreference = $prevProgress
     }
@@ -80,9 +85,16 @@ try {
     }
 
     Move-Item -Path $tempFile -Destination $exePath -Force
+
+    if ((Test-Path $tempLinuxFile) -and (Get-Item $tempLinuxFile).Length -ge 1024) {
+        Move-Item -Path $tempLinuxFile -Destination $linuxBinPath -Force
+    }
 } catch {
     if (Test-Path $tempFile) {
         Remove-Item $tempFile -Force -ErrorAction SilentlyContinue
+    }
+    if (Test-Path $tempLinuxFile) {
+        Remove-Item $tempLinuxFile -Force -ErrorAction SilentlyContinue
     }
     Write-Error "❌ Error: Download failed from $downloadUrl`n$($_.Exception.Message)"
     exit 1

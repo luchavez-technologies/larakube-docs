@@ -124,7 +124,9 @@ function Hero() {
       <div className={styles.container}>
         <HeroCarousel />
         <div className={styles.heroCli}>
-          <p className={styles.heroLede}>Prefer the terminal? {brand.cli} does the same from the command line.</p>
+          <p className={styles.heroLede}>
+            Prefer the terminal? {brand.cli} does the same from the command line. (Included automatically with {brand.desktop}.)
+          </p>
           <CopyInstall />
         </div>
       </div>
@@ -368,7 +370,9 @@ function GetStarted() {
       <div className={clsx(styles.container, styles.ctaInner)}>
         <span className={clsx(styles.badge, styles.badgeLarge)}><Icon name="terminal" size={32} /></span>
         <Heading as="h2" id="get-started" className={styles.h2}>Install it and ship something today</Heading>
-        <p className={styles.lede}>Free, open source, and runs on macOS, Linux and Windows through WSL.</p>
+        <p className={styles.lede}>
+          Free, open source, and runs on macOS, Linux and Windows through WSL. (Already configured for you if you use {brand.desktop}.)
+        </p>
         <CopyInstall className={styles.installCentered} />
         <div className={styles.canary}>
           <p className={styles.canaryNote}>

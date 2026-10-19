@@ -197,7 +197,10 @@ export default function DownloadDropdown({
 
           <div className={styles.divider} />
 
-          <div className={styles.menuSectionHeader}>Terminal / CLI</div>
+          <div className={styles.menuSectionHeaderRow}>
+            <span className={styles.menuSectionHeader}>Terminal / CLI</span>
+            <span className={styles.cliIncludedBadge}>Included with Desktop</span>
+          </div>
           <div
             className={styles.cliSnippet}
             role="button"
@@ -208,12 +211,15 @@ export default function DownloadDropdown({
                 copyCli(cliCommand);
               }
             }}
-            title="Click to copy CLI install command"
+            title="Click to copy standalone CLI install command"
           >
             <Icon name="terminal" size={14} />
             <span className={styles.cliText}>{cliCommand}</span>
             <Icon name={copiedCli ? 'check' : 'copy'} size={14} />
           </div>
+          <p className={styles.cliHint}>
+            Desktop installs and links the CLI automatically during setup.
+          </p>
 
           <div className={styles.divider} />
 

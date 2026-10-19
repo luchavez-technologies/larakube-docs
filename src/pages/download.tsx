@@ -260,7 +260,8 @@ export default function Download(): React.JSX.Element {
           <section>
             <Heading as="h2">Prefer the Command Line?</Heading>
             <p>
-              The LaraKube CLI provides all core features directly in your shell. Run this in your terminal:
+              The standalone LaraKube CLI provides all core features directly in your shell without a GUI.
+              <strong> If you use {brand.desktop}, the CLI is already installed and updated for you</strong>—no separate terminal installation needed.
             </p>
             <div className={styles.cliBox}>
               <code>{cliCommand}</code>
@@ -269,6 +270,11 @@ export default function Download(): React.JSX.Element {
                 <span>{copiedCli ? 'Copied' : 'Copy'}</span>
               </button>
             </div>
+            {os === 'windows' && (
+              <p className={styles.dim} style={{ marginTop: '8px', fontSize: '0.8125rem' }}>
+                Run this in PowerShell for native Windows, or run <code>curl -fsSL https://docs.larakube.app/install.sh | bash</code> inside your WSL terminal.
+              </p>
+            )}
           </section>
 
           <section>

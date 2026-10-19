@@ -63,7 +63,7 @@
   top: calc(100% + 8px);
   left: 0;
   z-index: 1000;
-  min-width: 320px;
+  min-width: 350px;
   max-width: 90vw;
   background: var(--ifm-background-surface-color, #ffffff);
   border: 1px solid var(--ifm-color-emphasis-300, #e4e4e8);
@@ -73,6 +73,7 @@
   display: flex;
   flex-direction: column;
   animation: fadeIn 0.12s ease-out;
+  text-align: left;
 }
 
 [data-theme='dark'] .dropdown {
@@ -99,6 +100,34 @@
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--ifm-color-emphasis-600, #71717a);
+  text-align: left;
+}
+
+.menuSectionHeaderRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px 4px;
+}
+
+.menuSectionHeaderRow .menuSectionHeader {
+  padding: 0;
+}
+
+.cliIncludedBadge {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--ifm-color-emphasis-700, #52525b);
+  background: var(--ifm-color-emphasis-200, #e4e4e8);
+  padding: 2px 6px;
+  border-radius: 4px;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+[data-theme='dark'] .cliIncludedBadge {
+  color: #a1a1aa;
+  background: #27272a;
 }
 
 .menuItem {
@@ -112,6 +141,11 @@
   font-size: 0.875rem;
   font-weight: 500;
   transition: background 0.1s ease;
+  text-align: left;
+}
+
+.menuItem svg {
+  flex-shrink: 0;
 }
 
 .menuItem:hover {
@@ -135,16 +169,21 @@
   display: flex;
   flex-direction: column;
   flex: 1;
+  min-width: 0;
+  text-align: left;
+  align-items: flex-start;
 }
 
 .itemTitle {
   font-weight: 600;
   color: var(--ifm-font-color-base, #18181b);
+  text-align: left;
 }
 
 .itemSub {
   font-size: 0.75rem;
   color: var(--ifm-color-emphasis-600, #71717a);
+  text-align: left;
 }
 
 .badgeDetected {
@@ -155,6 +194,8 @@
   color: #fff;
   font-weight: 600;
   margin-left: auto;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .divider {
@@ -181,6 +222,11 @@
   cursor: pointer;
   border: 1px solid transparent;
   transition: border-color 0.12s ease;
+  text-align: left;
+}
+
+.cliSnippet svg {
+  flex-shrink: 0;
 }
 
 [data-theme='dark'] .cliSnippet {
@@ -195,6 +241,16 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  flex: 1;
+  text-align: left;
+}
+
+.cliHint {
+  margin: 6px 12px 2px;
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  color: var(--ifm-color-emphasis-600, #71717a);
+  text-align: left;
 }
 
 .footerLink {
@@ -208,6 +264,7 @@
   color: #d1261b !important;
   text-decoration: none !important;
   border-radius: 6px;
+  text-align: center;
 }
 
 .footerLink:hover {

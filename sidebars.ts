@@ -100,7 +100,6 @@ const sidebars: SidebarsConfig = {
         'architecture/networking',
         'architecture/shared-storage',
         'architecture/startup-sequence',
-        'architecture/console',
       ],
     },
     {
@@ -108,7 +107,6 @@ const sidebars: SidebarsConfig = {
       label: 'Foundations & Tooling',
       items: [
         'foundations/safety-reliability',
-        'foundations/dual-mcp',
         'foundations/tooling',
       ],
     },

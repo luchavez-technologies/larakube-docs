@@ -33,9 +33,9 @@ To get you started instantly, LaraKube CLI standardizes on **`secretpassword`** 
 ---
 
 ## 🛠 Advanced Monitoring
-You can verify your current cluster-side configuration at any time using the console:
+You can verify your current cluster-side configuration at any time:
 
 ```bash
-larakube console
+larakube about
 ```
 

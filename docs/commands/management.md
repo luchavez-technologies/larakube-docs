@@ -1,7 +1,7 @@
 ---
 sidebar_position: 2
 title: Management Tools
-description: Discover the LaraKube CLI management tools for adding features, self-healing infrastructure, and accessing the visual Console.
+description: Discover the LaraKube CLI management tools for adding features and self-healing infrastructure.
 ---
 # Management Tools
 
@@ -49,7 +49,6 @@ The "Manifest Preview." Renders and prints the final, merged Kubernetes manifest
 ## `k9s`
 The "Terminal Dashboard." Launches the [K9s](https://k9scli.io/) terminal UI pre-scoped to your project's namespace — instant pod-level visibility.
 - **Requires**: K9s installed locally (`brew install k9s` on macOS).
-- **Companion to `larakube console`**: K9s for terminal power-users; `console` (a.k.a. `web`) for the GUI.
 
 ## `add {items}`
 The "Evolution" tool. Use `add` to plug in new features (like Reverb), database engines (like MariaDB), architectural blueprints (like Statamic), or object storage (like MinIO) to your project anytime.
@@ -58,12 +57,6 @@ The "Evolution" tool. Use `add` to plug in new features (like Reverb), database 
 - **Intelligent Swapping:** If a conflict is found, it will ask if you'd like to **swap** the primary connection or add the new service as an additional instance.
 - **Data Migration Mode:** Offers to comment out new `.env` variables so you can migrate your data before finalizing the switch.
 - **Dependency Resolution:** Automatically adds required services (e.g., adding Horizon will automatically suggest adding Redis).
-
-## `web`
-The "Command Center" tool. Opens the **LaraKube Console**, your visual command center.
-- **Alias:** `larakube console`
-- **Management:** Provides a GUI for monitoring fleet health, and streaming live logs.
-- **Cleanup**: Use `larakube web --down` to remove the LaraKube Console from the cluster.
 
 ## `about {environment}`
 The "Health Check" tool. Display a unified architectural and health overview of the project.
@@ -98,12 +91,10 @@ Requests are scheduling minimums — a pod can burst well above 50m CPU as long 
 ## `init`
 The "Adoption" tool. Initializes LaraKube CLI for an existing Laravel project.
 - **Existing Projects**: Scans your current `.env` and `composer.json` to suggest a matching LaraKube CLI architecture.
-- **Console Registration:** Automatically registers the project with your LaraKube Console for visual management.
 
 ## `doctor {--environment}`
 The "Infrastructure Consultant." Scans your project and cluster for common issues and provides human-friendly fixes.
 - **Checks**: `.env` health, manifest integrity, `/etc/hosts` resolution, cluster connectivity, and pod failures.
-- **Console Sync:** Sends a full diagnostic report to your LaraKube Console for detailed history and AI-powered fixes.
 
 ## `logs {service}`
 The "Observer" tool. Tail the logs of any service to see exactly what's happening.

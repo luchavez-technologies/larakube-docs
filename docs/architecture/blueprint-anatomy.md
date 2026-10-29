@@ -119,7 +119,7 @@ Let's walk through it section by section.
 "email": "team@acme.example"
 ```
 
-- **`id`** — A permanent UUID created the first time you run `larakube init`. It acts as the "DNA" of your project. If you move your project folder or rename it, LaraKube CLI still recognizes it by this ID. Your activity history and chat memory in the Console are linked to this ID, ensuring consistency even if your local file path changes. You never edit this by hand.
+- **`id`** — A permanent UUID created the first time you run `larakube init`. It acts as the "DNA" of your project. If you move your project folder or rename it, LaraKube CLI still recognizes it by this ID, ensuring consistency even if your local file path changes. You never edit this by hand.
 - **`name`** — Your project's short name. LaraKube CLI uses it to label everything it creates in the cluster (each environment gets its own isolated space named `acme-app-local`, `acme-app-production`, and so on). The project folder name must match exactly.
 - **`email`** — Used when LaraKube CLI requests free HTTPS certificates from Let's Encrypt for your production site.
 
@@ -385,7 +385,7 @@ GHCR images are **private** in LaraKube CLI — `cloud:deploy` creates the `ghcr
 
 A couple of fields you'll mostly leave alone but might spot when reading other projects' blueprints:
 
-- **`isSystem`** — `true` only for LaraKube CLI's own internal projects (like the Console). Always `false` for your apps.
+- **`isSystem`** — `true` only for LaraKube CLI's own internal projects. Always `false` for your apps.
 - **`isScaffolding`** — A temporary flag that's only `true` while `larakube new` is setting a project up. It's stripped out when the file is saved, so you'll never see it in a committed `.larakube.json`.
 
 ## 🚦 Editing safely
@@ -430,13 +430,4 @@ If any of the terms above are unfamiliar, that's a sign you don't need this sect
 On a managed cluster every host — your app, plus any shared S3/Commons host — resolves to the **same** ingress LoadBalancer IP. Point one DNS **A record** ("anchor") at that IP, then **CNAME** every host to the anchor. Each new app you add is just another CNAME, and if the IP ever changes you update a single record. `larakube cloud:init:doks`, `plex:init`, and `cloud:deploy` all print this guidance with your real IP.
 :::
 
-## 🧠 Console Memory & Sync
-
-LaraKube treats your `.larakube.json` as infrastructure as code, but it also pairs this with a global SQLite database maintained by the **LaraKube Console**. This provides a unified history for all your projects without scattering logs across different folders.
-
-Whenever you run a command via the CLI, it automatically "calls home" to the Console API to register the event. This real-time sync tracks:
-- **Operational Verbs:** Every `up`, `down`, `heal`, or `purge` command.
-- **Architectural Evolution:** When you add features or swap databases via the CLI or UI.
-- **AI Diagnostics:** Full reports from the `doctor` command and AI-powered fix history.
-
-This ensures your visual dashboard and AI agents always have an accurate, up-to-date memory of your project's evolution, even if you prefer working entirely in the terminal.
+LaraKube treats your `.larakube.json` as infrastructure as code — the single source of truth for your project's architecture, whether you edit it by hand or through the dedicated commands.

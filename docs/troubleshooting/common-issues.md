@@ -24,14 +24,14 @@ larakube trust:check
 - **CA files missing or corrupted**: run `larakube trust:reset` to destroy and regenerate the local CA. Per-app certs regenerate automatically on the next `larakube up`.
 
 ## 📁 Unreachable Projects
-**Symptom:** The LaraKube Console displays a **"Source path unreachable"** warning or fails to sync with a project.
+**Symptom:** LaraKube Desktop shows a **"Source path unreachable"** warning or a project card fails to sync.
 
-**The Cause:** This usually happens when the LaraKube Console is running in a different environment or context than where the project was created, or if the project's workspace mount has moved on your host machine.
+**The Cause:** This usually happens when Desktop is running in a different environment or context than where the project was created, or if the project's workspace mount has moved on your host machine.
 
 **The Fix:**
 1. **Verify Mounts:** Ensure your host machine's code directory is correctly mounted to the LaraKube CLI Docker daemon.
-2. **Align Paths:** The Console and CLI must agree on where your projects live. If you've moved your project folder, run `larakube doctor` inside the project directory to re-align the metadata.
-3. **Console Refresh:** Click the "Re-scan Projects" button in the Console settings to update its internal path registry.
+2. **Align Paths:** Desktop and the CLI must agree on where your projects live. If you've moved your project folder, run `larakube doctor` inside the project directory to re-align the metadata.
+3. **Re-scan:** Reopen the project in Desktop to refresh its stored path.
 
 ## 🔌 Traefik Networking Issues
 **Symptom:** You can't access `https://traefik.kube` or your project's `.kube` domain.
@@ -39,7 +39,7 @@ larakube trust:check
 **The Fix:**
 1. **Run trust:check:** `larakube trust:check` identifies whether the problem is the CA, DNS, or the cert itself.
 2. **Trust the CA:** Ensure you have run `larakube trust`. This installs the local SSL authority required for valid HTTPS.
-3. **Check Traefik Status:** Check the console health or use `larakube about` and verify the `traefik` pod is in a `Running` state.
+3. **Check Traefik Status:** Use `larakube about` and verify the `traefik` pod is in a `Running` state.
 4. **Restart Traefik:** If networking feels "stuck," run `larakube traefik:restart` to perform a graceful rollout.
 
 ## 💾 Volume & Persistence Issues

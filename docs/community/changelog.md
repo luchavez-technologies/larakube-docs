@@ -1,7 +1,7 @@
 ---
 sidebar_position: 2
 title: Changelog
-description: Track the latest updates across the LaraKube CLI ecosystem (CLI, Console, and Documentation).
+description: Track the latest updates across the LaraKube CLI ecosystem (CLI, Desktop, and Documentation).
 ---
 # 📜 Changelog
 
@@ -201,5 +201,5 @@ This milestone transformed LaraKube CLI into a professional deployment suite, es
 For a line-by-line breakdown of every fix and feature, please follow our individual repository releases:
 
 - **[LaraKube CLI Releases](https://github.com/luchavez-technologies/larakube-cli/releases)**: Tracking the core PHP orchestration engine.
-- **[LaraKube Console Releases](https://github.com/luchavez-technologies/larakube-console/releases)**: Updates to the visual Kubernetes Control Plane.
+- **[LaraKube Desktop Releases](https://github.com/luchavez-technologies/larakube-desktop/releases)**: Updates to the visual companion app.
 - **[LaraKube CLI Documentation](https://github.com/luchavez-technologies/larakube-docs/commits/main)**: Ongoing improvements to guides and visual schematics.

@@ -21,17 +21,11 @@ Stop jumping in and out of containers. LaraKube CLI provides transparent proxy c
 - `larakube composer require`
 - `larakube npm run dev`
 
-## 🧠 LaraKube Console (The Brain)
-The **LaraKube Console** is your professional Kubernetes Control Plane and visual command center. Accessible at `https://console.kube`, it provides:
-- **Global Fleet Visibility:** Real-time health monitoring of all projects in your cluster.
-- **Master Memory:** A centralized database of project history, audit logs, and architectural state.
-- **High-Fidelity Diagnostics:** Live pod logs and real-time cluster event monitoring via a data-dense UI.
+## 🖥️ LaraKube Desktop (The Cockpit)
+**LaraKube Desktop** is the visual companion to the CLI — a native app for fleet visibility, project management, and server provisioning without leaving a GUI. It drives the same CLI underneath, so anything you can see in Desktop you can also script from the terminal.
 
-## 🤖 Dual-Brain AI (MCP)
-LaraKube CLI is built for the age of AI agents. We provide a specialized **Dual-MCP (Model Context Protocol)** architecture that empowers AI agents with professional-grade orchestration capabilities:
-
-1.  **The Local Mechanic (`larakube-cli`):** A project-scoped MCP server with **6 expert tools** for modifying local code, patching blueprints, and running orchestration "verbs" (`up`, `down`, `add`).
-2.  **The Master Architect (`larakube-console`):** A cluster-wide MCP server with **9 fleet tools** for monitoring project health, streaming diagnostic logs, and managing your entire Kubernetes fleet.
+## 🤖 AI-Native by Design (MCP)
+LaraKube CLI is built for the age of AI agents. The **Local Mechanic (`larakube-cli`)** is a project-scoped MCP server with expert tools for modifying local code, patching blueprints, and running orchestration "verbs" (`up`, `down`, `add`) — giving AI agents professional-grade orchestration capabilities directly in your project.
 
 ## 🚀 The Vision: Container-First Laravel
 By bringing Kubernetes to the local development environment, we ensure that your code is "Production-Ready" from the very first line you write.
@@ -48,7 +42,7 @@ Whether you are deploying to a small cluster for friends or a global scale-out i
 LaraKube CLI is a labor of love for the Laravel community. If this tool has helped you launch a masterpiece, **please consider giving us a star on GitHub!**
 
 -   **[LaraKube CLI](https://github.com/luchavez-technologies/larakube-cli)**: The core orchestration engine.
--   **[LaraKube Console](https://github.com/luchavez-technologies/larakube-console)**: The visual control plane.
+-   **[LaraKube Desktop](https://github.com/luchavez-technologies/larakube-desktop)**: The visual companion app.
 -   **[LaraKube CLI Docs](https://github.com/luchavez-technologies/larakube-docs)**: Our high-context guides and recipes.
 
 ---

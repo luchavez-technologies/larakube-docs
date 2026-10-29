@@ -22,9 +22,9 @@ larakube logs {service}
 - **`traefik`:** Debug cluster ingress and routing.
 
 ## 🛠 Advanced Debugging
-For a more visual experience, you can use the built-in Command Center:
+For a more visual experience, launch K9s pre-scoped to your project's namespace:
 
 ```bash
-larakube console
+larakube k9s
 ```
-This will launch **K9s**, pre-focused on your project's namespace. From there, you can select any pod and press `l` to see its logs in real-time.
+From there, you can select any pod and press `l` to see its logs in real-time.

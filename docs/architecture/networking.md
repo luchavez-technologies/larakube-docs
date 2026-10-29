@@ -33,7 +33,6 @@ LaraKube CLI follows standard subdomain patterns to keep your infrastructure org
 | **MinIO** | `minio.{domain}` | Object storage browser/API access |
 | **Meilisearch** | `search.{domain}` | Full-text search API |
 | **Typesense** | `typesense.{domain}` | Alternative search API |
-| **Console** | `console.{domain}` | LaraKube Console visual command center |
 
 ---
 

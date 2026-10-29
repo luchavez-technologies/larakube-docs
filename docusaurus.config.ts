@@ -92,9 +92,19 @@ const config: Config = {
         {to: '/download', label: 'Download', position: 'left'},
         {to: '/blog', label: 'Blog', position: 'left'},
         {
-          href: 'https://github.com/luchavez-technologies/larakube-cli',
+          type: 'dropdown',
           label: 'GitHub',
           position: 'right',
+          items: [
+            {
+              label: 'LaraKube CLI',
+              href: 'https://github.com/luchavez-technologies/larakube-cli',
+            },
+            {
+              label: 'LaraKube Desktop',
+              href: 'https://github.com/luchavez-technologies/larakube-desktop',
+            },
+          ],
         },
       ],
     },
@@ -120,6 +130,10 @@ const config: Config = {
             {
               label: 'Contribute to CLI',
               href: 'https://github.com/luchavez-technologies/larakube-cli',
+            },
+            {
+              label: 'Contribute to Desktop',
+              href: 'https://github.com/luchavez-technologies/larakube-desktop',
             },
             {
               label: 'Contribute to Docs',

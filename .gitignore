@@ -8,6 +8,7 @@
 .docusaurus
 .cache-loader
 static/llms-full.txt
+src/components/Landing/videos.generated.ts
 
 # Misc
 .DS_Store

@@ -1,4 +1,5 @@
 import type { IconName } from './icons';
+import { generatedVideos } from './videos.generated';
 
 export type Tool = {
   command: string;
@@ -170,6 +171,26 @@ export const builtIn: Capability[] = [
   { title: 'Air-gapped installs', body: 'Bundle images and manifests into one archive for servers with no internet.', command: 'bundle:build', icon: 'package' },
   { title: 'Works with AI agents', body: 'Register the MCP server so your coding agent can inspect and operate the project.', command: 'mcp:register', icon: 'bot' },
 ];
+
+export type Video = { title: string; youtubeId: string };
+
+/**
+ * Demo clips from the LaraKube Desktop YouTube series. `generatedVideos` is
+ * fetched live from the playlist by fetch-videos.js (run before `start`/
+ * `build` — see package.json) so a re-recorded or unlisted episode never
+ * goes stale here; `fallbackVideos` only covers a fetch failure or a clean
+ * checkout before that script has run once.
+ */
+export const videosPlaylistId = 'PLA7VUwI0KNjI';
+
+const fallbackVideos: Video[] = [
+  { title: 'Deploy a Kubernetes Server in 3 Minutes', youtubeId: '9qw4NPD-Jz4' },
+  { title: 'Install n8n with One Click', youtubeId: 'kO4ouF1c0zc' },
+  { title: 'Install PocketBase (Self-Hosted Backend) in One Click', youtubeId: 'aj7jBycASs4' },
+  { title: 'Install WordPress (Zero-Config CMS) in One Click', youtubeId: 'W-pbvrJv8Fk' },
+];
+
+export const videos: Video[] = generatedVideos.length > 0 ? generatedVideos : fallbackVideos;
 
 export const installCommand = 'curl -fsSL https://docs.larakube.app/install.sh | bash';
 

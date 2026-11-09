@@ -1,0 +1,235 @@
+.carousel {
+  width: 100%;
+}
+
+.frame {
+  position: relative;
+}
+
+.viewport {
+  overflow: hidden;
+}
+
+.container {
+  display: flex;
+  margin-left: -10px;
+}
+
+.slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  padding-left: 10px;
+}
+
+@media (min-width: 900px) {
+  .slide {
+    flex: 0 0 33.3333%;
+  }
+}
+
+/* ---------- Thumbnail card ---------- */
+
+.thumb {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border: 1px solid var(--lk-line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--lk-term);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.thumb:hover {
+  border-color: var(--lk-accent);
+}
+
+.thumbImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.85;
+  transition: opacity 0.15s, transform 0.25s ease;
+}
+
+.thumb:hover .thumbImg {
+  opacity: 0.65;
+  transform: scale(1.03);
+}
+
+.thumbPlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: inline-grid;
+  place-items: center;
+  color: #fff;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+}
+
+.thumbTitle {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 28px 14px 12px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.75), transparent);
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+/* ---------- Nav buttons + dots ---------- */
+
+.navPrev,
+.navNext {
+  position: absolute;
+  top: calc(50% - 20px);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--lk-line);
+  background: var(--lk-card);
+  color: var(--lk-text);
+  cursor: pointer;
+  box-shadow: 0 8px 20px -8px rgba(10, 20, 31, 0.3);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.navPrev:hover,
+.navNext:hover {
+  border-color: var(--lk-accent);
+  transform: translateY(-1px);
+}
+
+.navPrev {
+  left: -8px;
+}
+
+.navNext {
+  right: -8px;
+}
+
+@media (max-width: 640px) {
+  .navPrev,
+  .navNext {
+    display: none;
+  }
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.dot,
+.dotOn {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--lk-line);
+  cursor: pointer;
+}
+
+.dot:hover {
+  background: var(--lk-soft);
+}
+
+.dotOn {
+  background: var(--lk-accent);
+}
+
+/* ---------- Lightbox ---------- */
+
+.lightbox,
+.lightboxOpen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.lightboxOpen {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.lightboxBackdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 7, 6, 0.8);
+  backdrop-filter: blur(4px);
+}
+
+.lightboxFrame {
+  position: relative;
+  width: min(92vw, 1100px);
+  transform: scale(0.94);
+  transition: transform 0.25s ease;
+}
+
+.lightboxOpen .lightboxFrame {
+  transform: scale(1);
+}
+
+.lightboxEmbed {
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.6);
+  background: #000;
+}
+
+.lightboxEmbed iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.lightboxClose {
+  position: absolute;
+  top: -44px;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.lightboxClose:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbox,
+  .lightboxOpen,
+  .lightboxFrame {
+    transition: none;
+  }
+}

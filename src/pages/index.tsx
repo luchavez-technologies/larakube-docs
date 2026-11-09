@@ -10,6 +10,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 import styles from './index.module.css';
 import { brand } from '../brand';
 import HeroCarousel from '../components/Landing/HeroCarousel';
+import VideoCarousel from '../components/Landing/VideoCarousel';
 import DownloadDropdown from '../components/Landing/DownloadDropdown';
 import Icon from '../components/Landing/Icon';
 import type { IconName } from '../components/Landing/icons';
@@ -26,6 +27,8 @@ import {
   canaryInstallCommand,
   winInstallCommand,
   winCanaryInstallCommand,
+  videos,
+  videosPlaylistId,
   type Framework,
   type Driver,
 } from '../components/Landing/data';
@@ -156,6 +159,24 @@ function Steps() {
             </li>
           ))}
         </ol>
+      </div>
+    </section>
+  );
+}
+
+const PLAYLIST_URL = `https://www.youtube.com/playlist?list=${videosPlaylistId}`;
+
+function Videos() {
+  return (
+    <section className={clsx(styles.section, styles.surface)}>
+      <div className={styles.container}>
+        <SectionHeading id="demos" title="See it in action">
+          Short demos of {brand.desktop} installing real tools, start to finish.
+        </SectionHeading>
+        <VideoCarousel videos={videos} />
+        <p className={styles.sectionLink}>
+          <Link to={PLAYLIST_URL}>Watch the full series on YouTube</Link>
+        </p>
       </div>
     </section>
   );
@@ -412,6 +433,7 @@ export default function Home(): React.JSX.Element {
         <Hero />
         <main>
           <Steps />
+          <Videos />
           <Tools />
           <Frameworks />
           <Clouds />

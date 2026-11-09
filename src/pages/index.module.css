@@ -887,6 +887,15 @@
   color: var(--lk-soft);
 }
 
+/* ---------- Screenshots ---------- */
+
+/* Narrower than the Hero's own 1100px carousel — demotes it to supporting
+   material rather than a second hero. */
+.screenshotsFrame {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
 /* ---------- Built in ---------- */
 
 .capabilities {
@@ -1092,8 +1101,13 @@
 
 .heroCli {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   gap: 14px;
   margin-top: 40px;
   text-align: center;
+}
+
+.heroCli > * {
+  max-width: 100%;
 }

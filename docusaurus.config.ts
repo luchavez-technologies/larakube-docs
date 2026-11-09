@@ -7,7 +7,7 @@ import {brand} from './src/brand';
 const config: Config = {
   title: brand.name,
   tagline: 'Your apps and your team’s tools, on servers you own',
-  favicon: 'img/larakube-logo.svg',
+  favicon: 'img/larakube-icon.png',
 
   url: 'https://docs.larakube.app',
   baseUrl: '/',
@@ -75,12 +75,12 @@ const config: Config = {
       {name: 'og:type', content: 'website'},
       {name: 'og:site_name', content: 'LaraKube CLI'},
     ],
-    image: 'img/larakube-logo.svg', // Fallback social image
+    image: 'img/larakube-icon.png', // Fallback social image
     navbar: {
       title: brand.name,
       logo: {
         alt: 'LaraKube Logo',
-        src: 'img/larakube-logo.svg',
+        src: 'img/larakube-icon.png',
       },
       items: [
         {
@@ -144,6 +144,10 @@ const config: Config = {
         {
           title: 'Creator',
           items: [
+            {
+              label: 'Portfolio',
+              href: 'https://james.luchtech.dev',
+            },
             {
               label: 'LinkedIn (Open for Work! 🚀)',
               href: 'https://www.linkedin.com/in/luchaveztech/',

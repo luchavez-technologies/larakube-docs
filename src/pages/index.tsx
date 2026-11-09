@@ -10,7 +10,9 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 import styles from './index.module.css';
 import { brand } from '../brand';
 import HeroCarousel from '../components/Landing/HeroCarousel';
+import HeroVideo from '../components/Landing/HeroVideo';
 import VideoCarousel from '../components/Landing/VideoCarousel';
+import VideoLightbox from '../components/Landing/VideoLightbox';
 import DownloadDropdown from '../components/Landing/DownloadDropdown';
 import Icon from '../components/Landing/Icon';
 import type { IconName } from '../components/Landing/icons';
@@ -31,7 +33,14 @@ import {
   videosPlaylistId,
   type Framework,
   type Driver,
+  type Video,
 } from '../components/Landing/data';
+
+// The flagship (Hero) video is simply whichever one the playlist puts first —
+// reorder the playlist in YouTube Studio to promote a new one, no code edit
+// needed. Everything else is the "More episodes" library below.
+const heroVideo: Video | undefined = videos[0];
+const libraryVideos: Video[] = videos.slice(1);
 
 const GITHUB = 'https://github.com/luchavez-technologies/larakube-cli';
 const DISCORD = 'https://discord.gg/g2pFhpEh9G';
@@ -97,7 +106,7 @@ function SectionHeading({ id, title, children }: { id: string; title: string; ch
   );
 }
 
-function Hero() {
+function Hero({ onPlay }: { onPlay: (video: Video) => void }) {
   return (
     <header className={clsx(styles.hero, styles.dark)}>
       <div className={clsx(styles.container, styles.heroGrid)}>
@@ -125,7 +134,7 @@ function Hero() {
 
       </div>
       <div className={styles.container}>
-        <HeroCarousel />
+        {heroVideo && <HeroVideo video={heroVideo} onPlay={() => onPlay(heroVideo)} />}
         <div className={styles.heroCli}>
           <p className={styles.heroLede}>
             Prefer the terminal? {brand.cli} does the same from the command line. (Included automatically with {brand.desktop}.)
@@ -166,17 +175,34 @@ function Steps() {
 
 const PLAYLIST_URL = `https://www.youtube.com/playlist?list=${videosPlaylistId}`;
 
-function Videos() {
+function Videos({ onPlay }: { onPlay: (video: Video) => void }) {
+  if (libraryVideos.length === 0) return null;
+
   return (
     <section className={clsx(styles.section, styles.surface)}>
       <div className={styles.container}>
-        <SectionHeading id="demos" title="See it in action">
-          Short demos of {brand.desktop} installing real tools, start to finish.
+        <SectionHeading id="demos" title="More episodes">
+          Short episodes of {brand.desktop} installing real tools, start to finish.
         </SectionHeading>
-        <VideoCarousel videos={videos} />
+        <VideoCarousel videos={libraryVideos} onPlay={onPlay} />
         <p className={styles.sectionLink}>
           <Link to={PLAYLIST_URL}>Watch the full series on YouTube</Link>
         </p>
+      </div>
+    </section>
+  );
+}
+
+function Screenshots() {
+  return (
+    <section className={clsx(styles.section, styles.paper)}>
+      <div className={styles.container}>
+        <SectionHeading id="screenshots" title="Screenshots">
+          A closer look at {brand.desktop}'s interface.
+        </SectionHeading>
+        <div className={styles.screenshotsFrame}>
+          <HeroCarousel />
+        </div>
       </div>
     </section>
   );
@@ -417,6 +443,8 @@ function GetStarted() {
 }
 
 export default function Home(): React.JSX.Element {
+  const [activeVideo, setActiveVideo] = useState<Video | null>(null);
+
   return (
     <Layout
       title="Your apps and your team's tools, on servers you own"
@@ -430,17 +458,19 @@ export default function Home(): React.JSX.Element {
         />
       </Head>
       <div className={styles.landing}>
-        <Hero />
+        <Hero onPlay={setActiveVideo} />
         <main>
           <Steps />
-          <Videos />
+          <Videos onPlay={setActiveVideo} />
           <Tools />
           <Frameworks />
           <Clouds />
+          <Screenshots />
           <BuiltIn />
           <GetStarted />
         </main>
       </div>
+      <VideoLightbox video={activeVideo} onClose={() => setActiveVideo(null)} />
     </Layout>
   );
 }

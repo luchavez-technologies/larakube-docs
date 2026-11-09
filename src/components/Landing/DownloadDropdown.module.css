@@ -274,3 +274,21 @@
 [data-theme='dark'] .footerLink:hover {
   background: #27272a;
 }
+
+/* Only usage is the Hero's button row, which stretches its other button
+   (Read the docs) full-width at this breakpoint — match it here so the two
+   don't end up visibly different widths. */
+@media (max-width: 640px) {
+  .wrapper {
+    width: 100%;
+  }
+
+  .buttonGroup {
+    width: 100%;
+  }
+
+  .primaryButton {
+    flex: 1;
+    justify-content: center;
+  }
+}

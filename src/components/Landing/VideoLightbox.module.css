@@ -1,0 +1,77 @@
+.lightbox,
+.lightboxOpen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.lightboxOpen {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.lightboxBackdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 7, 6, 0.8);
+  backdrop-filter: blur(4px);
+}
+
+.lightboxFrame {
+  position: relative;
+  width: min(92vw, 1100px);
+  transform: scale(0.94);
+  transition: transform 0.25s ease;
+}
+
+.lightboxOpen .lightboxFrame {
+  transform: scale(1);
+}
+
+.lightboxEmbed {
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.6);
+  background: #000;
+}
+
+.lightboxEmbed iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.lightboxClose {
+  position: absolute;
+  top: -44px;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.lightboxClose:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbox,
+  .lightboxOpen,
+  .lightboxFrame {
+    transition: none;
+  }
+}

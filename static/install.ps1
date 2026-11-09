@@ -58,6 +58,28 @@ Write-Host "📦 Downloading standalone LaraKube CLI for Windows (x64)..." -Fore
 $tempFile = [System.IO.Path]::Combine([System.IO.Path]::GetTempPath(), "larakube-download-" + [System.Guid]::NewGuid().ToString("N") + ".exe")
 $tempLinuxFile = [System.IO.Path]::Combine([System.IO.Path]::GetTempPath(), "larakube-linux-download-" + [System.Guid]::NewGuid().ToString("N"))
 
+# GitHub's release CDN occasionally resets the connection mid-download —
+# confirmed live (2026-10-30): "The request was aborted: The connection was
+# closed unexpectedly" on a real Windows machine, almost always transient.
+# -MaximumRetryCount on Invoke-WebRequest only exists on PowerShell 6+, and
+# this script also runs under Windows PowerShell 5.1, so retry manually.
+function Invoke-WebRequestWithRetry {
+    param([string]$Uri, [string]$OutFile, [int]$MaxAttempts = 3)
+
+    for ($attempt = 1; $attempt -le $MaxAttempts; $attempt++) {
+        try {
+            Invoke-WebRequest -Uri $Uri -OutFile $OutFile -UseBasicParsing
+            return
+        } catch {
+            if ($attempt -eq $MaxAttempts) {
+                throw
+            }
+            Write-Warning "Download attempt $attempt of $MaxAttempts failed ($($_.Exception.Message)); retrying..."
+            Start-Sleep -Seconds 2
+        }
+    }
+}
+
 try {
     [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 
@@ -65,8 +87,8 @@ try {
     $prevProgress = $ProgressPreference
     $ProgressPreference = 'SilentlyContinue'
     try {
-        Invoke-WebRequest -Uri $downloadUrl -OutFile $tempFile -UseBasicParsing
-        Invoke-WebRequest -Uri $linuxDownloadUrl -OutFile $tempLinuxFile -UseBasicParsing
+        Invoke-WebRequestWithRetry -Uri $downloadUrl -OutFile $tempFile
+        Invoke-WebRequestWithRetry -Uri $linuxDownloadUrl -OutFile $tempLinuxFile
     } finally {
         $ProgressPreference = $prevProgress
     }

@@ -155,7 +155,7 @@ export default function Download(): React.JSX.Element {
                   </a>
                 </div>
                 <p className={styles.dim}>
-                  Requires macOS 12 (Monterey) or later. The build is in preview: right-click the app and choose <strong>Open</strong> the first time.
+                  Requires macOS 12 (Monterey) or later. Signed and notarized by Apple — opens normally, no extra steps.
                 </p>
               </>
             )}

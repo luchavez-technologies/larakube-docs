@@ -7,11 +7,11 @@ description: Install self-hosted Cluster Tools such as chat, a wiki, single sign
 
 **Cluster Tools** are self-hosted apps your team uses, such as chat, a wiki, single sign-on and a password manager. Each one gets its own address and sign-in.
 
-![The Tools page](/img/desktop/tools.webp)
+![The Apps page](/img/desktop/tools.webp)
 
 ## Install a tool
 
-1. Open **Tools** and choose your server at the top right.
+1. Open **Apps** and choose your server at the top right.
 2. Find the tool. Use the search box, the **Installed** and **Available** filters, or a category such as Communication or Security.
 3. Press **Install**.
 

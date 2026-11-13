@@ -73,7 +73,7 @@ const config: Config = {
       {name: 'keywords', content: 'laravel, kubernetes, k8s, docker, php, orchestration, cli, devops, larakube, mcp, model context protocol, k3d, self-healing infrastructure, laravel cloud'},
       {name: 'twitter:card', content: 'summary_large_image'},
       {name: 'og:type', content: 'website'},
-      {name: 'og:site_name', content: 'LaraKube CLI'},
+      {name: 'og:site_name', content: 'LaraKube'},
     ],
     image: 'img/larakube-icon.png', // Fallback social image
     navbar: {
@@ -115,8 +115,8 @@ const config: Config = {
           title: 'Docs',
           items: [
             {
-              label: 'Introduction',
-              to: '/docs',
+              label: 'Get started',
+              to: '/docs/desktop/get-started',
             },
             {
               label: 'Architecture',

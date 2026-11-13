@@ -5,6 +5,10 @@ description: Get started with LaraKube CLI, the industrial-strength Kubernetes o
 ---
 # 🌟 Introduction
 
+:::tip Start with LaraKube Desktop
+Most people should use [LaraKube Desktop](/docs/desktop/get-started). It installs and runs the CLI for you, and it is the recommended way to use LaraKube. The CLI pages are for advanced use, scripting and CI.
+:::
+
 LaraKube CLI is a high-performance **Kubernetes Control Plane** for Laravel. It bridges the gap between local development and cloud-scale infrastructure, treating architecture as a first-class citizen.
 
 ## 🚀 The Standalone Engine

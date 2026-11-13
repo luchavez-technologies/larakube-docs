@@ -14,6 +14,7 @@ import HeroVideo from '../components/Landing/HeroVideo';
 import VideoCarousel from '../components/Landing/VideoCarousel';
 import VideoLightbox from '../components/Landing/VideoLightbox';
 import DownloadDropdown from '../components/Landing/DownloadDropdown';
+import HireMe from '../components/Landing/HireMe';
 import Icon from '../components/Landing/Icon';
 import type { IconName } from '../components/Landing/icons';
 import { brands } from '../components/Landing/brands';
@@ -46,11 +47,11 @@ const GITHUB = 'https://github.com/luchavez-technologies/larakube-cli';
 const DISCORD = 'https://discord.gg/g2pFhpEh9G';
 const SPONSOR = 'https://github.com/sponsors/luchavez-technologies';
 
-const STEPS: { icon: IconName; title: string; body: string; command: string; to: string }[] = [
-  { icon: 'laptop', title: 'Start locally', body: 'Scaffold a project and run it on a local cluster with hot reload.', command: 'larakube new', to: '/docs/onboarding/first-app' },
-  { icon: 'cloud', title: 'Get a server', body: 'Provision and harden a server on the cloud you choose, or bring your own.', command: 'cloud:create', to: '/docs/deployment/cloud-create' },
-  { icon: 'users', title: 'Add your tools', body: `Install chat, a wiki, single sign-on or any of the ${toolCount} tools, with HTTPS included.`, command: 'tool:init --tool=zitadel', to: '/docs/architecture/cluster-tools-and-your-apps' },
-  { icon: 'rocket', title: 'Ship it', body: 'Build the image, push it and roll it out. CI does the same on every merge.', command: 'cloud:deploy', to: '/docs/deployment/overview' },
+const STEPS: { icon: IconName; title: string; body: string; app: string; to: string }[] = [
+  { icon: 'laptop', title: 'Start locally', body: 'Scaffold a project and run it on a local cluster with hot reload.', app: 'Projects → New project', to: '/docs/onboarding/first-app' },
+  { icon: 'cloud', title: 'Get a server', body: 'Provision and harden a server on the cloud you choose, or bring your own.', app: 'Servers → Create a server', to: '/docs/deployment/cloud-create' },
+  { icon: 'users', title: 'Add your tools', body: `Install chat, a wiki, single sign-on or any of the ${toolCount} tools, with HTTPS included.`, app: 'Apps → Install', to: '/docs/architecture/cluster-tools-and-your-apps' },
+  { icon: 'rocket', title: 'Ship it', body: 'Build the image, push it and roll it out. CI does the same on every merge.', app: 'Manual Deploy or CI/CD', to: '/docs/deployment/overview' },
 ];
 
 function detectOs(): 'windows' | 'mac' | 'linux' {
@@ -107,40 +108,41 @@ function SectionHeading({ id, title, children }: { id: string; title: string; ch
 }
 
 function Hero({ onPlay }: { onPlay: (video: Video) => void }) {
+  // Fits one screen on desktop: copy + demo video side by side.
   return (
     <header className={clsx(styles.hero, styles.dark)}>
-      <div className={clsx(styles.container, styles.heroGrid)}>
-        <div className={styles.heroText}>
-          <Link className={styles.pill} to={GITHUB}>
-            <Icon name="heart" size={14} className={styles.pillIcon} />
-            Free and open source
-          </Link>
-          <Heading as="h1" className={styles.h1}>
-            Your apps and your team’s tools, on servers you own.
-          </Heading>
-          <p className={styles.heroLede}>
-            {brand.desktop} creates a hardened server on DigitalOcean, Hetzner, Google Cloud or AWS, deploys your apps
-            to it, and installs {toolCount} self-hosted tools in a click. It writes plain Kubernetes manifests into
-            your repo, so nothing is locked in.
-          </p>
-          <div className={styles.heroActions}>
-            <DownloadDropdown />
-            <Link className={clsx(styles.button, styles.buttonGhost)} to="/docs">
-              <Icon name="book" size={18} />
-              Read the docs
-            </Link>
+      <div className={clsx(styles.container, styles.heroMain)}>
+        <div className={styles.heroGrid}>
+          <div className={styles.heroText}>
+            <span className={styles.pill}>
+              <Icon name="check" size={14} className={styles.pillIcon} />
+              No sign-up. Your apps keep running without LaraKube.
+            </span>
+            <Heading as="h1" className={styles.h1}>
+              Your apps and your team’s tools, on servers you own.
+            </Heading>
+            <p className={styles.heroLede}>
+              {brand.desktop} creates a hardened server on DigitalOcean, Hetzner, Google Cloud or AWS, deploys your apps
+              to it, and installs {toolCount} self-hosted tools in a click. It writes plain Kubernetes manifests into
+              your repo, so nothing is locked in.
+            </p>
+            <div className={styles.heroActions}>
+              <DownloadDropdown />
+              <Link className={clsx(styles.button, styles.buttonGhost)} to="/docs/desktop/get-started">
+                <Icon name="book" size={18} />
+                Read the docs
+              </Link>
+            </div>
           </div>
+          {heroVideo && (
+            <div className={styles.heroMedia}>
+              <HeroVideo video={heroVideo} onPlay={() => onPlay(heroVideo)} />
+            </div>
+          )}
         </div>
-
       </div>
-      <div className={styles.container}>
-        {heroVideo && <HeroVideo video={heroVideo} onPlay={() => onPlay(heroVideo)} />}
-        <div className={styles.heroCli}>
-          <p className={styles.heroLede}>
-            Prefer the terminal? {brand.cli} does the same from the command line. (Included automatically with {brand.desktop}.)
-          </p>
-          <CopyInstall />
-        </div>
+      <div className={clsx(styles.container, styles.heroStrip)}>
+        <HireMe />
       </div>
     </header>
   );
@@ -150,8 +152,8 @@ function Steps() {
   return (
     <section className={clsx(styles.section, styles.paper)}>
       <div className={styles.container}>
-        <SectionHeading id="how-it-works" title="From a laptop to production in four commands">
-          The same blueprint runs on your machine and on your server, so what you test locally is what you deploy.
+        <SectionHeading id="how-it-works" title="From your laptop to production in four steps">
+          Each step is a few clicks in {brand.desktop}. What you test on your laptop is exactly what goes live.
         </SectionHeading>
         <ol className={styles.steps}>
           {STEPS.map((step, i) => (
@@ -163,7 +165,10 @@ function Steps() {
                 </div>
                 <Heading as="h3" className={styles.h3}>{step.title}</Heading>
                 <p>{step.body}</p>
-                <code className={styles.chip}>{step.command}</code>
+                <div className={styles.stepCli}>
+                  <span className={styles.stepCliLabel}>In {brand.desktop}</span>
+                  <span className={styles.chip}>{step.app}</span>
+                </div>
               </Link>
             </li>
           ))}
@@ -213,7 +218,7 @@ function Tools() {
     <section className={clsx(styles.section, styles.surface)}>
       <div className={styles.container}>
         <SectionHeading id="cluster-tools" title={`${toolCount} tools your team would otherwise rent per seat`}>
-          Each one is a mature open-source product. One command installs it with single sign-on, a certificate, DNS
+          Each one is a mature open-source product. One click installs it with single sign-on, a certificate, DNS
           and backups already wired in.
         </SectionHeading>
         <div className={styles.toolGroups}>
@@ -229,7 +234,6 @@ function Tools() {
                       <strong>{tool.name}</strong>
                       <small>{tool.product}</small>
                     </span>
-                    <code className={styles.toolCommand}>{tool.command}</code>
                   </li>
                 ))}
               </ul>
@@ -237,8 +241,8 @@ function Tools() {
           ))}
         </div>
         <p className={styles.toolNote}>
-          <Icon name="terminal" size={18} />
-          <span>Every tool follows one shape: <code>larakube &lt;tool&gt;:init &lt;environment&gt;</code>.</span>
+          <Icon name="screen" size={18} />
+          <span>Every tool installs from the Apps page in {brand.desktop}.</span>
           <Link to="/docs/architecture/cluster-tools-and-your-apps">How Cluster Tools work</Link>
         </p>
         <div className={styles.brands}>
@@ -290,7 +294,7 @@ function Frameworks() {
     <section className={clsx(styles.section, styles.paper)}>
       <div className={styles.container}>
         <SectionHeading id="your-apps" title="Your own apps run beside them">
-          Laravel is where LaraKube CLI started. {deployableFrameworks.length} frameworks deploy all the way to
+          Laravel is where LaraKube started. {deployableFrameworks.length} frameworks deploy all the way to
           production today, and {scaffoldFrameworks.length} more can be scaffolded.
         </SectionHeading>
         <div className={styles.frameworkRow}>
@@ -415,12 +419,23 @@ function GetStarted() {
   return (
     <section className={clsx(styles.section, styles.surface, styles.cta)}>
       <div className={clsx(styles.container, styles.ctaInner)}>
-        <span className={clsx(styles.badge, styles.badgeLarge)}><Icon name="terminal" size={32} /></span>
+        <span className={clsx(styles.badge, styles.badgeLarge)}><Icon name="screen" size={32} /></span>
         <Heading as="h2" id="get-started" className={styles.h2}>Install it and ship something today</Heading>
         <p className={styles.lede}>
-          Free, open source, and runs on macOS, Linux and Windows through WSL. (Already configured for you if you use {brand.desktop}.)
+          {brand.desktop} is free, open source, and runs on macOS, Windows and Linux. No account or sign-up needed.
         </p>
-        <CopyInstall className={styles.installCentered} />
+        <div className={styles.ctaDownload}>
+          <DownloadDropdown />
+        </div>
+        <details className={styles.cliDetails}>
+          <summary>Advanced: install the command-line tool only</summary>
+          <p className={styles.canaryNote}>
+            <span>
+              {brand.desktop} already includes {brand.cli}, so most people never need this. The app is the
+              recommended way to use LaraKube.
+            </span>
+          </p>
+          <CopyInstall className={styles.installCentered} />
         <div className={styles.canary}>
           <p className={styles.canaryNote}>
             <Icon name="bug" size={18} />
@@ -432,6 +447,7 @@ function GetStarted() {
           </p>
           <CopyInstall isCanary className={clsx(styles.installCentered, styles.installGhost)} />
         </div>
+        </details>
         <ul className={styles.ctaLinks}>
           <li><Link to={GITHUB}><Icon name="github" size={18} />Star on GitHub</Link></li>
           <li><Link to={SPONSOR}><Icon name="heart" size={18} />Sponsor the project</Link></li>

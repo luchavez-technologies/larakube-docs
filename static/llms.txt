@@ -5,10 +5,8 @@
 ## 🧱 Core Philosophy
 LaraKube is a high-performance Kubernetes orchestrator built specifically for the Laravel ecosystem. It emphasizes architectural transparency, production-ready stability, and zero-config local development.
 
-## 🤖 AI-Native DNA (Dual-MCP)
-LaraKube implements a **Dual-MCP (Model Context Protocol)** architecture:
-- **Local Mechanic (`larakube-cli`)**: Project-scoped server with 6 expert tools for local execution (scaffolding, patching, proxying).
-- **Master Architect (`larakube-console`)**: Cluster-wide server with 9 fleet tools for global observability (logs, events, health monitoring).
+## 🤖 AI-Native Companion
+LaraKube provides an AI companion via **LaraKube Desktop (`larakube-desktop`)** over HTTP (`127.0.0.1:47821/mcp`) and stdio, exposing tools to manage projects, servers, cluster tools, and live workloads.
 
 ## 🚀 The Scaling Roadmap ($6 Baseline)
 LaraKube provides a professional graduation path for startups:

@@ -1,0 +1,105 @@
+/* Slim dashed "classified ad" strip: clearly separate from the product pitch. */
+.strip {
+  display: flex;
+  align-items: center;
+  gap: 12px 20px;
+  padding: 12px 14px 12px 18px;
+  border: 1.5px dashed var(--lk-soft);
+  border-radius: 12px;
+  background: var(--lk-card);
+  color: var(--lk-text);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  font-family: var(--lk-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lk-soft);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--lk-term-ok);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--lk-term-ok) 20%, transparent);
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--lk-soft);
+}
+
+.text strong {
+  color: var(--lk-text);
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  flex: none;
+  gap: 8px;
+}
+
+.primary,
+.ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.primary {
+  background: #d1261b;
+  color: #fff;
+}
+
+.primary:hover {
+  background: #b01f16;
+  color: #fff;
+  text-decoration: none;
+}
+
+.ghost {
+  border-color: var(--lk-line);
+  color: var(--lk-text);
+}
+
+.ghost:hover {
+  border-color: var(--lk-soft);
+  color: var(--lk-text);
+  text-decoration: none;
+}
+
+@media (max-width: 760px) {
+  .strip {
+    flex-wrap: wrap;
+    padding: 16px;
+  }
+  .text {
+    flex-basis: 100%;
+    order: 2;
+  }
+  .actions {
+    order: 3;
+    width: 100%;
+  }
+  .primary,
+  .ghost {
+    flex: 1;
+  }
+}

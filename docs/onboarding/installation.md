@@ -9,6 +9,10 @@ import TabItem from '@theme/TabItem';
 
 # Installation
 
+:::tip Start with LaraKube Desktop
+Most people should use [LaraKube Desktop](/docs/desktop/get-started). It installs and runs the CLI for you, and it is the recommended way to use LaraKube. The CLI pages are for advanced use, scripting and CI.
+:::
+
 LaraKube CLI is designed for speed and stability. You can get up and running with a single command, or choose a manual installation if you prefer more control.
 
 ## ⚡️ One-Step Installation (Recommended)

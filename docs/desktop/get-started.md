@@ -5,7 +5,7 @@ description: Download LaraKube Desktop, let Setup install what it needs, create 
 ---
 # Get started with LaraKube Desktop
 
-LaraKube Desktop is an app for creating servers, installing your team's tools on them and starting apps, without a terminal. It runs the [LaraKube CLI](/docs/onboarding/installation) for you, so everything it does can also be done from the command line.
+LaraKube Desktop is an app for creating servers, installing your team's tools on them and starting apps, without a terminal. It is the recommended way to use LaraKube: it installs and runs the LaraKube CLI for you, so you never need to set that up yourself.
 
 ## 1. Download it
 
@@ -44,14 +44,14 @@ Setup also lists your **cloud accounts**. DigitalOcean and Hetzner use an API to
 
 Open **Servers → Create a server**, choose a provider, name the server, and pick a region and size. You get a single-node Kubernetes server (k3s), hardened and ready for Cluster Tools. It takes about five minutes and is billed by your provider. See [Servers](/docs/desktop/servers).
 
-## 4. Install a tool
+## 4. Install an app for your team
 
-Open **Tools**, choose your server and press **Install** on a tool, for example chat, a wiki or single sign-on. See [Tools](/docs/desktop/tools).
+Open **Apps**, choose your server and press **Install** on a tool, for example chat, a wiki or single sign-on. See [Tools](/docs/desktop/tools).
 
 ## 5. Start an app
 
 Open **Projects → New project**, pick a framework and create it. See [Projects](/docs/desktop/projects).
 
-## Prefer the terminal?
+## Under the hood
 
-Everything Desktop does is a [CLI command](/docs/onboarding/installation). Desktop shows each action it runs under **Activity**, so you can see exactly what happened.
+Each action in Desktop runs a LaraKube CLI command, and **Activity** shows exactly what ran. You only need the [CLI on its own](/docs/onboarding/installation) for advanced use.

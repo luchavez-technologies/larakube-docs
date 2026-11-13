@@ -307,7 +307,7 @@ export default function Download(): React.JSX.Element {
               </tbody>
             </table>
             <p>
-              Ready to learn more? Check out the <Link to="/docs">documentation</Link> and the{' '}
+              Ready to learn more? Check out the <Link to="/docs/desktop/get-started">documentation</Link> and the{' '}
               <Link to="/docs/onboarding/first-app">First App Tutorial</Link>.
             </p>
           </section>

@@ -25,6 +25,9 @@ The app is created inside a container, so you do not need PHP or Node on your co
 
 Open a folder you already have and Desktop sets it up for LaraKube.
 
-:::note Deploying from Desktop
-Deploying an app to your server from Desktop is still being built. Until then, deploy with the [CLI](/docs/deployment/overview).
-:::
+## Deploy to your server
+
+Desktop deploys a project in two ways:
+
+- **Manual Deploy** builds the app on your computer and ships it straight to your server. No CI needed. It is the same as the CLI's [manual deploy](/docs/deployment/manual-deploy).
+- **CI/CD Deploy** deploys on every push, using the GitHub Actions workflow every project comes with. See [CI/CD with GitHub Actions](/docs/deployment/github-actions).

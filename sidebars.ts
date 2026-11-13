@@ -22,7 +22,7 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'category',
-      label: 'Prologue',
+      label: 'About LaraKube CLI',
       items: ['index', 'architecture/philosophy'],
     },
     {
@@ -35,7 +35,7 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'category',
-      label: 'Getting Started (CLI)',
+      label: 'Getting Started (CLI, advanced)',
       items: [
         'onboarding/installation',
         'onboarding/cluster-tools-only',

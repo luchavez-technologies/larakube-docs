@@ -168,6 +168,25 @@
   color: var(--lk-text);
 }
 
+.stepCli {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px dashed var(--lk-line);
+}
+
+.stepCliLabel {
+  font-size: 0.75rem;
+  color: var(--lk-soft);
+}
+
+.chipPrompt {
+  color: var(--lk-soft);
+  user-select: none;
+}
+
 .prompt {
   color: var(--lk-accent);
   font-family: var(--lk-mono);
@@ -218,6 +237,7 @@
 }
 
 .install code {
+  scrollbar-width: none;
   font-family: var(--lk-mono);
   font-size: 0.875rem;
   color: var(--lk-text);
@@ -312,10 +332,8 @@
   font-weight: 500;
 }
 
-.pill:hover {
-  color: var(--lk-text);
-  text-decoration: none;
-  border-color: var(--lk-soft);
+.install code::-webkit-scrollbar {
+  display: none;
 }
 
 .pillIcon {
@@ -1079,35 +1097,107 @@
   }
 }
 
-/* The hero is one column: copy on top, a full-width carousel below it. */
+/* The hero fills one screen on desktop: copy and the demo video side by
+   side, vertically centred, with the "open to work" strip on the bottom edge. */
+.hero {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - var(--ifm-navbar-height));
+  min-height: calc(100svh - var(--ifm-navbar-height));
+  padding-block: 40px;
+}
+
+.heroMain {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
 .hero .heroGrid {
-  grid-template-columns: minmax(0, 1fr);
-  justify-items: center;
-  text-align: center;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 56px;
+  align-items: center;
 }
 
 .hero .heroText {
-  justify-items: center;
-  max-width: 760px;
+  gap: 22px;
 }
 
-.hero .heroActions {
-  justify-content: center;
+.hero .h1 {
+  font-size: clamp(2.25rem, 4vw, 3.4rem);
 }
 
-.hero > .container {
-  padding-bottom: 56px;
+.hero .heroLede {
+  font-size: 1.0625rem;
+}
+
+.heroMedia {
+  min-width: 0;
 }
 
 .heroCli {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  justify-items: center;
-  gap: 14px;
-  margin-top: 40px;
-  text-align: center;
+  justify-items: start;
+  gap: 10px;
+  margin-top: 6px;
 }
 
 .heroCli > * {
   max-width: 100%;
+}
+
+.heroCliNote {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--lk-soft);
+}
+
+/* Slim "open to work" strip along the bottom edge of the hero. */
+.heroStrip {
+  position: relative;
+  margin-top: 32px;
+}
+
+/* Below desktop the hero stacks and grows to its content. */
+@media (max-width: 996px) {
+  .hero {
+    min-height: 0;
+    padding-block: 48px 40px;
+  }
+
+  .hero .heroGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+}
+
+/* Get started: the app download leads; the bare CLI install is tucked away. */
+.ctaDownload {
+  display: flex;
+  justify-content: center;
+}
+
+.cliDetails {
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+  text-align: left;
+}
+
+.cliDetails > summary {
+  width: fit-content;
+  margin-inline: auto;
+  color: var(--lk-soft);
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.cliDetails[open] > summary {
+  margin-bottom: 20px;
+}
+
+.cliDetails > * + * {
+  margin-top: 16px;
 }

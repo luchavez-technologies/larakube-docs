@@ -7,17 +7,17 @@ description: How to run LaraKube CLI on Windows with native Windows Terminal com
 
 LaraKube CLI provides **native Windows CLI support** (`larakube.exe`). You can run all commands directly in **Windows Terminal** (PowerShell or Command Prompt) on Windows — without needing to drop into a Linux shell.
 
-Behind the scenes, LaraKube automatically bridges commands into a dedicated WSL2 Linux environment where Kubernetes, Docker Engine, and k3s run with high performance and full Linux container compatibility.
+Behind the scenes, LaraKube automatically bridges project and local cluster commands into **LaraKube Linux** (the `larakube-ubuntu` WSL2 distro) where Kubernetes, Docker Engine, and k3s run with high performance and full Linux container compatibility.
 
 ---
 
 ## 🛠 Prerequisites
 
-1. **WSL2 (Ubuntu Recommended)**: If you do not have WSL2 installed yet, run this in PowerShell as Administrator:
+1. **WSL2**: If you do not have WSL2 enabled yet, run this in PowerShell as Administrator:
    ```powershell
    wsl --install
    ```
-2. That's it! `larakube setup` handles the rest — including `.wslconfig` mirrored networking, inner WSL synchronization, and local Kubernetes.
+2. That's it! `larakube setup` handles the rest — including `.wslconfig` mirrored networking, LaraKube Linux synchronization, and local Kubernetes.
 
 :::tip Only here for Cluster Tools?
 Self-hosting chat, a wiki, or single sign-on on remote servers needs no local container runtime at all — pick **Cluster Tools and remote clusters** when `larakube setup` asks. See [Cluster Tools Without a Dev Setup](/docs/onboarding/cluster-tools-only).
@@ -57,8 +57,8 @@ larakube setup
 
 Running `larakube setup` from Windows Terminal:
 - Configures `%USERPROFILE%\.wslconfig` with **mirrored networking** (`networkingMode=mirrored`) so all local ports and `.test` domains route seamlessly to Windows localhost without NAT hurdles.
-- Synchronizes the inner WSL CLI engine (`larakube-linux-x64`).
-- Installs Docker Engine and k3s inside WSL2 with Traefik configured on `hostNetwork: true`.
+- Synchronizes the inner LaraKube Linux CLI engine (`larakube-linux-x64`).
+- Installs Docker Engine and k3s inside LaraKube Linux with Traefik configured on `hostNetwork: true`.
 - Prompts for a clean WSL restart if `.wslconfig` networking was updated.
 
 ### 3. Trust SSL Certificates
@@ -98,6 +98,41 @@ Windows runs host services (`svchost.exe` / `SharedAccess` / Internet Connection
 
 ---
 
+## 🔀 Where Commands Run on Windows
+
+LaraKube splits commands between **Windows** and **LaraKube Linux** based on what they touch:
+
+### Always in LaraKube Linux (Project & Local Cluster Commands)
+
+Every project command runs inside **LaraKube Linux** for **every environment** (both local and cloud), because your project code, container builder, and CLI tools live there:
+
+- **Project lifecycle & deploy (all environments):** `up`, `down`, `heal`, `start`, `stop`, `reload`, `about`, `doctor`, `services:show`, `dotenv`, `dotenv:audit`, `dotenv:push`, `dotenv:pull`, `env:remove`, `cloud:deploy`, `cloud:configure`, `pipeline:test`, and any command run from inside a project folder (`.larakube.json`).
+- **Local cluster & dev workflow:** `cluster:setup`, `cluster:start`, `cluster:stop`, `cluster:destroy`, `trust`, `trust:check`, `trust:remove`, `trust:reset`, `art`, `exec`, `php`, `node`, `composer`, `npm`, `yarn`, `pnpm`, `bun`, `shell`, `test`, `logs`, `tunnel`.
+- **Scaffolding, builds & local companions:** `new`, `docs:new`, framework `*:new`, `clone`, `init`, `purge`, `build`, `static:build`, `smoke`, `companion:*`, `feature:*`, `share:*`.
+
+### Always on Windows (Server & Cluster Tool Commands)
+
+Server provisioning, Cluster Tools, and host management always run directly on **Windows** — even when invoked from inside a project folder:
+
+- **Cloud servers & Cluster Tools:** `cloud:create`, `cloud:destroy`, `cloud:nuke`, `cloud:scale`, `cloud:repair`, `cloud:harden`, `cloud:init`, `cloud:init:doks`, `cloud:init:eks`, `cloud:init:gke`, `cloud:migrate`, `cloud:provision*`, `traefik:setup`, `devbox:connect`, `k9s`, `tls:*`.
+- **Host & WSL management:** `setup`, `setup:status`, `setup:reinstall`, `update`, `uninstall`, `wsl:*`.
+
+Without LaraKube Linux, Windows can still create and manage servers and Cluster Tools — you only need LaraKube Linux when you build, run, or deploy projects.
+
+---
+
+## 🔑 Shared Logins & Config
+
+Credentials and configuration created on Windows are shared into **LaraKube Linux** automatically, so you do not need to sign in twice:
+
+- `~/.kube` — Kubernetes cluster kubeconfigs
+- `~/.aws` — AWS CLI credentials and profiles
+- Google Cloud (`gcloud`) config — GCP authentication and project defaults
+- `~/.larakube/config.json` — registered servers, clusters, and LaraKube settings
+- **SSH keys** — SSH keys created on Windows work directly from inside LaraKube Linux
+
+---
+
 ## ⚙️ WSL Management Commands
 
 LaraKube includes dedicated commands for managing the underlying WSL engine directly from Windows Terminal:
@@ -117,4 +152,4 @@ LaraKube pairs a native Windows binary with WSL2 to give you the best of both wo
 - **Native Terminal Ergonomics**: You remain in Windows Terminal or PowerShell, using familiar Windows paths, environment variables, and shell tools.
 - **True Linux Kernel**: Kubernetes requires native Linux cgroups, namespaces, and kernel features that only WSL2 provides on Windows.
 - **Mirrored Networking**: With `networkingMode=mirrored`, Kubernetes ingress ports (80/443) bind directly to Windows `localhost`, eliminating port-forwarding issues.
-- **Maximum File Performance**: For maximum I/O speed, store your project repositories inside the WSL filesystem (`\\wsl$\Ubuntu\home\...`), or work across the Windows drive with automatic path translation.
+- **Maximum File Performance**: For maximum I/O speed, store your project repositories inside the LaraKube Linux filesystem (`\\wsl.localhost\larakube-ubuntu\home\larakube\...`), or work across the Windows drive with automatic path translation.

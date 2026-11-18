@@ -10,7 +10,8 @@ RUN npm ci
 
 COPY . .
 
-RUN npm run build --
+RUN --mount=type=secret,id=dotenv,target=/app/.env \
+    npm run build --
 
 ############################################
 # Production Image

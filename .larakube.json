@@ -90,7 +90,9 @@
                 "trivy": true
             },
             "ciVpn": false,
-            "proxied": true
+            "proxied": true,
+            "gitRemote": "origin",
+            "ciPlatform": "forgejo"
         }
     },
     "githubActions": true,

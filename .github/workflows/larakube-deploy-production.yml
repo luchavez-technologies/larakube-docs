@@ -35,8 +35,13 @@ jobs:
           echo "✅ All secrets resolved successfully."
 
       - name: 🛡 Create .env file (browser-bundle vars only)
+        env:
+          BUILD_ENV: ${{ secrets.PRODUCTION_BUILD_ENV }}
         run: |
           touch .env
+          if [ -n "$BUILD_ENV" ]; then
+            printf '%s\n' "$BUILD_ENV" >> .env
+          fi
 
 # ── Build & ship (Podman) ──────────────────────────────────────────
       - name: 🦭 Ensure the Podman client

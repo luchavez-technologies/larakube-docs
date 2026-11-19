@@ -7,7 +7,7 @@ description: How to run LaraKube CLI on Windows with native Windows Terminal com
 
 LaraKube CLI provides **native Windows CLI support** (`larakube.exe`). You can run all commands directly in **Windows Terminal** (PowerShell or Command Prompt) on Windows — without needing to drop into a Linux shell.
 
-Behind the scenes, LaraKube automatically bridges project and local cluster commands into **LaraKube Linux** (the `larakube-ubuntu` WSL2 distro) where Kubernetes, Docker Engine, and k3s run with high performance and full Linux container compatibility.
+Behind the scenes, LaraKube automatically bridges project and local cluster commands into **LaraKube Linux** (the `larakube-ubuntu` WSL2 distro) where k3s (Kubernetes) and rootless Podman run with full Linux container compatibility.
 
 ---
 
@@ -24,7 +24,7 @@ Self-hosting chat, a wiki, or single sign-on on remote servers needs no local co
 :::
 
 :::tip Docker Desktop Users
-If you use Docker Desktop, you can keep using it. However, we recommend quitting Docker Desktop before running `larakube setup` so a lightweight, native Docker Engine can be provisioned inside WSL2. When you relaunch Docker Desktop afterwards, both coexist cleanly.
+If you use Docker Desktop, you can keep using it. LaraKube Linux builds your images with its own rootless Podman, so the two don't depend on each other.
 :::
 
 ---
@@ -58,7 +58,7 @@ larakube setup
 Running `larakube setup` from Windows Terminal:
 - Configures `%USERPROFILE%\.wslconfig` with **mirrored networking** (`networkingMode=mirrored`) so all local ports and `.test` domains route seamlessly to Windows localhost without NAT hurdles.
 - Synchronizes the inner LaraKube Linux CLI engine (`larakube-linux-x64`).
-- Installs Docker Engine and k3s inside LaraKube Linux with Traefik configured on `hostNetwork: true`.
+- Sets up the container runtime (rootless Podman by default, Docker Engine if you choose it) and k3s inside LaraKube Linux, with Traefik configured on `hostNetwork: true`.
 - Prompts for a clean WSL restart if `.wslconfig` networking was updated.
 
 ### 3. Trust SSL Certificates
@@ -152,4 +152,4 @@ LaraKube pairs a native Windows binary with WSL2 to give you the best of both wo
 - **Native Terminal Ergonomics**: You remain in Windows Terminal or PowerShell, using familiar Windows paths, environment variables, and shell tools.
 - **True Linux Kernel**: Kubernetes requires native Linux cgroups, namespaces, and kernel features that only WSL2 provides on Windows.
 - **Mirrored Networking**: With `networkingMode=mirrored`, Kubernetes ingress ports (80/443) bind directly to Windows `localhost`, eliminating port-forwarding issues.
-- **Maximum File Performance**: For maximum I/O speed, store your project repositories inside the LaraKube Linux filesystem (`\\wsl.localhost\larakube-ubuntu\home\larakube\...`), or work across the Windows drive with automatic path translation.
+- **Keep projects in LaraKube Linux**: Every project command runs inside LaraKube Linux, so keep your project folders there (`\\wsl.localhost\larakube-ubuntu\home\larakube\projects`). Builds and file watching are much faster there than across a Windows drive.

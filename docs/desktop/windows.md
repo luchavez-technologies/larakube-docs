@@ -26,8 +26,8 @@ than macOS and Linux, so if something looks off, please [tell us](https://github
 
 On Windows, **Setup** splits tools into two tabs:
 
-- **This computer** — tools installed directly on Windows (such as `larakube`, `kubectl`, `OpenTofu`, `AWS CLI`, `Google Cloud CLI`, and `Git`).
-- **LaraKube Linux** — a read-only list of tools bundled inside the LaraKube Linux image. These update automatically whenever the image updates.
+- **This computer** — tools installed directly on Windows, such as `larakube`, `kubectl`, OpenTofu, and the optional AWS and Google Cloud CLIs. You install and update these from Setup.
+- **LaraKube Linux** — the LaraKube CLI inside LaraKube Linux, which you can install and update from here, and the tools that come with the image (k3s, `kubectl`, Git, Podman, the GitHub and Tea CLIs, and the AWS and Google Cloud CLIs). Those are read-only: updating LaraKube Linux updates them.
 
 Tools available in both places show an **Also in…** badge so you can see where each tool lives.
 

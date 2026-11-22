@@ -7,7 +7,7 @@ import styles from './DownloadDropdown.module.css';
 import { brand, stableReleased } from '../../brand';
 import { installCommand, winInstallCommand } from './data';
 
-const REPO = 'luchavez-technologies/larakube-desktop';
+const REPO = 'luchavez-technologies/larakube-desktop-releases';
 const RELEASES = `https://github.com/${REPO}/releases`;
 
 export const FILES = {

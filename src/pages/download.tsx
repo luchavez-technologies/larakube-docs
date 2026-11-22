@@ -19,7 +19,7 @@ import {
   type Channel,
 } from '../components/Landing/DownloadDropdown';
 
-const REPO = 'luchavez-technologies/larakube-desktop';
+const REPO = 'luchavez-technologies/larakube-desktop-releases';
 const RELEASES = `https://github.com/${REPO}/releases`;
 
 type Os = 'mac' | 'windows' | 'linux';

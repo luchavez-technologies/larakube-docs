@@ -9,7 +9,7 @@ LaraKube Desktop installs like a normal Windows app — no manual WSL setup, no 
 terminal.
 
 Under the hood, the LaraKube CLI still needs Linux, so the app turns on WSL and imports **LaraKube Linux** (the `larakube-ubuntu` WSL distro, separate from any Ubuntu you may already have) the first time you run Setup. This part of Windows support is newer
-than macOS and Linux, so if something looks off, please [tell us](https://github.com/luchavez-technologies/larakube-desktop/issues).
+than macOS and Linux, so if something looks off, please [tell us](https://github.com/luchavez-technologies/larakube-desktop-releases/issues).
 
 ## What you need
 

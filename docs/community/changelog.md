@@ -201,5 +201,5 @@ This milestone transformed LaraKube CLI into a professional deployment suite, es
 For a line-by-line breakdown of every fix and feature, please follow our individual repository releases:
 
 - **[LaraKube CLI Releases](https://github.com/luchavez-technologies/larakube-cli/releases)**: Tracking the core PHP orchestration engine.
-- **[LaraKube Desktop Releases](https://github.com/luchavez-technologies/larakube-desktop/releases)**: Updates to the visual companion app.
+- **[LaraKube Desktop Releases](https://github.com/luchavez-technologies/larakube-desktop-releases/releases)**: Updates to the visual companion app.
 - **[LaraKube CLI Documentation](https://github.com/luchavez-technologies/larakube-docs/commits/main)**: Ongoing improvements to guides and visual schematics.

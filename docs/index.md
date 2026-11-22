@@ -46,7 +46,7 @@ Whether you are deploying to a small cluster for friends or a global scale-out i
 LaraKube CLI is a labor of love for the Laravel community. If this tool has helped you launch a masterpiece, **please consider giving us a star on GitHub!**
 
 -   **[LaraKube CLI](https://github.com/luchavez-technologies/larakube-cli)**: The core orchestration engine.
--   **[LaraKube Desktop](https://github.com/luchavez-technologies/larakube-desktop)**: The visual companion app.
+-   **[LaraKube Desktop releases](https://github.com/luchavez-technologies/larakube-desktop-releases)**: Downloads and issue tracker for the visual companion app.
 -   **[LaraKube CLI Docs](https://github.com/luchavez-technologies/larakube-docs)**: Our high-context guides and recipes.
 
 ---

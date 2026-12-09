@@ -78,7 +78,7 @@ const sidebars: SidebarsConfig = {
         {
           type: 'category',
           label: 'Go, Rust, Java & .NET',
-          items: ['frameworks/gin', 'frameworks/axum', 'frameworks/springboot', 'frameworks/dotnet'],
+          items: ['frameworks/laravel-go', 'frameworks/laravel-rust', 'frameworks/springboot', 'frameworks/dotnet'],
         },
         {
           type: 'category',

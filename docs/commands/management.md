@@ -32,8 +32,8 @@ LaraKube CLI provides dedicated scaffolding commands for non-Laravel web platfor
 | [`larakube fastapi:new {name}`](../frameworks/fastapi) | **FastAPI** | `python:3.12-slim` | PostgreSQL / MySQL / MariaDB + Uvicorn + Alembic (`alembic upgrade head`) |
 | [`larakube springboot:new {name}`](../frameworks/springboot) | **Spring Boot 3.4** | `eclipse-temurin:21-jre-alpine` | PostgreSQL / MySQL / MariaDB + Spring Data JPA + Flyway migrations |
 | [`larakube dotnet:new {name}`](../frameworks/dotnet) | **ASP.NET Core 9.0** | `mcr.microsoft.com/dotnet/aspnet:9.0-alpine` | PostgreSQL / MySQL / MariaDB + Entity Framework Core (`dotnet ef database update`) |
-| [`larakube gin:new {name}`](../frameworks/gin) | **Gin (Go)** | `alpine:3.20` (~15MB multi-stage binary) | PostgreSQL / MySQL / MariaDB + GORM + `golang-migrate` |
-| [`larakube axum:new {name}`](../frameworks/axum) | **Axum (Rust)** | `alpine:3.20` (~10MB multi-stage binary) | PostgreSQL / MySQL / MariaDB + SQLx (`sqlx migrate run`) |
+| [`larakube new {name} --go`](../frameworks/laravel-go) | **Laravel Go** | LaraKube Go runtime | PostgreSQL / MySQL / SQLite + `./app migrate --force` |
+| [`larakube new {name} --rust`](../frameworks/laravel-rust) | **Laravel Rust** | LaraKube Rust runtime | PostgreSQL / MySQL / SQLite + `./app migrate --force` |
 | [`larakube nestjs:new {name}`](../frameworks/nestjs) | **NestJS** | `node:22-alpine` | PostgreSQL / MySQL / MariaDB + Prisma + `@nestjs/terminus` |
 | [`larakube adonisjs:new {name}`](../frameworks/adonisjs) | **AdonisJS v6** | `node:22-alpine` | PostgreSQL / MySQL / MariaDB + Lucid ORM (`node ace migration:run`) |
 

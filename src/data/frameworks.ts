@@ -47,6 +47,18 @@ export const FRAMEWORKS: Framework[] = [
     tagline: 'The framework LaraKube CLI was built around.',
   },
   {
+    slug: 'laravel-go', name: 'Laravel Go', command: 'new --go', aliases: [], icon: '/icons/laravel.svg',
+    language: 'Go', group: 'Go, Rust, Java & .NET', scaffoldsVia: 'official CLI', emitsManifests: true,
+    commons: 'on-verification', status: 'unverified',
+    tagline: 'Laravel applications compiled to Go, with queues and scheduled jobs.',
+  },
+  {
+    slug: 'laravel-rust', name: 'Laravel Rust', command: 'new --rust', aliases: [], icon: '/icons/rust.svg', iconDark: '/icons/rust-dark.svg',
+    language: 'Rust', group: 'Go, Rust, Java & .NET', scaffoldsVia: 'official CLI', emitsManifests: true,
+    commons: 'on-verification', status: 'unverified',
+    tagline: 'Laravel applications compiled to Rust, with queues and scheduled jobs.',
+  },
+  {
     slug: 'statamic', name: 'Statamic', command: 'statamic:new', aliases: [], icon: '/icons/statamic.svg',
     language: 'PHP', group: 'PHP', scaffoldsVia: 'official CLI', emitsManifests: true,
     commons: 'joins', status: 'unverified',
@@ -87,18 +99,6 @@ export const FRAMEWORKS: Framework[] = [
     language: 'Python', group: 'Python', scaffoldsVia: 'templated', emitsManifests: true,
     commons: 'on-verification', status: 'in-progress',
     tagline: 'Async Python APIs with Pydantic v2 and Alembic migrations.',
-  },
-  {
-    slug: 'gin', name: 'Gin', command: 'gin:new', aliases: [], icon: '/icons/gin.svg',
-    language: 'Go', group: 'Go, Rust, Java & .NET', scaffoldsVia: 'templated', emitsManifests: true,
-    commons: 'on-verification', status: 'unverified',
-    tagline: 'Fast Go HTTP services, shipped as a tiny static binary.',
-  },
-  {
-    slug: 'axum', name: 'Axum', command: 'axum:new', aliases: [], icon: '/icons/rust.svg', iconDark: '/icons/rust-dark.svg',
-    language: 'Rust', group: 'Go, Rust, Java & .NET', scaffoldsVia: 'templated', emitsManifests: true,
-    commons: 'on-verification', status: 'unverified',
-    tagline: 'Rust web services on Tokio, shipped as a small musl binary.',
   },
   {
     slug: 'springboot', name: 'Spring Boot', command: 'springboot:new', aliases: [], icon: '/icons/springboot.svg',

@@ -85,6 +85,8 @@ export type Framework = { name: string; icon: string; darkIcon?: string; to: str
 /** AppFramework::isDeployable() — these go all the way to a cloud deploy. */
 export const deployableFrameworks: Framework[] = [
   { name: 'Laravel', icon: '/icons/laravel.svg', to: '/docs/frameworks/laravel' },
+  { name: 'Laravel Go', icon: '/icons/laravel.svg', to: '/docs/frameworks/laravel-go' },
+  { name: 'Laravel Rust', icon: '/icons/rust.svg', darkIcon: '/icons/rust-dark.svg', to: '/docs/frameworks/laravel-rust' },
   { name: 'Statamic', icon: '/icons/statamic.svg', to: '/docs/frameworks/statamic' },
   { name: 'WordPress', icon: '/icons/wordpress.svg', to: '/docs/frameworks/wordpress' },
   { name: 'Next.js', icon: '/icons/nextjs.svg', darkIcon: '/icons/nextjs-dark.svg', to: '/docs/frameworks/nextjs' },
@@ -99,8 +101,6 @@ export const scaffoldFrameworks: Framework[] = [
   { name: 'AdonisJS', icon: '/icons/adonisjs.svg', to: '/docs/frameworks/adonisjs' },
   { name: 'Django', icon: '/icons/django.svg', darkIcon: '/icons/django-dark.svg', to: '/docs/frameworks/django' },
   { name: 'FastAPI', icon: '/icons/fastapi.svg', to: '/docs/frameworks/fastapi' },
-  { name: 'Gin', icon: '/icons/gin.svg', to: '/docs/frameworks/gin' },
-  { name: 'Axum', icon: '/icons/rust.svg', darkIcon: '/icons/rust-dark.svg', to: '/docs/frameworks/axum' },
   { name: 'Spring Boot', icon: '/icons/springboot.svg', to: '/docs/frameworks/springboot' },
   { name: '.NET', icon: '/icons/dotnet.svg', to: '/docs/frameworks/dotnet' },
 ];
@@ -200,4 +200,3 @@ export const canaryInstallCommand = 'curl -fsSL https://docs.larakube.app/instal
 export const winInstallCommand = 'irm https://docs.larakube.app/install.ps1 | iex';
 
 export const winCanaryInstallCommand = '$env:LARAKUBE_CHANNEL="canary"; irm https://docs.larakube.app/install.ps1 | iex';
-

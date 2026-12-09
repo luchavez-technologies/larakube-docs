@@ -1,0 +1,47 @@
+---
+sidebar_position: 4
+title: Laravel Rust
+description: Scaffold a Laravel application compiled to Rust with LaraKube CLI, including Kubernetes manifests, migrations, and optional queue and scheduler workloads.
+---
+
+import FrameworkHeader from '@site/src/components/FrameworkHeader';
+
+# Laravel Rust on Kubernetes
+
+<FrameworkHeader slug="laravel-rust" />
+
+`larakube new` delegates Rust application scaffolding to the official Laravel CLI, then adds LaraKube's project configuration, Dockerfile, and Kubernetes manifests.
+
+:::caution Beta — not yet verified end to end
+Laravel Rust and its LaraKube integration are beta. Builder and runtime images, local development, and a live cloud deployment still need end-to-end verification. Keep the framework status at **Not yet verified** until that walkthrough passes.
+:::
+
+## Create a project
+
+```bash
+larakube new my-rust-app --rust
+```
+
+The `--rust` flag selects the language explicitly. It is required for non-interactive runs; LaraKube will not guess a language. Use `--no-plex` to skip automatic Plex Commons provisioning and use the project's own database workload.
+
+The Laravel CLI and Rust toolchain run in a LaraKube builder image, so neither needs to be installed on the host. The generated production image builds the frontend and Rust binary, then uses the LaraKube Rust runtime image.
+
+## Runtime and Kubernetes
+
+| Concern | Configuration |
+|---|---|
+| Binary | `/app/app` |
+| HTTP | Port `8000`, bound to `0.0.0.0` |
+| Health | `/up` |
+| Migrations | `./app migrate --force` before the web Deployment starts |
+| Database | PostgreSQL by default; MySQL and SQLite are also supported |
+| Database URL | `DATABASE_URL`, delivered as a Secret |
+
+The Rust runtime image includes `resources/views/`, which Laravel Rust reads from disk. SQLite data is stored under `/app/storage`. PostgreSQL and MySQL workloads are generated when the project hosts its own database; environments backed by Plex Commons or a managed database omit that local database workload.
+
+Worker and scheduler workloads are opt-in. Select `--queues` to add a worker running `./app queue:work`; select `--scheduler` to add a CronJob running `./app schedule:run`.
+
+## Next steps
+
+- [Laravel Go](./laravel-go) uses the same LaraKube runtime contract with a Go toolchain.
+- [All frameworks](./) lists current framework support and verification status.

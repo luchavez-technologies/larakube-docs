@@ -9,3 +9,9 @@
 # "GitOps with GitHub Actions" → "CI/CD with GitHub Actions"
 /docs/deployment/gitops             /docs/deployment/github-actions    301
 /docs/deployment/gitops/            /docs/deployment/github-actions    301
+
+# Gin and Axum were replaced by Laravel's Go and Rust frameworks.
+/docs/frameworks/gin                /docs/frameworks/laravel-go         301
+/docs/frameworks/gin/               /docs/frameworks/laravel-go         301
+/docs/frameworks/axum               /docs/frameworks/laravel-rust       301
+/docs/frameworks/axum/              /docs/frameworks/laravel-rust       301

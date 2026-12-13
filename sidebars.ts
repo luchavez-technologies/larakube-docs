@@ -14,6 +14,7 @@ import type {SidebarsConfig} from '@docusaurus/plugin-content-docs';
  */
 const sidebars: SidebarsConfig = {
   tutorialSidebar: [
+    'index',
     {
       type: 'category',
       label: 'LaraKube Cloud',
@@ -27,9 +28,14 @@ const sidebars: SidebarsConfig = {
       items: ['desktop/windows', 'desktop/servers', 'desktop/tools', 'desktop/projects', 'desktop/backups'],
     },
     {
+      type: 'html',
+      value: '<span class="sidebar-section-title">For developers: LaraKube CLI</span>',
+      defaultStyle: true,
+    },
+    {
       type: 'category',
       label: 'About LaraKube CLI',
-      items: ['index', 'architecture/philosophy'],
+      items: ['cli/introduction', 'architecture/philosophy'],
     },
     {
       type: 'category',

@@ -116,26 +116,26 @@ function Hero({ onPlay }: { onPlay: (video: Video) => void }) {
           <div className={styles.heroText}>
             <span className={styles.pill}>
               <Icon name="check" size={14} className={styles.pillIcon} />
-              No sign-up. Your apps keep running without LaraKube.
+              Your server, your cloud account. Your apps keep running without LaraKube.
             </span>
             <Heading as="h1" className={styles.h1}>
               Your apps and your team’s tools, on servers you own.
             </Heading>
             <p className={styles.heroLede}>
-              {brand.desktop} creates a hardened server on DigitalOcean, Hetzner, Google Cloud or AWS, deploys your apps
-              to it, and installs {toolCount} self-hosted tools in a click. It writes plain Kubernetes manifests into
-              your repo, so nothing is locked in.
+              Use {brand.cloud} in your browser to install apps like n8n, Vaultwarden and Outline in your own cloud
+              account. Or use {brand.desktop} to create a hardened server on DigitalOcean, Hetzner, Google Cloud or AWS,
+              deploy the apps you build, and install {toolCount} self-hosted tools. It writes plain Kubernetes manifests
+              into your repo, so nothing is locked in.
             </p>
             <div className={styles.heroActions}>
               <DownloadDropdown />
-              <Link className={clsx(styles.button, styles.buttonGhost)} to="/docs/desktop/get-started">
+              <Link className={clsx(styles.button, styles.buttonGhost)} to="/docs/">
                 <Icon name="book" size={18} />
                 Read the docs
               </Link>
             </div>
             <p className={styles.heroNote}>
-              Rather work in your browser? <Link to="/docs/cloud/overview">{brand.cloud}</Link> installs the same apps
-              on a server in your own Google Cloud or DigitalOcean account, with no download.
+              Not sure which one? <Link to="#products">Compare Cloud, Desktop and the CLI</Link>.
             </p>
           </div>
           {heroVideo && (
@@ -149,6 +149,62 @@ function Hero({ onPlay }: { onPlay: (video: Video) => void }) {
         <HireMe />
       </div>
     </header>
+  );
+}
+
+const PRODUCTS: { icon: IconName; name: string; where: string; body: string; cta: string; to: string }[] = [
+  {
+    icon: 'cloud',
+    name: brand.cloud,
+    where: 'In your browser',
+    body: 'Connect your Google Cloud or DigitalOcean account, pick a server and install apps like n8n, Vaultwarden and Outline. Nothing to download.',
+    cta: 'What is LaraKube Cloud',
+    to: '/docs/cloud/overview',
+  },
+  {
+    icon: 'screen',
+    name: brand.desktop,
+    where: 'On macOS, Windows or Linux',
+    body: 'Create servers on DigitalOcean, Hetzner, Google Cloud or AWS, install the same apps, and build and deploy your own projects. Free and open source.',
+    cta: 'Get started with Desktop',
+    to: '/docs/desktop/get-started',
+  },
+  {
+    icon: 'terminal',
+    name: brand.cli,
+    where: 'In your terminal and CI',
+    body: 'Scaffold, run and deploy your apps from the command line, and automate it in CI. Desktop already includes it.',
+    cta: 'Introduction to the CLI',
+    to: '/docs/cli/introduction',
+  },
+];
+
+function Products() {
+  return (
+    <section className={clsx(styles.section, styles.surface)}>
+      <div className={styles.container}>
+        <SectionHeading id="products" title="Three ways to use LaraKube">
+          All three install the same apps on a server in your own cloud account. Pick the one that fits how you work.
+        </SectionHeading>
+        <ul className={styles.products}>
+          {PRODUCTS.map((product) => (
+            <li key={product.name}>
+              <Link to={product.to} className={styles.step}>
+                <div className={styles.stepTop}>
+                  <span className={styles.badge}><Icon name={product.icon} size={22} /></span>
+                </div>
+                <Heading as="h3" className={styles.h3}>{product.name}</Heading>
+                <p>{product.body}</p>
+                <div className={styles.stepCli}>
+                  <span className={styles.stepCliLabel}>{product.where}</span>
+                  <span className={styles.chip}>{product.cta}</span>
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }
 
@@ -356,8 +412,9 @@ function Clouds() {
     <section className={clsx(styles.section, styles.surface)}>
       <div className={styles.container}>
         <SectionHeading id="clouds" title="Pick a cloud. Start with one server.">
-          A single hardened server runs everything above. When you outgrow it, move to managed Kubernetes with the
-          same blueprint.
+          A single hardened server runs everything above. {brand.desktop} and the {brand.cli} create one on any of
+          these clouds, and {brand.cloud} works with Google Cloud and DigitalOcean today. When you outgrow it, move to
+          managed Kubernetes with the same blueprint.
         </SectionHeading>
         <div className={styles.tableWrap}>
           <table className={styles.cloudTable}>
@@ -427,6 +484,7 @@ function GetStarted() {
         <Heading as="h2" id="get-started" className={styles.h2}>Install it and ship something today</Heading>
         <p className={styles.lede}>
           {brand.desktop} is free, open source, and runs on macOS, Windows and Linux. No account or sign-up needed.
+          Rather work in your browser? <Link to="/docs/cloud/overview">{brand.cloud}</Link> needs no download.
         </p>
         <div className={styles.ctaDownload}>
           <DownloadDropdown />
@@ -468,7 +526,7 @@ export default function Home(): React.JSX.Element {
   return (
     <Layout
       title="Your apps and your team's tools, on servers you own"
-      description={`${brand.desktop} creates a hardened server on DigitalOcean, Hetzner, Google Cloud or AWS, deploys your apps, and installs ${toolCount} self-hosted tools. Free and open source.`}>
+      description={`LaraKube puts your team's tools and your own apps on servers you own. Use ${brand.cloud} in your browser, or ${brand.desktop} to create a hardened server on DigitalOcean, Hetzner, Google Cloud or AWS and install ${toolCount} self-hosted tools.`}>
       <Head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -480,6 +538,7 @@ export default function Home(): React.JSX.Element {
       <div className={styles.landing}>
         <Hero onPlay={setActiveVideo} />
         <main>
+          <Products />
           <Steps />
           <Videos onPlay={setActiveVideo} />
           <Tools />

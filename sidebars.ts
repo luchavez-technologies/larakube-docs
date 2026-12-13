@@ -169,6 +169,7 @@ const sidebars: SidebarsConfig = {
         'deployment/surgical-credentials',
         'security/rotating-credentials',
         'security/server-hardening',
+        'security/cloud-access',
       ],
     },
     {

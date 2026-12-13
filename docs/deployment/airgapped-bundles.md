@@ -322,7 +322,7 @@ LaraKube CLI now uses **isolated tags** via Kustomize `images:` rewrite blocks:
 
 | Context | Tag at apply time |
 |---|---|
-| Local k3d / k3s (`larakube up`) | `app:local` |
+| Local k3s (`larakube up`) | `app:local` |
 | Air-gapped bundle | `app:airgap-latest` (or `app:{env}-latest`) |
 | Production via registry | pulled by digest |
 

@@ -11,9 +11,9 @@ invite and notification emails are sent through your own mail server.
 
 ## How it differs from the other shared tools
 
-- **Self-contained storage.** Unlike most shared tools, Stalwart does **not** use Plex Commons.
-  It ships with an embedded store on its own PersistentVolumeClaim, so there is no tenant database
-  to allocate and nothing to back up in Postgres — Stalwart owns its own data.
+- **Self-contained storage by default.** Unlike most shared tools, Stalwart starts with an
+  embedded store on its own PersistentVolumeClaim, so there is no tenant database to allocate.
+  You can move its stores onto Plex Commons later in its setup wizard (see the setup wizard steps below).
 - **It's a StatefulSet, not a Deployment.** A mail server has durable identity and storage
   (mailboxes, config, DKIM keys), so it runs as a `StatefulSet` (`stalwart-0`) with a
   `volumeClaimTemplate`, rather than as an interchangeable stateless pod.
@@ -33,8 +33,8 @@ invite and notification emails are sent through your own mail server.
 :::note Webmail is a separate tool
 Stalwart's web UI is for **administration and account self-service** — it is not a webmail client.
 Your team can read and send mail with a standard IMAP/JMAP client (Apple Mail, Thunderbird, the Gmail
-app, etc.), **or** with a browser at [`larakube tool:init --tool=bulwark`](./webmail.md), which deploys the
-Bulwark JMAP webmail UI on top of Stalwart.
+app, etc.), **or** in a browser with [Bulwark webmail](./webmail.md), which installs from LaraKube Cloud on top
+of Stalwart.
 :::
 
 ## `larakube tool:init --tool=stalwart`
@@ -94,7 +94,7 @@ Stalwart reads its configuration store (PostgreSQL/RocksDB) **into memory at boo
 
 ### 1. Complete the setup wizard & configure Plex Commons stores
 
-Open `https://mail.<domain>` and follow the setup wizard. You can configure Stalwart to use your **Plex Commons** infrastructure for database and blob storage:
+Open `https://mail.<domain>` and follow the setup wizard. Optionally, configure Stalwart to use your **Plex Commons** infrastructure for database and blob storage:
 
 #### Data (Main) Store & Search Store (PostgreSQL)
 - **Host**: `postgres.larakube-plex.svc.cluster.local`
@@ -192,7 +192,7 @@ larakube mail:domain production --zone=partner.example --cloudflare-token=<token
 
 ### Inbound MX & Cloudflare Email Routing
 
-- **Inbound Delivery**: Ensure the domain's root MX record is pointed to your Stalwart server (`send.luchtech.dev` or `mail.<domain>`) with priority `10`.
+- **Inbound Delivery**: Ensure the domain's root MX record is pointed to your Stalwart server (`mail.<domain>`) with priority `10`.
 - **Email Routing Conflict**: If the partner previously configured Cloudflare Email Routing / email forwarding, make sure it is disabled or does not override the primary MX records.
 
 ### Outbound Relay DNS (`larakube mail:dns`)

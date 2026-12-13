@@ -5,15 +5,17 @@ description: Provision VPS infrastructure and deploy to remote Kubernetes cluste
 ---
 # Cloud Deployment
 
-The `cloud:*` namespace covers the journey from local development to a production-grade VPS. These commands graduate your project from `.kube` to a real domain on a real cluster.
+The `cloud:*` namespace covers the journey from local development to a production-grade VPS. These commands graduate your project from `.test` to a real domain on a real cluster.
 
 :::tip Pairs with the deployment guides
 For the full graduation story, see [The Scaling Journey](../deployment/scaling-journey), the [Single-Node Hero](../architecture/single-node-hero) $6/mo baseline, and [GitHub Actions](../deployment/github-actions) for CI/CD wiring. Don't have infrastructure yet? [`cloud:create`](#cloud-create) provisions it for you.
 :::
 
 ## `cloud:create {environment?}` {#cloud-create}
-The "Infrastructure Provisioner." Creates the droplet or managed cluster itself via OpenTofu (or Terraform), then hands off to `cloud:init` / `cloud:init:doks` — no more bringing your own pre-existing box. See [Provisioning with OpenTofu & Terraform](../architecture/provisioning) for how it works and [Provisioning Infrastructure](../deployment/cloud-create) for the walkthrough.
-- **Flags**: `--provider=do`, `--vps` (droplet + k3s) or `--managed` (DOKS).
+The "Infrastructure Provisioner." Creates the server or managed cluster itself via OpenTofu (or Terraform), then hands off to `cloud:init` or the matching `cloud:init:doks`, `cloud:init:gke` or `cloud:init:eks`, so you don't need to bring your own box. See [Provisioning with OpenTofu & Terraform](../architecture/provisioning) for how it works and [Provisioning Infrastructure](../deployment/cloud-create) for the walkthrough.
+- **Providers**: `--provider=do` (DigitalOcean), `hetzner`, `gcp` (Google Cloud) or `aws`. `larakube cloud:providers` lists each one's regions, sizes and whether your credentials are set.
+- **Kind**: `--vps` (a server running single-node k3s) or `--managed` (DigitalOcean Kubernetes, GKE or EKS).
+- **DNS**: `--dns-provider=cloudflare`, `route53` or `google` sets up DNS records and TLS once the server is ready.
 - **New or attach**: offers to provision a new stack, or attach the given environment to an existing registered one.
 - **Aliased as**: `cloud:new`.
 
@@ -27,20 +29,20 @@ Lists every OpenTofu-provisioned stack registered on this machine — kind, regi
 
 ## `cloud:init`
 The "VPS Bootstrap." Secures and prepares a fresh VPS for LaraKube. Installs K3s (Single-Node), hardens the firewall, configures the deploy user, and sets up the LaraKube Local CA.
-- **Target**: A bare Ubuntu/Debian VPS (DigitalOcean droplet, Hetzner CX11, Vultr, etc.) — or one just created by `cloud:create --vps`, which runs this automatically.
+- **Target**: A bare Ubuntu/Debian VPS (DigitalOcean, Hetzner, Google Cloud, AWS or any other host) — or one just created by `cloud:create --vps`, which runs this automatically.
 - **Result**: A cluster-ready box that `cloud:configure` and `cloud:deploy` can target.
 - **One-time per VPS**: Run once when you stand up a new server.
 
 ## `cloud:configure`
 The "Pipeline Setup." Configures the server and deployment pipeline for a specific project on a provisioned VPS.
-- **What it sets up**: GHCR registry credentials, the namespace for your project, the production-shape Kubernetes manifests, environment-specific secrets and configmaps.
+- **What it sets up**: registry credentials, the namespace for your project, the production-shape Kubernetes manifests, environment-specific secrets and configmaps.
 - **Per-project**: Run once per project per environment (e.g., `production`, `staging`).
 
 ## `cloud:deploy {environment}`
 The "Release" button for remote environments. Builds and deploys your application to a remote cluster.
 - **CI/CD Integration**: Designed to work seamlessly with GitHub Actions (see [GitHub Actions](../deployment/github-actions)).
 - **Environment Targeting**: Specify the target environment as an argument (e.g., `larakube cloud:deploy production`).
-- **Zero-downtime rolls**: Uses Kubernetes' standard rolling update strategy.
+- **Zero-downtime rolls**: Web pods use Kubernetes' rolling update; an app on SQLite restarts in place, since only one pod can hold the file.
 
 ## `cloud:nuke {environment}`
 The "Remote Cleanup." Wipes all project resources from the remote cluster — namespace, PVCs, services, ingresses.

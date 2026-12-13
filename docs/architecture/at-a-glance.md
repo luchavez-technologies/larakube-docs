@@ -90,7 +90,7 @@ You didn't create it — K3s ships it, and it's what makes the single-node magic
 | **svclb-traefik** | K3s's built-in "service load balancer" (Klipper). It's the piece that binds Traefik to the **host's ports 80/443**, so your public IP actually reaches the cluster — **no paid cloud load balancer needed.** This is the heart of the [Single-Node Hero](./single-node-hero) strategy. |
 | **traefik** | The ingress controller itself: terminates TLS (Let's Encrypt) and routes each request to the right namespace by its `Host` header. |
 
-➡️ Deep dive: [Kubernetes Strategy](./infrastructure) · [Hybrid Networking](./networking) · [Single-Node Hero](./single-node-hero)
+➡️ Deep dive: [Kubernetes Strategy](./philosophy#-pure-yaml-with-kustomize) · [Hybrid Networking](./networking) · [Single-Node Hero](./single-node-hero)
 
 ---
 
@@ -314,9 +314,24 @@ The biggest leap to multi-node is storage: a Pod can be rescheduled onto any nod
 
 ---
 
+## 📖 Kubernetes words used in these docs
+
+- **[Cluster](https://kubernetes.io/docs/concepts/architecture/)**: the machines that run your containers.
+- **[Namespace](https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/)**: a partition of the cluster. Each project and environment gets its own, such as `my-app-local`.
+- **[Pod](https://kubernetes.io/docs/concepts/workloads/pods/)**: the smallest running unit, one or more containers such as your web app.
+- **[Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)**: keeps the right number of pods running and replaces any that crash.
+- **[CronJob](https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/)**: runs a task on a schedule; LaraKube uses it for the Laravel scheduler.
+- **[Service](https://kubernetes.io/docs/concepts/services-networking/service/)**: a stable name for pods, which is how your app reaches its database (`DB_HOST=mysql`).
+- **[Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/)**: the front door that routes web traffic, such as `my-app.test`, to your app.
+- **[PersistentVolumeClaim (PVC)](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#persistentvolumeclaims)**: a request for durable storage. LaraKube uses PVCs even locally, so databases keep their data when you stop the cluster.
+- **[ConfigMap](https://kubernetes.io/docs/concepts/configuration/configmap/) and [Secret](https://kubernetes.io/docs/concepts/configuration/secret/)**: where your `.env` values live inside the cluster.
+- **[Kustomize](https://kubernetes.io/docs/concepts/overview/working-with-objects/kustomize/)**: how LaraKube keeps one **base** set of manifests and an **overlay** per environment.
+
+For more, see the [Kubernetes documentation](https://kubernetes.io/docs/home/).
+
 ## 🧭 Where to go next
 
-- New to the terms? → [Glossary](../onboarding/glossary)
+- New to the terms? → [the word list above](#-kubernetes-words-used-in-these-docs)
 - The "why" behind it all → [Core Philosophy](./philosophy)
 - Run two apps on one box → [Two Apps, One Server](../deployment/multiple-projects)
 - Staging + production on one box → [Two Environments, One Server](../deployment/two-envs-one-server)

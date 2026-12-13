@@ -20,8 +20,7 @@ The "Remote Artisan." Run any Laravel Artisan command directly in your cluster. 
 - **Usage**: `larakube art migrate`
 - **Automatic Context**: Automatically targets your `local` environment by default.
 
-## `tinker`
-The "Interactive Lab." Interact with your application via an interactive shell. This is a convenient shortcut to `larakube art tinker`.
+For an interactive shell into your app, run `larakube art tinker`.
 
 :::tip High-Fidelity Forwarding
 Proxy commands (`art`, `php`, `exec`, `composer`, `npm`, `node`, `yarn`, `pnpm`, `bun`) feature **Transparent Flag Capture**. Pass any flag — including `--help`, complex args like `tinker --execute='echo \App\Models\User::count();'`, or unusual shell metacharacters — and it's forwarded exactly as-is to the container. `larakube art migrate --help` now shows artisan's migrate help, not LaraKube CLI's.

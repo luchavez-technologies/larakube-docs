@@ -14,7 +14,7 @@ flowchart LR
     Dev["💻 Your machine<br/>larakube cloud:deploy production"]
     Img{"🐳 Image"}
     Side["k3s side-load over SSH<br/>(no registry)"]
-    Reg["push to GHCR / Docker Hub<br/>(registry configured)"]
+    Reg["push to a registry<br/>(GHCR, Docker Hub, GitLab, Forgejo, GAR)"]
     Cluster["☸️ Cluster<br/>apply manifests + rollout"]
     Live(("🌍 Production"))
 
@@ -42,7 +42,7 @@ On a **single-node VPS**, you can skip this — `cloud:deploy` will side-load th
 On a **multi-node** cluster (e.g. DOKS), every node must be able to pull the image, so configure a registry:
 
 ```bash
-larakube cloud:configure --only=registry      # pick GHCR or Docker Hub
+larakube cloud:configure --only=registry      # pick GHCR, Docker Hub, GitLab, Forgejo or GAR
 ```
 
 ## Step 2 — deploy

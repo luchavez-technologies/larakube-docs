@@ -1,14 +1,14 @@
 ---
 sidebar_position: 2
 title: Laravel Horizon
-description: Industrial-strength queue management for Laravel Horizon on Kubernetes. Automated Redis integration, dedicated containers, and health monitoring.
+description: Industrial-strength queue management for Laravel Horizon on Kubernetes. Automated Valkey (Redis) integration, dedicated containers, and health monitoring.
 ---
 # Laravel Horizon
 
-LaraKube CLI simplifies running [Laravel Horizon](https://laravel.com/docs/horizon) by handling the process management and Redis requirements automatically.
+LaraKube CLI simplifies running [Laravel Horizon](https://laravel.com/docs/horizon) by handling the process management and its Redis requirement automatically.
 
 ## 🧱 What's Included
-- **Redis Integration:** Selecting Horizon automatically includes and configures a Redis instance in your cluster.
+- **Redis Integration:** Selecting Horizon automatically includes and configures Valkey, the open-source Redis fork, in your cluster. Laravel talks to it with the normal Redis driver.
 - **Dedicated Container:** LaraKube CLI scaffolds a specialized container that runs `php artisan horizon`, isolated from your web traffic.
 - **Master Process Monitoring:** A built-in `readinessProbe` uses `php artisan horizon:status` to ensure the queue master is healthy before signaling success.
 

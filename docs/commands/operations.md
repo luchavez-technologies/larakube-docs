@@ -14,9 +14,9 @@ The "Launch" button. Deploys your infrastructure and application to the cluster.
 - **Deduplicated Manifests:** LaraKube CLI uses a unique single-pass engine to ensure your Kubernetes resources are never registered twice.
 
 ## `build`
-The "Image Builder." Rebuild the local Docker image for the project and re-import it into the local k3d cluster.
+The "Image Builder." Rebuild the local Docker image for the project and load it into the local cluster.
 - **Use Cases**: After a `Dockerfile.php` change, or to refresh a stale local image without a full `up`.
-- **Automatic Sideload**: Images are automatically imported into the k3d cluster via `k3d image import`.
+- **Automatic Sideload**: On native k3s the image is imported into k3s's containerd; when the cluster node runs as a container, it is streamed into that node instead.
 
 :::info Looking for `deploy`?
 Production deployments are now under the [`cloud:*` namespace](./cloud) — use `larakube cloud:deploy {environment}`. The flat `larakube deploy` was renamed in v0.3.0 to consolidate all cloud-related commands.
@@ -57,12 +57,6 @@ The "Cleanup" button. Removes your application's resources and internal volumes 
 - **Confirmation**: Requires you to type the project name to confirm the deletion.
 - **Force Mode**: Use `--force` to skip the manual confirmation.
 
-## `purge {environment}`
-The "Nuclear Cleanup." Completely removes LaraKube CLI manifests AND all cluster resources for the project, including database PVCs.
-- **More destructive than `down`**: `down` removes app/internal volumes but `purge` also wipes persistent data (databases, storage volumes).
-- **Use when**: Starting completely fresh, or when `reset` of the project's blueprint is also planned.
-- **Confirmation**: Requires explicit project-name confirmation.
-
 ## `reset`
 The "Hard Reset." Remove all LaraKube CLI DNA and manifests from the project.
 - **Action**: Deletes `.larakube.json`, `.infrastructure`, and other LaraKube CLI-generated files.
@@ -70,9 +64,11 @@ The "Hard Reset." Remove all LaraKube CLI DNA and manifests from the project.
 - **Force Mode**: Use `--force` to skip confirmation.
 
 ## `purge`
-The "Total Project Cleanup." Completely remove LaraKube CLI manifests and cluster resources from this project.
-- **Action**: Deletes cluster resources (Namespaces, PersistentVolumes) and local files (`.infrastructure`, `.larakube.json`, Dockerfiles).
-- **Preservation**: Your actual Laravel source code and database data (in `volume_data`) remain safe.
+The "Total Project Cleanup." Removes the project from the current kube-context and deletes its LaraKube CLI files.
+- **Cluster**: Deletes the project's namespaces on that context (local, production and the rest) and its labelled PersistentVolumes, so database and storage data is wiped.
+- **Files**: Deletes `.infrastructure`, `.larakube.json` and the generated Dockerfiles. Your application source code stays.
+- **Options**: `--image` also deletes the local Docker image; `--dry-run` shows what would go; `--force` skips the confirmations.
+- **Confirmation**: Asks you to type the project name.
 - **Best Practice**: Use `purge` followed by `init` if you want to re-architect a project from a clean slate.
 
 ## `uninstall`

@@ -28,7 +28,7 @@ LaraKube CLI is architected for stability and speed in local development:
 -   **Safe Pause:** Use `larakube stop` to scale your application pods to zero, saving system resources without losing any data.
 
 ## 🔐 Standardized Local Passwords
-To get you started instantly, LaraKube CLI standardizes on **`secretpassword`** for all built-in services (MySQL, Postgres, Redis, Meilisearch, etc.) during local development.
+To get you started instantly, LaraKube CLI uses **`larakubesecretpassword`** for the self-hosted databases (MySQL, MariaDB, PostgreSQL, MongoDB) and the local S3 secret key during local development. Valkey needs no password inside the cluster.
 
 ---
 

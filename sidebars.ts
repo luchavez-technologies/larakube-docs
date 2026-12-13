@@ -64,7 +64,6 @@ const sidebars: SidebarsConfig = {
         'onboarding/full-flight-plan',
         'onboarding/configuration',
         'onboarding/without-the-cli',
-        'onboarding/glossary',
       ],
     },
     {
@@ -105,10 +104,8 @@ const sidebars: SidebarsConfig = {
       items: [
         'architecture/at-a-glance',
         'architecture/cluster-tools-and-your-apps',
-        'architecture/infrastructure',
         'architecture/provisioning',
         'architecture/blueprint-anatomy',
-        'architecture/multi-blueprint',
         'architecture/networking',
         'architecture/shared-storage',
         'architecture/startup-sequence',
@@ -119,7 +116,6 @@ const sidebars: SidebarsConfig = {
       label: 'Foundations & Tooling',
       items: [
         'foundations/safety-reliability',
-        'foundations/tooling',
       ],
     },
     {
@@ -148,9 +144,7 @@ const sidebars: SidebarsConfig = {
       label: 'Daily Development',
       items: [
         'development/hmr',
-        'development/logs',
         'development/monitoring',
-        'development/tunneling',
         'development/ai-native-orchestration',
       ],
     },
@@ -158,7 +152,6 @@ const sidebars: SidebarsConfig = {
       type: 'category',
       label: 'Digging Deeper (Deployment)',
       items: [
-        'deployment/overview',
         'deployment/journey',
         'deployment/how-builds-work',
         'deployment/scaling-journey',
@@ -205,19 +198,9 @@ const sidebars: SidebarsConfig = {
             'laravel-ecosystem/scout',
           ],
         },
-        {
-          type: 'category',
-          label: 'Databases',
-          items: [
-            'databases/overview',
-            'databases/postgresql',
-            'databases/redis',
-          ],
-        },
-        'frontend-stacks/overview',
+        'databases/overview',
         'storage/overview',
         'blueprints/overview',
-        'lifecycle/index',
         'troubleshooting/common-issues',
       ],
     },
@@ -226,7 +209,6 @@ const sidebars: SidebarsConfig = {
       label: 'Community',
       items: [
         'community/mission-vision',
-        'community/changelog',
         'community/roadmap',
       ],
     },

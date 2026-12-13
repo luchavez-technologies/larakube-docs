@@ -23,7 +23,7 @@ cd my-masterpiece
 larakube up
 ```
 
-*Your app is now running at `https://my-masterpiece.kube` with perfect production parity.*
+*Your app is now running at `https://my-masterpiece.test` with perfect production parity.*
 
 ---
 
@@ -78,7 +78,7 @@ Head over to your **GitHub Actions** tab to watch the build. Once complete, your
 
 ## 🏆 Summary
 You've just completed a professional Kubernetes deployment workflow:
-1.  **Local Dev**: Perfect parity with K3d.
+1.  **Local Dev**: k3s on your laptop, the same Kubernetes your servers run.
 2.  **Hardening**: VPS secured and stabilized with Swap.
 3.  **GitOps**: Fully automated pipeline with GHCR.
 4.  **Scaling Ready**: You can now scale horizontally or "graduate" to multi-node managed K8s without changing your `.larakube.json` blueprint.

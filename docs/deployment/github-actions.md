@@ -10,25 +10,29 @@ LaraKube CLI's **Cloud Pilot** is a GitOps workflow that builds, pushes, and dep
 ```mermaid
 graph LR
     A[Developer Git Push] --> B(GitHub Actions Runner)
-    B -->|Build & Test| C{GitHub Registry}
+    B -->|Build & Test| C{Container Registry}
     C -->|Pull Image| D[VPS / Managed K8s]
     D -->|Rolling Update| E((Production Site))
 ```
+
+:::info Not on GitHub?
+LaraKube CLI can also generate a **GitLab CI** pipeline, and can push to Docker Hub, GitLab, Forgejo or Google Artifact Registry. `larakube pipeline:list` shows what a project has.
+:::
 
 ## ⚡️ The automated pipeline
 When you push to your deploy branch, the workflow:
 
 1. **Frontend build** — a Node.js stage installs dependencies and compiles your assets with Vite.
 2. **Multi-stage PHP build** — the compiled assets are copied into a fresh PHP image, so your production image is self-contained (no Node.js overhead).
-3. **GHCR publication** — the image is pushed to the **GitHub Container Registry**.
-4. **Cluster deployment** — the new version rolls out to your cluster with zero downtime.
+3. **Registry publication** — the image is pushed to your configured registry (the GitHub Container Registry unless you picked another).
+4. **Cluster deployment** — the new version rolls out to your cluster with zero downtime (an app on SQLite restarts in place instead, since only one pod can hold the file).
 
 ## 🧠 The "secret sauce": build offloading
 Running `composer install` or `npm run build` directly on a 1GB droplet will crash it under load. Cloud Pilot offloads the heavy lifting:
 
 1. **Heavy work on GitHub runners** — Composer, NPM, and Docker image builds all happen on GitHub's runners, not your server.
 2. **Zero-OOM guarantee** — your VPS stays cool and responsive, acting only as the *runtime*.
-3. **Registry-first** — the built image is pushed to GHCR and simply *pulled* by your VPS — an extremely light operation.
+3. **Registry-first** — the built image is pushed to your registry and simply *pulled* by your VPS — an extremely light operation.
 
 ## 🛠 Setting it up
 The one-time setup generates the workflow and wires up your secrets:

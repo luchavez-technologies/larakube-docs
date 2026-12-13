@@ -51,11 +51,13 @@ Variables the browser needs must start with `VITE_`, so Vite compiles them into 
 
 ## 🔌 A backend, if you want one
 
-A static site has no database of its own, so there's nothing to share in the Plex Commons. When your app needs data, connect a PocketBase or Directus instance running on the same cluster:
+A static site has no database of its own, so there's nothing to share in the Plex Commons. When your app needs data, install PocketBase or Directus on the same cluster, then put its address in a `VITE_` variable:
 
 ```bash
-larakube data:wire
+larakube tool:add   # pick PocketBase or Directus
 ```
+
+You can also install either one from LaraKube Cloud.
 
 ## 💻 Run it locally
 

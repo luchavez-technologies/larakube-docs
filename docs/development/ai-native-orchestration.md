@@ -1,43 +1,27 @@
 ---
 sidebar_position: 10
 title: AI-Native Orchestration
-description: LaraKube CLI is the first AI-native Kubernetes orchestrator. Learn about the Local Mechanic MCP server and how to register it with your AI tools.
+description: Connect AI agents such as Claude Code, Claude Desktop or Cursor to LaraKube Desktop's MCP server, which manages projects, servers, cluster tools and live workloads.
 ---
 # 🤖 AI-Native Orchestration
 
-LaraKube CLI is the first Kubernetes orchestrator designed for the age of AI. It ships its own **Model Context Protocol (MCP)** server so AI agents get direct, local execution power over your project.
+LaraKube Desktop runs a **Model Context Protocol (MCP)** server, so AI agents can work with your projects, servers, cluster tools and live workloads. LaraKube CLI no longer ships its own MCP server.
 
-## 🔌 Model Context Protocol (MCP)
+## 🔌 Connect an AI agent
 
-LaraKube CLI implements an MCP server to give AI agents (like Gemini CLI, Claude Desktop, or Cursor) direct access to your project's architecture and orchestration verbs.
+1. Open **LaraKube Desktop**, then **Settings → AI & MCP**.
+2. Turn on the **Local MCP Server (HTTP)**. It listens on `http://127.0.0.1:22222/mcp` by default; you can change the port there.
+3. Copy the snippet for your agent. Each request carries the server's access token, which the same screen can reveal or regenerate.
 
-### 🛠 The Local Mechanic (`larakube-cli`)
-The CLI MCP handles **Local Execution**. It has direct access to your source code, `.env` files, and orchestration verbs.
+For Claude Code, the snippet looks like this:
 
-- **Status**: 🟢 Ready (6 Expert Tools)
-- **Best For**: Scaffolding new projects, adding services, and patching local configuration.
-- **Tools**:
-  - `inspect-local-code`: Deep-scan your project for architectural DNA.
-  - `local-health-check`: Verify Docker, K3d, and host networking status.
-  - `orchestrate-verb`: Run core verbs like `up`, `down`, `heal`, and `add`.
-  - `patch-blueprint`: Surgically modify `.larakube.json`.
-  - `patch-local-env`: Update your local `.env` configuration.
-  - `run-proxy`: Execute `artisan`, `composer`, or `npm` inside the cluster.
-
-#### One-Click Registration
-You can automatically register the Local Mechanic with your favorite AI tools:
 ```bash
-# Register with Gemini CLI
-larakube mcp:register --gemini
-
-# Register with Claude Desktop
-larakube mcp:register --claude
-
-# Register with all supported tools
-larakube mcp:register --all
+claude mcp add --transport http larakube-desktop http://127.0.0.1:22222/mcp --header "Authorization: Bearer <your token>"
 ```
+
+Use **Test with cURL** on that screen to check the server answers before you connect an agent.
 
 ---
 
 ### 💡 Pro Tip
-For fleet-wide visibility — monitoring pod health, reading logs, and reviewing project history across your whole cluster — use **LaraKube Desktop**, the companion app, rather than driving it through an AI agent.
+For fleet-wide visibility, such as pod health, logs and project history across your whole cluster, LaraKube Desktop's own screens are often quicker than asking an agent.

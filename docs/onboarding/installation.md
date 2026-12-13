@@ -104,12 +104,7 @@ being asked with `--profile=remote` or `--profile=local`.
 ---
 
 ## 🔌 AI & MCP Configuration
-To unlock the full power of LaraKube CLI's **AI-Native Orchestration**, you should register the LaraKube CLI tools with your favorite AI host.
-
-```bash
-# Register for Gemini and Claude Desktop
-larakube mcp:register --all
-```
+AI agents connect to **LaraKube Desktop**, not the CLI. Open **Settings → AI & MCP** in Desktop, turn on the local MCP server and copy the snippet for your agent. See [AI-Native Orchestration](../development/ai-native-orchestration).
 
 ---
 

@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
 title: Object Storage Overview
-description: Add private S3-compatible storage to your Laravel Kubernetes cluster. Compare MinIO, SeaweedFS, and Garage, with zero-config integration for each.
+description: Add private S3-compatible storage to your Laravel Kubernetes cluster. Compare SeaweedFS and Garage, with zero-config integration for each.
 ---
 # Object Storage Overview
 
@@ -17,24 +17,15 @@ Whichever engine you pick, LaraKube CLI automatically:
 Forgot to add storage during project creation? Add it anytime:
 
 ```bash
-larakube add MinIO   # or SeaweedFS / Garage
+larakube feature:add seaweedfs   # or garage
 ```
 
 ## 🏛 Comparing engines
 
 | Engine | S3 API port | Best for | Setup |
 |---|---|---|---|
-| **[MinIO](#minio)** | `9000` (console `9001`) | The most widely-used, feature-rich option — best web console | One-time bucket creation via the console |
 | **[SeaweedFS](#seaweedfs)** | `8333` | Massive numbers of small files (thumbnails, small docs) | Fully automatic — buckets allocate on first write |
 | **[Garage](#garage)** | `3900` | Modern, Rust-based, memory-efficient, resilient clusters | One-time CLI initialization (layout + key + bucket) |
-
-## MinIO
-
-Implementation details: service `laravel-minio`, default user `larakube`, default secret `larakubesecretpassword`.
-
-LaraKube CLI creates a local Ingress for the MinIO Console at `https://s3-console.your-project.kube` (log in with the default credentials above). MinIO requires one manual step: visit the console and create a bucket named **`laravel`**.
-
-Choose MinIO if you want a proven, feature-rich solution with an excellent web-based management interface — it's highly compatible with almost every S3 tool and library available.
 
 ## SeaweedFS
 
@@ -42,7 +33,7 @@ Implementation details: service `laravel-seaweedfs`, master port `9333`. Local U
 
 SeaweedFS is highly automated — it handles bucket allocation automatically on the first write request from your Laravel application, so there's typically no manual setup at all.
 
-Choose SeaweedFS if your application handles a massive number of small files (like user-uploaded thumbnails). It's significantly more lightweight than MinIO and offers strong performance due to its distributed "Seaweed" architecture.
+Choose SeaweedFS if your application handles a massive number of small files (like user-uploaded thumbnails). It's lightweight and offers strong performance due to its distributed "Seaweed" architecture.
 
 ## Garage
 
@@ -76,7 +67,7 @@ Choose Garage for modern, distributed architectures where simplicity and resilie
 
 ## Temporary URLs need a separate disk
 
-This applies to MinIO, SeaweedFS, and Garage alike — they all share the same `AWS_ENDPOINT` (internal cluster DNS) / `AWS_URL` (public host) split.
+This applies to SeaweedFS and Garage alike — they both share the same `AWS_ENDPOINT` (internal cluster DNS) / `AWS_URL` (public host) split.
 
 `Storage::url()` already returns a public link — it just templates `AWS_URL`. But `Storage::temporaryUrl()` **signs** the request against `AWS_ENDPOINT`, so the signed link it returns is unreachable from a browser outside the cluster.
 

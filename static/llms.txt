@@ -1,6 +1,6 @@
-# LaraKube CLI: AI-Native Kubernetes Orchestrator for Laravel
+# LaraKube: Kubernetes for Laravel and your team's apps
 
-> This file provides a concise overview of LaraKube CLI for Large Language Models (LLMs) and AI crawlers.
+> This file provides a concise overview of LaraKube (Cloud, Desktop and CLI) for Large Language Models (LLMs) and AI crawlers.
 
 ## 🧱 Core Philosophy
 LaraKube is a high-performance Kubernetes orchestrator built specifically for the Laravel ecosystem. It emphasizes architectural transparency, production-ready stability, and zero-config local development.
@@ -8,8 +8,8 @@ LaraKube is a high-performance Kubernetes orchestrator built specifically for th
 ## ☁️ LaraKube Cloud
 LaraKube Cloud (https://cloud.larakube.app) installs open-source apps such as n8n, Vaultwarden and Outline on a server in the customer's own cloud account, from the browser, with no terminal. It is aimed at small teams who would rather not pay per seat. Google Cloud and DigitalOcean are supported today; AWS and Hetzner are next, then GKE and EKS. LaraKube Cloud does not host servers: they stay in the customer's account and keep running if they leave. See https://docs.larakube.app/docs/cloud/overview.
 
-## 🤖 AI-Native Companion
-LaraKube provides an AI companion via **LaraKube Desktop (`larakube-desktop`)** over HTTP (`127.0.0.1:22222/mcp`, the default port, which Settings > AI & MCP can change) and stdio, exposing tools to manage projects, servers, cluster tools, and live workloads.
+## 🤖 MCP Server
+LaraKube CLI has no MCP server. AI agents connect to **LaraKube Desktop (`larakube-desktop`)** over HTTP (`127.0.0.1:22222/mcp`, the default port, which Settings > AI & MCP can change) and stdio, exposing tools to manage projects, servers, cluster tools, and live workloads. A LaraKube Cloud MCP server is coming soon.
 
 ## 🚀 The Scaling Roadmap ($6 Baseline)
 LaraKube provides a professional graduation path for startups:

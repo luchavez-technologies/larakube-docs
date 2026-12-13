@@ -1,11 +1,11 @@
 ---
 sidebar_position: 10
-title: AI-Native Orchestration
+title: AI Agents and MCP
 description: Connect AI agents such as Claude Code, Claude Desktop or Cursor to LaraKube Desktop's MCP server, which manages projects, servers, cluster tools and live workloads.
 ---
-# 🤖 AI-Native Orchestration
+# 🤖 AI Agents and MCP
 
-LaraKube Desktop runs a **Model Context Protocol (MCP)** server, so AI agents can work with your projects, servers, cluster tools and live workloads. LaraKube CLI no longer ships its own MCP server.
+LaraKube Desktop runs a **Model Context Protocol (MCP)** server, so AI agents can work with your projects, servers, cluster tools and live workloads. LaraKube CLI no longer has an MCP server of its own, and a LaraKube Cloud MCP server is coming soon.
 
 ## 🔌 Connect an AI agent
 

@@ -28,8 +28,8 @@ Stop jumping in and out of containers. LaraKube CLI provides transparent proxy c
 ## 🖥️ LaraKube Desktop (The Cockpit)
 **LaraKube Desktop** is the visual companion to the CLI — a native app for fleet visibility, project management, and server provisioning without leaving a GUI. It drives the same CLI underneath, so anything you can see in Desktop you can also script from the terminal.
 
-## 🤖 AI-Native by Design (MCP)
-LaraKube CLI is built for the age of AI agents. The **Local Mechanic (`larakube-cli`)** is a project-scoped MCP server with expert tools for modifying local code, patching blueprints, and running orchestration "verbs" (`up`, `down`, `add`) — giving AI agents professional-grade orchestration capabilities directly in your project.
+## 🤖 AI agents (MCP)
+LaraKube CLI has no MCP server of its own. AI agents connect to **LaraKube Desktop**, which runs one under **Settings → AI & MCP**, and a LaraKube Cloud MCP server is coming soon. See [AI Agents and MCP](../development/ai-native-orchestration).
 
 ## 🚀 The Vision: Container-First Laravel
 By bringing Kubernetes to the local development environment, we ensure that your code is "Production-Ready" from the very first line you write.

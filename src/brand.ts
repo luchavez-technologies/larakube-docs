@@ -4,6 +4,7 @@ export const brand = {
   name: 'LaraKube',
   desktop: 'LaraKube Desktop',
   cli: 'LaraKube CLI',
+  cloud: 'LaraKube Cloud',
 } as const;
 
 /** Flip to true when the first stable Desktop release (v0.0.1) is published. Until then only canary exists. */

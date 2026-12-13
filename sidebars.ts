@@ -16,6 +16,12 @@ const sidebars: SidebarsConfig = {
   tutorialSidebar: [
     {
       type: 'category',
+      label: 'LaraKube Cloud',
+      link: {type: 'doc', id: 'cloud/overview'},
+      items: ['security/cloud-access'],
+    },
+    {
+      type: 'category',
       label: 'LaraKube Desktop',
       link: {type: 'doc', id: 'desktop/get-started'},
       items: ['desktop/windows', 'desktop/servers', 'desktop/tools', 'desktop/projects', 'desktop/backups'],
@@ -169,7 +175,6 @@ const sidebars: SidebarsConfig = {
         'deployment/surgical-credentials',
         'security/rotating-credentials',
         'security/server-hardening',
-        'security/cloud-access',
       ],
     },
     {

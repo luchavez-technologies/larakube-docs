@@ -133,6 +133,10 @@ function Hero({ onPlay }: { onPlay: (video: Video) => void }) {
                 Read the docs
               </Link>
             </div>
+            <p className={styles.heroNote}>
+              Rather work in your browser? <Link to="/docs/cloud/overview">{brand.cloud}</Link> installs the same apps
+              on a server in your own Google Cloud or DigitalOcean account, with no download.
+            </p>
           </div>
           {heroVideo && (
             <div className={styles.heroMedia}>

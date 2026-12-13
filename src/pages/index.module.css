@@ -354,6 +354,19 @@
   gap: 12px;
 }
 
+.heroNote {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--lk-soft);
+  margin: 0;
+  max-width: 34rem;
+}
+
+.heroNote a {
+  color: var(--lk-accent);
+  font-weight: 600;
+}
+
 .button {
   display: inline-flex;
   align-items: center;

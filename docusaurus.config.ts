@@ -115,6 +115,10 @@ const config: Config = {
           title: 'Docs',
           items: [
             {
+              label: 'LaraKube Cloud',
+              to: '/docs/cloud/overview',
+            },
+            {
               label: 'Get started',
               to: '/docs/desktop/get-started',
             },

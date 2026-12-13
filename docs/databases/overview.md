@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
 title: Database Overview
-description: High-performance, production-ready database orchestration for Laravel. Supported engines include PostgreSQL, MySQL, MariaDB, MongoDB, and Redis.
+description: High-performance, production-ready database orchestration for Laravel. Supported engines include MySQL, MariaDB, PostgreSQL, MongoDB and SQLite, with Valkey for cache and queues.
 ---
 # Database Overview
 
@@ -32,8 +32,10 @@ LaraKube CLI uses a **"Managed Volume"** approach to eliminate the most common p
 |---|---|---|---|
 | **MySQL** | `mysql:8.4` (LTS) | `3306` | World's most popular open-source DB — see [below](#mysql) |
 | **MariaDB** | `mariadb:11.8` (LTS) | `3306` | Community MySQL fork, same security defaults — see [below](#mariadb) |
-| **[PostgreSQL](./postgresql)** | `postgres:17.9` | `5432` | Advanced SQL features, strong JSON support |
-| **[Redis](./redis)** | `redis:7.4` | `6379` | Cache/queue/session store, not a primary DB |
+| **PostgreSQL** | `postgres:17.12` | `5432` | Advanced SQL features, strong JSON support — see [below](#postgresql) |
+| **MongoDB** | `mongo:7.0` | `27017` | Document store, user `root` |
+| **SQLite** | none | — | A file in your app's storage; the web pod restarts in place on deploy instead of rolling |
+| **Valkey** (Redis driver) | `valkey/valkey:9.2.2-alpine` | `6379` | Cache, queue and session store, not a primary DB — see [below](#valkey-redis) |
 
 ### MySQL
 
@@ -55,15 +57,37 @@ larakube tunnel mariadb
 ```
 Then use host `127.0.0.1`, user `laravel`, database `laravel`.
 
+### PostgreSQL
+
+The password lives in a Kubernetes `Secret`, never in plain text, and a local instance creates the `laravel` database on first boot so your first migration just works.
+
+To connect a GUI client to your local instance:
+```bash
+larakube tunnel postgres
+```
+Then use host `127.0.0.1`, user `postgres`, database `laravel`.
+
+### Valkey (Redis)
+
+When you pick the **Redis** cache driver, LaraKube CLI runs [Valkey](https://valkey.io/), the open-source Redis fork. Laravel talks to it with the normal Redis driver, so nothing in your app changes. It backs caching, queues (the default for **Laravel Horizon**) and **Laravel Reverb** broadcasting.
+
+In local development it needs no password inside the cluster. In production, add a `REDIS_PASSWORD` to your `.env.production` for extra hardening.
+
+To connect a GUI client to your local instance:
+```bash
+larakube tunnel redis
+```
+Then use host `127.0.0.1`, port `6379`.
+
 ## 📅 Versioning Strategy
 We prioritize **stability and security**. All our stubs are pinned to the most recent stable Long-Term Support (LTS) versions:
 
 ### Databases
-- **PostgreSQL:** `17.9` (Standard)
+- **PostgreSQL:** `17.12`
 - **MySQL:** `8.4` (LTS)
 - **MariaDB:** `11.8` (LTS)
-- **MongoDB:** `8.0`
-- **Redis:** `7.4` (Standard)
+- **MongoDB:** `7.0`
+- **Valkey:** `9.2.2`
 
 ## 🔄 Infrastructure Evolution
 LaraKube CLI projects are designed to grow. You can add a new database engine to your cluster at any time using the `add` command:

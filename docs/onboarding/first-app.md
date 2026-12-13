@@ -14,7 +14,7 @@ Run the following command to begin the interactive orchestration process:
 larakube new my-awesome-app
 ```
 
-> 💡 **Fast Track:** Want to skip the LaraKube CLI questions and use our "ideal" high-performance defaults (MySQL, Redis, Reverb, etc.)? Just add the `--fast` flag:
+> 💡 **Fast Track:** Want to skip the LaraKube CLI questions and use the defaults (Laravel on FrankenPHP, PHP 8.5, Alpine, npm, MySQL, database cache, single-node, with a GitHub Actions pipeline)? Just add the `--fast` flag:
 > `larakube new my-awesome-app --fast`
 
 ## 2. Architectural Choices
@@ -69,6 +69,6 @@ larakube start
 
 ## 6. Behold!
 Your application is now live! 
-- **App:** [https://my-awesome-app.kube](https://my-awesome-app.kube)
-- **Mailpit:** [https://mailpit.my-awesome-app.kube](https://mailpit.my-awesome-app.kube)
-- **Meilisearch:** [https://meilisearch.my-awesome-app.kube](https://meilisearch.my-awesome-app.kube) (If enabled)
+- **App:** [https://my-awesome-app.test](https://my-awesome-app.test)
+- **Mailpit:** [https://mailpit.my-awesome-app.test](https://mailpit.my-awesome-app.test)
+- **Meilisearch:** [https://meilisearch.my-awesome-app.test](https://meilisearch.my-awesome-app.test) (If enabled)

@@ -69,5 +69,8 @@ LaraKube is three products: **LaraKube Cloud** (provision or attach servers and 
 
 ---
 
+### 📦 What's already shipped
+Release notes live on GitHub: [LaraKube CLI releases](https://github.com/luchavez-technologies/larakube-cli/releases) and [LaraKube Desktop releases](https://github.com/luchavez-technologies/larakube-desktop-releases/releases).
+
 ### 💡 Suggest a feature
 LaraKube is built for the community. If you have an idea that would make your life easier as a Laravel Artisan, please open an issue on the [LaraKube CLI GitHub](https://github.com/luchavez-technologies/larakube-cli).

@@ -137,7 +137,7 @@ A managed cluster can't be SSH-sideloaded, so the image is pushed to a registry 
 larakube cloud:configure production --only=registry
 ```
 
-- **Provider**: `ghcr` (GitHub Container Registry) or `dockerhub`
+- **Provider**: `ghcr` (GitHub Container Registry), `dockerhub`, `gitlab`, `forgejo` or `gar` (Google Artifact Registry)
 - **Image** (optional): `owner/my-app`
 
 GHCR images are **private** in LaraKube CLI — there's no public-package step. The cluster's pull secret (`ghcr-login`) is created automatically during `cloud:deploy` from your `larakube gha:login` token, so pulls just work. (Docker Hub is the only registry where a public image is a LaraKube CLI option.)
@@ -270,7 +270,7 @@ Self-hosted:
 kubectl get pods -n my-app-production -l app=postgres
 ```
 
-Plex Commons: confirm `plex:join` ran and check `.env.production` points at the Commons hosts (e.g. `*.larakube-shared.svc.cluster.local`).
+Plex Commons: confirm `plex:join` ran and check `.env.production` points at the Commons hosts (e.g. `*.larakube-plex.svc.cluster.local`).
 
 ### ❌ HTTPS certificate not working
 

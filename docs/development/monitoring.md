@@ -5,7 +5,7 @@ description: Deploy a cluster-wide Prometheus, Grafana, and Loki stack with tool
 ---
 # Metrics & Monitoring
 
-[Service logs](./logs.md) tell you what one pod is doing right now. **Monitoring** tells you what the whole cluster has been doing over time — request rates, query latency, cache hit ratios, pod restarts, and a searchable history of every log line.
+[Service logs](../commands/management.md#logs-service) tell you what one pod is doing right now. **Monitoring** tells you what the whole cluster has been doing over time — request rates, query latency, cache hit ratios, pod restarts, and a searchable history of every log line.
 
 LaraKube CLI ships this as one opt-in command. It deploys a complete, pre-wired observability stack into the shared `larakube-shared` namespace, then auto-attaches per-service exporters to your app on every `larakube up`.
 
@@ -38,12 +38,12 @@ This brings the stack up and prints the access details:
 ```
 ✅ Monitoring stack is live.
 
-  Grafana:            https://grafana.kube  admin / 7f3c9a1b…
+  Grafana:            https://grafana.test  admin / 7f3c9a1b…
   Prometheus:         prometheus.larakube-shared.svc.cluster.local:9090  (in-cluster)
   Loki:               loki.larakube-shared.svc.cluster.local:3100  (in-cluster)
 ```
 
-- **Grafana** is published at `grafana.{your-dev-tld}` — `grafana.kube` by default, or `grafana.test`/`grafana.localhost` if you've changed your TLD with `larakube config:tld`.
+- **Grafana** is published at `grafana.{your-dev-tld}` — `grafana.test` by default, or `grafana.kube`/`grafana.localhost` if you've changed your TLD with `larakube config:tld`.
 - The **admin password** is generated on first install and stored in the `grafana-admin` Secret. Re-running `tool:init --tool=grafana` reuses it, so the password is stable across upgrades.
 - Prometheus and Loki are **in-cluster only** — there's no public ingress for them; you reach them through Grafana.
 
@@ -83,7 +83,7 @@ The answer is persisted to your project's `.larakube.json` under that environmen
 - Re-running the command **reuses** the saved host (no re-prompt).
 - Other tooling reads the same map — host resolution is data-driven, not hard-coded.
 
-Point that DNS record at your cluster and add TLS like any other ingress host. From then on, every [cloud deploy](../deployment/overview.md) auto-wires the same DB/cache exporters into the deployed namespace, exactly as `up` does locally.
+Point that DNS record at your cluster and add TLS like any other ingress host. From then on, every [cloud deploy](../deployment/journey.md) auto-wires the same DB/cache exporters into the deployed namespace, exactly as `up` does locally.
 
 :::note Skip the prompt in CI
 Pass `--domain` to supply the cluster domain non-interactively — `--domain example.com` resolves to `grafana.example.com`. This bypasses both the prompt and the `.larakube.json` write, which is what you want in an automated pipeline.

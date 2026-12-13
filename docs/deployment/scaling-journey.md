@@ -17,7 +17,7 @@ That's a 2 × 3 grid. Here's the whole journey, who each rung is for, and how yo
 | **Single node** | ① Solopreneur's first launch | ② Startup with a couple of services | ③ Hobbyist on a shoestring |
 | **Multiple nodes** | ④ A SaaS that can't go down | ⑤ Company with budget for isolation | ⑥ Agency keeping a fleet cheap |
 
-> **What's shipping today:** rungs ①, ②, ④, and ⑤ are available now. The **Plex** rungs (③ and ⑥) — multiple apps *sharing* a Postgres/Redis "Commons" via `larakube plex` — are on the near-term [roadmap](../community/roadmap); the sections below describe where they're headed.
+> **What's shipping today:** all six rungs. Plex, where multiple apps *share* a Postgres/Redis "Commons" via `larakube plex`, is tested on a single-node VPS. Running it on a managed multi-node cluster (rung ⑥) hasn't been verified end to end yet; see the [roadmap](../community/roadmap).
 
 ## 💸 What it costs — and what it doesn't
 
@@ -60,7 +60,7 @@ one VPS
 
 Great for microservices on a budget, or an app + its marketing site. → [Two Apps, One Server](./multiple-projects)
 
-## ③ Single node, Plex — *the shoestring hobbyist*  🔜 *roadmap*
+## ③ Single node, Plex — *the shoestring hobbyist*
 
 **Meet Sam, a serial side-projecter.** Sam has four small apps that barely get traffic. Paying for a database per app is absurd — but each one idling its own Postgres would blow past a 2GB box.
 
@@ -68,7 +68,7 @@ A **Plex** packs them onto one cheap node where they *share* a single Postgres a
 
 ```text
 one $12 VPS
- ├─ larakube-shared:  Postgres + Redis   (the Commons)
+ ├─ larakube-plex:    Postgres + Redis   (the Commons)
  ├─ app-a   ─┐
  ├─ app-b    ├─ each: own DB + login in the Commons
  └─ app-c   ─┘
@@ -76,11 +76,11 @@ one $12 VPS
 
 **Rough cost:** ~$12/mo — one droplet for *several* apps, since they share a single Postgres + Redis instead of each running their own.
 
-For the hobbyist whose constraint is *dollars*, not uptime. → [Roadmap](../community/roadmap)
+For the hobbyist whose constraint is *dollars*, not uptime. → [Share a Commons](./multiple-projects#going-further-plex)
 
 ## ④ Multiple nodes, single app — *a SaaS that can't go down*
 
-**Maya, one year later.** Tallio has paying customers now, and an outage means refund emails. She graduates to a **managed, multi-node cluster** (DigitalOcean, Civo, Linode…). A node can die at 3am and her app stays up.
+**Maya, one year later.** Tallio has paying customers now, and an outage means refund emails. She graduates to a **managed, multi-node cluster** (DigitalOcean, Google Cloud or AWS). A node can die at 3am and her app stays up.
 
 The move is a **dial, not a rewrite**: flip the strategy, point the database at a managed provider, redeploy. Same blueprint.
 
@@ -95,7 +95,7 @@ The move is a **dial, not a rewrite**: flip the strategy, point the database at 
 
 **Rough cost:** ~$50–90/mo — a 2-node managed cluster (DOKS) + a load balancer + a managed database. The jump from $12 is what "survives a node dying at 3am" costs.
 
-This is the natural "we're a real business now" step. → [How you climb, step by step](#graduating-single-node-to-multi-node-ha-step-by-step) · [Deployment providers](./overview)
+This is the natural "we're a real business now" step. → [How you climb, step by step](#graduating-single-node-to-multi-node-ha-step-by-step) · [Deployment journey](./journey)
 
 ## ⑤ Multiple nodes, two apps — *a company that wants clean lines*
 
@@ -107,7 +107,7 @@ This is rungs ② and ④ combined — independent apps, each highly available.
 
 **Rough cost:** ~$90–160/mo — a larger node pool plus a managed database per product. You're paying for isolation and HA on purpose, not by accident.
 
-## ⑥ Multiple nodes, Plex — *an agency keeping a fleet cheap*  🔜 *roadmap*
+## ⑥ Multiple nodes, Plex — *an agency keeping a fleet cheap*  🟡 *not yet verified end to end*
 
 **Meet Atelier, a bootstrapped agency.** They host a dozen small client apps. Each client wants their site to stay up, but a dozen separate databases would wreck the margins.
 
@@ -152,13 +152,13 @@ Climbing barely changes your workflow — the commands are nearly identical from
 ```mermaid
 sequenceDiagram
     participant You
-    participant Local as Local (k3d)
+    participant Local as Local (k3s)
     participant VPS as Single-Node VPS (k3s)
     participant Cloud as Managed Cluster (DOKS)
 
     Note over You,Local: Develop
     You->>Local: larakube up
-    Local-->>You: App on *.kube
+    Local-->>You: App on *.test
 
     Note over You,VPS: Rung ① — Single-Node Hero
     You->>VPS: larakube cloud:init

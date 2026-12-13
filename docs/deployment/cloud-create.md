@@ -1,16 +1,16 @@
 ---
 sidebar_position: 5
 title: Provisioning Infrastructure (cloud:create)
-description: Provision a DigitalOcean droplet or managed Kubernetes cluster with larakube cloud:create, then attach environments, list stacks, and tear infrastructure down.
+description: Provision a server or managed Kubernetes cluster on DigitalOcean, Hetzner, Google Cloud or AWS with larakube cloud:create, then attach environments, list stacks, and tear infrastructure down.
 ---
 # Provisioning Infrastructure (`cloud:create`)
 
-`cloud:create` provisions real infrastructure — a droplet or a managed Kubernetes cluster — instead of assuming you already have one. It's the step that now comes *before* `cloud:init` / `cloud:init:doks` in the [deployment journey](./journey): OpenTofu creates the box or the cluster, then LaraKube CLI hands off to the same pipeline a manually-created server would go through.
+`cloud:create` provisions real infrastructure — a server or a managed Kubernetes cluster on DigitalOcean, Hetzner, Google Cloud or AWS — instead of assuming you already have one. It's the step that now comes *before* `cloud:init` (or `cloud:init:doks`, `cloud:init:gke`, `cloud:init:eks`) in the [deployment journey](./journey): OpenTofu creates the box or the cluster, then LaraKube CLI hands off to the same pipeline a manually-created server would go through.
 
 See [Provisioning with OpenTofu & Terraform](../architecture/provisioning) for how this works under the hood (the stack model, state, encryption). This page is the walkthrough.
 
 :::tip Not required
-You can still bring your own droplet or cluster (created by hand, or via `doctl`) and run `cloud:init` / `cloud:init:doks` directly against it — see the [DOKS quickstart](./doks-quickstart) for that path. `cloud:create` is the automated alternative.
+You can still bring your own server or cluster (created by hand, or via `doctl`) and run `cloud:init` / `cloud:init:doks` directly against it — see the [DOKS quickstart](./doks-quickstart) for that path. `cloud:create` is the automated alternative.
 :::
 
 ## Prerequisites
@@ -91,13 +91,15 @@ Walks through:
 
 Once the droplet exists, LaraKube CLI waits for SSH to come up, then runs the same install-and-harden pipeline as `cloud:init`: K3s, UFW/fail2ban, key-only SSH, Traefik. If you ran this from inside a project (and passed/answered an environment), that environment is bound to the new stack automatically — no separate `cloud:configure` step needed.
 
-## Provision a managed cluster (DOKS)
+## Provision a managed cluster
 
 ```bash
 larakube cloud:create --provider=do --managed
 ```
 
 Prompts for stack name, region, node size, node count, and (optionally) a Kubernetes version prefix. After `tofu apply`, LaraKube CLI merges the cluster's kubeconfig locally and runs `cloud:init:doks` for you — Traefik + Let's Encrypt install, LoadBalancer IP included. Same binding behavior as the VPS path if an environment is attached.
+
+On Google Cloud and AWS, `--provider=gcp --managed` and `--provider=aws --managed` create a GKE or EKS cluster and run `cloud:init:gke` or `cloud:init:eks` the same way. Those two paths haven't been verified end to end yet. Hetzner has no managed Kubernetes, so it is VPS only.
 
 :::tip Node count drives the strategy
 A single node pool provisions the `single-node` strategy; 2+ nodes provisions `multi-node-ha` (stateless app pods — see [Going multi-node](./doks-quickstart#going-multi-node)).

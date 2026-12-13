@@ -10,9 +10,9 @@ Each blueprint below is just a `larakube new` invocation with a stack picked for
 | Blueprint | Command | Stack | Best for |
 |---|---|---|---|
 | 🤖 [Realtime AI Masterpiece](#-realtime-ai-masterpiece) | `larakube new ai-chat --frankenphp --postgres --redis --reverb --meilisearch` | FrankenPHP, Postgres, Redis, Reverb, Meilisearch | Chat apps that stream AI responses in real time |
-| 🛒 [Scalable E-Commerce Engine](#-scalable-e-commerce-engine) | `larakube new storefront --filament --mysql --redis --seaweedfs --schedule` | FilamentPHP, MySQL, Redis, SeaweedFS, Scheduler | Storefronts needing transactional integrity + product imagery |
-| 📁 [Enterprise Portfolio](#-enterprise-portfolio) | `larakube new portfolio --statamic --nginx --mysql` | Statamic, Nginx, MySQL | High-traffic portfolio/corporate sites, version-controlled content |
-| 🏗 [High-Throughput Data Processor](#-high-throughput-data-processor) | `larakube new processor --frankenphp --redis --horizon --schedule` | FrankenPHP, Redis, Horizon, Scheduler | Analytics, scraping, and other background-heavy processing |
+| 🛒 [Scalable E-Commerce Engine](#-scalable-e-commerce-engine) | `larakube new storefront --filament --mysql --redis --seaweedfs --scheduler` | FilamentPHP, MySQL, Redis, SeaweedFS, Scheduler | Storefronts needing transactional integrity + product imagery |
+| 📁 [Enterprise Portfolio](#-enterprise-portfolio) | `larakube statamic:new portfolio --fpm-nginx --mysql` | Statamic, Nginx, MySQL | High-traffic portfolio/corporate sites, version-controlled content |
+| 🏗 [High-Throughput Data Processor](#-high-throughput-data-processor) | `larakube new processor --frankenphp --redis --horizon --scheduler` | FrankenPHP, Redis, Horizon, Scheduler | Analytics, scraping, and other background-heavy processing |
 
 ## 🤖 Realtime AI Masterpiece
 Build a modern, intelligent chat application that responds in real-time — high-performance response streaming plus lightning-fast history retrieval.

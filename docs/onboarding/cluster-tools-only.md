@@ -77,7 +77,7 @@ larakube tool:init --tool=zitadel production --context=my-existing-cluster
 Every Cluster Tool follows one shape:
 
 ```bash
-larakube <tool>:init <environment>
+larakube tool:init <environment> --tool=<tool>
 ```
 
 Single sign-on first, so everything afterwards can use it:

@@ -50,7 +50,7 @@ artisan <args>               # php artisan ... in the web pod
 composer <args>              # composer ... in the web pod
 npm <args>                   # npm ... in the node pod
 
-# Local URLs (app + Vite HMR + Reverb over https://*.kube)
+# Local URLs (app + Vite HMR + Reverb over https://*.dev.test)
 hosts                        # map ingress hosts → 127.0.0.1 in /etc/hosts (sudo)
 tls                          # cluster Traefik serves the local cert
 trust                        # trust the local CA so HTTPS + Reverb WSS work (sudo)
@@ -71,8 +71,8 @@ It auto-imports the freshly-built image for k3d, kind, and minikube; Docker Desk
 ```bash
 ./larakube.sh tls      # the cluster's Traefik serves the LaraKube CLI local cert
 ./larakube.sh trust    # trust that cert locally (sudo)
-./larakube.sh hosts    # *.kube → 127.0.0.1 in /etc/hosts (sudo)
-# then open https://<project>.kube
+./larakube.sh hosts    # *.dev.test → 127.0.0.1 in /etc/hosts (sudo)
+# then open https://<project>.dev.test
 ```
 
 - `tls` needs an ingress controller already running — **k3s ships Traefik** (works out of the box); on Docker Desktop/OrbStack install one first, or use the full CLI.
@@ -91,7 +91,7 @@ The wrapper is for **consuming** a blueprint, not authoring one:
 | | Full CLI | `larakube.sh` |
 |---|---|---|
 | Install footprint | LaraKube CLI binary | none (kubectl/docker/jq) |
-| Local cluster setup | automatic (k3d) | bring your own |
+| Local cluster setup | automatic (k3s on Linux and WSL2, OrbStack on macOS) | bring your own |
 | TLS + hosts | managed for you | manual / use `forward` |
 | Change the blueprint (`add`, `heal`, `env`) | ✅ | ❌ |
 | Daily dev loop (up/watch/artisan/logs/…) | ✅ | ✅ |

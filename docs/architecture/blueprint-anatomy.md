@@ -135,7 +135,7 @@ Let's walk through it section by section.
 "additionalExtensions": ["gd", "exif"]
 ```
 
-- **`blueprints`** — Ready-made project types (a Filament admin, a Statamic CMS, etc.) that pull in sensible defaults for you. See [Multi-Blueprint](./multi-blueprint).
+- **`blueprints`** — Ready-made project types (a Filament admin, a Statamic CMS, etc.) that pull in sensible defaults for you. See [Laravel](../frameworks/laravel).
 - **`serverVariation`** — How PHP runs: `frankenphp` (recommended, great with Octane), `fpm-nginx`, or `fpm-apache`. This decides the Docker image LaraKube CLI builds.
 - **`frontend`** — `react`, `vue`, `svelte`, or `livewire`. Tells LaraKube CLI whether your app needs a separate Node build step and which Inertia/Echo packages to include.
 - **`phpVersion`** — The PHP version to pin (8.3, 8.4, 8.5).
@@ -197,7 +197,7 @@ This is the heart of the blueprint. Every project has a `local` environment; you
 - **`hosts`** — The real domain names for this environment. See [Per-service domains](#per-service-domains) below.
 - **`additionalWebHosts`** — Extra domains that route to the SAME web pod as `hosts.web` — for a Laravel app using [subdomain route groups](https://laravel.com/docs/routing#route-group-subdomain-routing) (`admin.acme.example`, `api.acme.example`), or just a second brand domain. See [Multiple domains, one app](#multiple-domains-one-app) below.
 - **`cloud`** — How LaraKube CLI reaches the cluster for this environment — a VPS (SSH) or a managed kube-context. See [Cloud connection](#cloud-connection) below.
-- **`registry`** — The container registry CI/CD builds and pushes to (GHCR / Docker Hub). Required for managed clusters (which can't be SSH-sideloaded). See [Container registry](#container-registry) below.
+- **`registry`** — The container registry CI/CD builds and pushes to (GHCR, Docker Hub, GitLab, Forgejo or Google Artifact Registry). Required for managed clusters (which can't be SSH-sideloaded). See [Container registry](#container-registry) below.
 - **`storageClass`**, **`certManagerIssuer`**, and the managed-cluster knobs (`namespace`, `serviceAccount`, …) — only needed on managed Kubernetes. See [Advanced: managed Kubernetes](#advanced-managed-kubernetes).
 - **`resources`** — Memory and CPU requests/limits for the app pods. Defines a `default` block plus specific role overrides (e.g. giving `horizon` more memory). LaraKube CLI manages this when you run `larakube resources` so you don't have to write the JSON by hand.
 - **`addFeatures` / `excludeFeatures`** — Turn a feature on or off just for this environment (rarely needed).
@@ -208,7 +208,7 @@ This is the heart of the blueprint. Every project has a `local` environment; you
 "local": {}
 ```
 
-The simplest case. LaraKube CLI runs everything for you (Postgres, Redis, Meilisearch, SeaweedFS), and every service answers on a friendly `*.kube` address with HTTPS already trusted — no setup required.
+The simplest case. LaraKube CLI runs everything for you (Postgres, Redis, Meilisearch, SeaweedFS), and every service answers on a friendly `*.test` address with HTTPS already trusted — no setup required.
 
 ### Staging
 
@@ -248,7 +248,7 @@ The `hosts` map is how you give each part of your app its own domain. LaraKube C
 
 1. **You set it explicitly.** `"reverb": "ws.acme.example"` puts the Reverb websocket server on its own subdomain. This is the recommended pattern for websockets, file storage, and admin UIs.
 2. **It's built from `web`.** If a service has no domain of its own but you've set `web`, LaraKube CLI derives one — e.g. Meilisearch becomes `meilisearch-acme.example`.
-3. **Local fallback.** Locally, everything just answers on `{service}-{name}.kube`.
+3. **Local fallback.** Locally, everything just answers on `{service}-{name}.test`.
 
 When you run `larakube env qa`, the wizard automatically asks about every service that can take its own subdomain (Reverb, file storage, Meilisearch, …), so you don't have to remember them.
 
@@ -356,7 +356,7 @@ When LaraKube CLI can't stream the image straight onto the node over SSH — i.e
 }
 ```
 
-- **`provider`** — `ghcr` (GitHub Container Registry) or `dockerhub`.
+- **`provider`** — `ghcr` (GitHub Container Registry), `dockerhub`, `gitlab` (GitLab Container Registry), `forgejo` (your own Forgejo) or `gar` (Google Artifact Registry).
 - **`image`** — the repository path within the registry (e.g. `owner/repo`). Optional; defaults sensibly per provider.
 
 The registry choice drives three things in lock-step: the image reference in your manifests, the login/build-push steps in the GitHub Actions workflow, and the image-pull secret created in the cluster. A plain **VPS doesn't need this** — `larakube cloud:deploy` sideloads the image over SSH instead.

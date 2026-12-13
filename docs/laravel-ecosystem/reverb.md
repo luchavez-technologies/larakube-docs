@@ -14,7 +14,7 @@ When you enable Reverb, LaraKube CLI handles the complex networking for you:
     - Automatically detects your framework (React or Vue).
     - Installs the required `@laravel/echo-*` packages.
     - Configures `app.js` or `app.tsx` with the correct broadcaster settings.
-3.  **Local Ingress:** Sets up a secure local URL at `https://reverb.your-project.kube`.
+3.  **Local Ingress:** Sets up a secure local URL at `https://reverb.your-project.test`.
 
 ## Environment Variables
 LaraKube CLI automatically injects and configures these essential keys in your `.env`:

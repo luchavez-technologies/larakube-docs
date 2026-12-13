@@ -12,7 +12,7 @@ Accidentally deploying local development code to a production cluster is a night
 
 ### How it works:
 When you run an orchestration command (like `up` or `down`), LaraKube CLI:
-1.  **Inspects** the current Kubernetes context (e.g., `k3d-larakube`).
+1.  **Inspects** the current Kubernetes context (e.g., `k3s-larakube`).
 2.  **Analyzes** keywords to determine if the cluster is likely local (`minikube`, `docker-desktop`, `orbstack`, etc.).
 3.  **Cross-References** with your intended environment.
 
@@ -57,4 +57,4 @@ This command **regenerates** your entire infrastructure based on your project's 
 ### Hand-Edit Safety & Locking
 Edit the blueprint, not the manifest! The engine uses cryptographic signatures to track generated files. If you hand-edit a generated manifest in `.infrastructure/k8s/`, the `heal` command will detect the divergence, warn you, and **preserve your manual changes**.
 
-If you intend to take over a manifest permanently, you can add it to the `locked_manifests` array in your `.larakube.json`. LaraKube CLI will skip that file during future regenerations, ensuring your hand-crafted logic is completely safe from being overwritten.
+If you intend to take over a manifest permanently, run `larakube lock <file>` (it adds the file to `lockedFiles` in your `.larakube.json`; `larakube unlock <file>` undoes it). LaraKube CLI will skip that file during future regenerations, ensuring your hand-crafted logic is completely safe from being overwritten.

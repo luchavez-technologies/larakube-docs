@@ -50,11 +50,13 @@ Variables the browser needs must start with `PUBLIC_`.
 
 ## 🔌 A backend, if you want one
 
-A static site has no database of its own, so there's nothing to share in the Plex Commons. To pull data from PocketBase or Directus on the same cluster:
+A static site has no database of its own, so there's nothing to share in the Plex Commons. Install PocketBase or Directus on the same cluster, then put its address in a `PUBLIC_` variable:
 
 ```bash
-larakube data:wire
+larakube tool:add   # pick PocketBase or Directus
 ```
+
+You can also install either one from LaraKube Cloud.
 
 ## 💻 Run it locally
 

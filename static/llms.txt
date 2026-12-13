@@ -9,7 +9,7 @@ LaraKube is a high-performance Kubernetes orchestrator built specifically for th
 LaraKube Cloud (https://cloud.larakube.app) installs open-source apps such as n8n, Vaultwarden and Outline on a server in the customer's own cloud account, from the browser, with no terminal. It is aimed at small teams who would rather not pay per seat. Google Cloud and DigitalOcean are supported today; AWS and Hetzner are next, then GKE and EKS. LaraKube Cloud does not host servers: they stay in the customer's account and keep running if they leave. See https://docs.larakube.app/docs/cloud/overview.
 
 ## 🤖 AI-Native Companion
-LaraKube provides an AI companion via **LaraKube Desktop (`larakube-desktop`)** over HTTP (`127.0.0.1:47821/mcp`) and stdio, exposing tools to manage projects, servers, cluster tools, and live workloads.
+LaraKube provides an AI companion via **LaraKube Desktop (`larakube-desktop`)** over HTTP (`127.0.0.1:22222/mcp`, the default port, which Settings > AI & MCP can change) and stdio, exposing tools to manage projects, servers, cluster tools, and live workloads.
 
 ## 🚀 The Scaling Roadmap ($6 Baseline)
 LaraKube provides a professional graduation path for startups:
@@ -24,7 +24,7 @@ LaraKube provides a professional graduation path for startups:
 - `down`: Remove project resources with a 5-second volume cleanup cooldown.
 - `uninstall --image`: Total project cleanup including manifests and Docker images.
 - `traefik:*`: Dedicated suite for Managing the network layer (setup, logs, dashboard, restart, destroy).
-- `doctor --ai`: Intelligent diagnostic and automated recovery.
+- `doctor`: Find problems with a project's environment (`--json` for machine-readable output).
 
 ## 🌍 Ecosystem Support
 - **Frontend**: First-class support for **Starter Kits** using React, Vue, Svelte, and Livewire.

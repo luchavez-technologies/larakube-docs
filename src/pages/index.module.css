@@ -25,9 +25,9 @@
   --lk-term-bright: #f4f4f5;
   --lk-term-ok: #4ade80;
 
-  --lk-display: 'Geist', var(--ifm-font-family-base);
-  --lk-body: 'Geist', var(--ifm-font-family-base);
-  --lk-mono: 'Geist Mono', var(--ifm-font-family-monospace);
+  --lk-display: var(--ifm-font-family-base);
+  --lk-body: var(--ifm-font-family-base);
+  --lk-mono: var(--ifm-font-family-monospace);
 
   --ifm-link-color: var(--lk-accent);
   --ifm-link-hover-color: var(--lk-accent-hover);

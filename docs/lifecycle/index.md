@@ -40,19 +40,22 @@ Already have a project? `init` gracefully prepares your existing Laravel applica
 
 ---
 
-## `swap`
-The "Pivot" tool. Seamlessly switch between different architectural components without manually removing and adding them. 
+## `feature:add`
+Adds or swaps a database, storage engine, search engine, feature or blueprint. Pick a different engine in the same category and it replaces the old one, without removing and adding by hand. 
 
 - **Atomic**: Automatically removes old manifests and generates new ones in a single pass.
 - **Safety**: Provides an architectural preview and a **Data Migration Warning**.
 - **Supported Categories**: Database Engines, Object Storage, Search Engines (Scout), and Server Variations.
 
 ```bash
-# Non-interactive swap
-larakube swap --db=PostgreSQL --storage=SeaweedFS
+# Swap to PostgreSQL and SeaweedFS without the wizard
+larakube feature:add postgres seaweedfs
+
+# Preview the changes first
+larakube feature:add postgres seaweedfs --dry-run
 
 # Interactive wizard
-larakube swap
+larakube feature:add
 ```
 
 ---

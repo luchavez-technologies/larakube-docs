@@ -80,17 +80,3 @@ The "Remote PHP." Execute PHP scripts or check your environment directly in the 
 
 ## `update`
 The "Self-Update" tool. Pulls the latest CLI release from GitHub and installs it in place. Use after a new version is announced.
-
-## MCP (Model Context Protocol)
-
-LaraKube CLI supports the Model Context Protocol to provide AI tools with deep knowledge of your project.
-
-### `mcp:register`
-The "AI Connector." Register the LaraKube CLI MCP server with AI tools like Gemini or Claude.
-- **Options**:
-    - `--gemini`: Register with Gemini CLI.
-    - `--claude`: Register with Claude Desktop.
-    - `--all`: Register with all supported AI tools.
-
-### `mcp:start`
-The "MCP Engine." Start the MCP Server for a given handle. Usually invoked indirectly by AI clients via the registration step above — you rarely need to run this by hand.

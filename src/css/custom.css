@@ -5,27 +5,76 @@
  */
 
 /* You can override the default Infima variables here. */
+/*
+ * Matches LaraKube Cloud's public site (resources/css/app.css, .public-site): Instrument Sans,
+ * zinc greys, and LaraKube red. The light red is the deeper shade so white text on it passes
+ * contrast; links use the text-safe shade. Green stays for success, never red.
+ */
 :root {
-  --ifm-color-primary: #326CE5; /* Kubernetes Blue */
-  --ifm-color-primary-dark: #2a5cc3;
-  --ifm-color-primary-darker: #2856b7;
-  --ifm-color-primary-darkest: #214796;
-  --ifm-color-primary-light: #467be8;
-  --ifm-color-primary-lighter: #5182e9;
-  --ifm-color-primary-lightest: #6ea0f0;
+  --ifm-font-family-base: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
+    'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  --ifm-heading-font-weight: 600;
+  --ifm-global-radius: 0.625rem;
+  --ifm-code-border-radius: 0.375rem;
   --ifm-code-font-size: 95%;
+
+  --ifm-color-primary: #e5261a;
+  --ifm-color-primary-dark: #d21f13;
+  --ifm-color-primary-darker: #c81e13;
+  --ifm-color-primary-darkest: #a51810;
+  --ifm-color-primary-light: #e83b30;
+  --ifm-color-primary-lighter: #ea463c;
+  --ifm-color-primary-lightest: #ee675f;
+  --ifm-link-color: #d21f13;
+  --ifm-link-hover-color: #c81e13;
+
+  --ifm-background-color: #ffffff;
+  --ifm-background-surface-color: #fafaf9;
+  --ifm-font-color-base: #18181b;
+  --ifm-color-content-secondary: #52525b;
+  --ifm-toc-border-color: #e4e4e7;
+  --ifm-color-emphasis-200: #e4e4e7;
+  --ifm-color-emphasis-300: #d4d4d8;
+  --ifm-hr-background-color: #e4e4e7;
+  --ifm-navbar-shadow: 0 1px 0 #e4e4e7;
+  --ifm-footer-background-color: #fafaf9;
+  --ifm-color-success: #15803d;
+
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
 }
 
 [data-theme='dark'] {
-  --ifm-color-primary: #4fa3ff;
-  --ifm-color-primary-dark: #4196f2;
-  --ifm-color-primary-darker: #3b8ce6;
-  --ifm-color-primary-darkest: #3174bd;
-  --ifm-color-primary-light: #5eafff;
-  --ifm-color-primary-lighter: #66b5ff;
-  --ifm-color-primary-lightest: #85c4ff;
+  --ifm-color-primary: #ff2d20;
+  --ifm-color-primary-dark: #ff1a0c;
+  --ifm-color-primary-darker: #f81002;
+  --ifm-color-primary-darkest: #cc0d02;
+  --ifm-color-primary-light: #ff4a3f;
+  --ifm-color-primary-lighter: #ff5a50;
+  --ifm-color-primary-lightest: #ff6b61;
+  --ifm-link-color: #ff6b61;
+  --ifm-link-hover-color: #ff8c84;
+
+  --ifm-background-color: #09090b;
+  --ifm-background-surface-color: #111113;
+  --ifm-font-color-base: #fafafa;
+  --ifm-color-content-secondary: #a1a1aa;
+  --ifm-toc-border-color: #27272a;
+  --ifm-color-emphasis-200: #27272a;
+  --ifm-color-emphasis-300: #3f3f46;
+  --ifm-hr-background-color: #27272a;
+  --ifm-navbar-shadow: 0 1px 0 #27272a;
+  --ifm-footer-background-color: #111113;
+  --ifm-color-success: #4ade80;
+
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+}
+
+/* Infima's dark footer is blue-grey; keep it in the zinc family in both themes. */
+.footer--dark {
+  --ifm-footer-background-color: #111113;
+  --ifm-footer-link-color: #a1a1aa;
+  --ifm-footer-link-hover-color: #fafafa;
+  --ifm-footer-title-color: #fafafa;
 }
 
 /* ---------- Mobile ---------- */

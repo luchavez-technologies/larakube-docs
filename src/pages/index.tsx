@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import clsx from 'clsx';
 import Link from '@docusaurus/Link';
-import Head from '@docusaurus/Head';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
 import ThemedImage from '@theme/ThemedImage';
@@ -527,14 +526,6 @@ export default function Home(): React.JSX.Element {
     <Layout
       title="Your apps and your team's tools, on servers you own"
       description={`LaraKube puts your team's tools and your own apps on servers you own. Use ${brand.cloud} in your browser, or ${brand.desktop} to create a hardened server on DigitalOcean, Hetzner, Google Cloud or AWS and install ${toolCount} self-hosted tools.`}>
-      <Head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap"
-        />
-      </Head>
       <div className={styles.landing}>
         <Hero onPlay={setActiveVideo} />
         <main>

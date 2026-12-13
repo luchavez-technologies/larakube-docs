@@ -169,7 +169,7 @@ export const builtIn: Capability[] = [
   { title: 'Scales under load', body: 'Pod autoscaling for web and worker processes.', command: 'autoscale', icon: 'scale' },
   { title: 'Scoped team access', body: 'Give a teammate their own kubeconfig, scoped to one environment and role.', command: 'cluster:grant', icon: 'userPlus' },
   { title: 'Air-gapped installs', body: 'Bundle images and manifests into one archive for servers with no internet.', command: 'bundle:build', icon: 'package' },
-  { title: 'Works with AI agents', body: 'Register the MCP server so your coding agent can inspect and operate the project.', command: 'mcp:register', icon: 'bot' },
+  { title: 'Works with AI agents', body: "Connect your coding agent to LaraKube Desktop's MCP server so it can inspect and operate the project.", command: 'Settings → AI & MCP', icon: 'bot' },
 ];
 
 export type Video = { title: string; youtubeId: string };

@@ -3,6 +3,9 @@
   // Serves the static Docusaurus build; there is no Worker script.
   "name": "larakube-docs",
   "compatibility_date": "2026-12-13",
+  // Serve on the workers.dev subdomain, and give each preview its own URL.
+  "workers_dev": true,
+  "preview_urls": true,
   "assets": {
     "directory": "./build",
     "not_found_handling": "404-page"

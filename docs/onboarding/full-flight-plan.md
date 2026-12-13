@@ -86,7 +86,7 @@ You've just completed a professional Kubernetes deployment workflow:
 ---
 
 ## 🏘️ Going Further: Share a Commons (Plex)
-Running a second app on the same box? You don't need a duplicate Postgres/Redis/S3 stack. **Plex** lets multiple apps share one **Commons** — a database (Postgres/MySQL/MariaDB), Redis, Meilisearch, and S3 (SeaweedFS/MinIO) — each app fully isolated with its own database, login, and bucket:
+Running a second app on the same box? You don't need a duplicate Postgres/Redis/S3 stack. **Plex** lets multiple apps share one **Commons** — a database (Postgres/MySQL/MariaDB), Redis, Meilisearch, and S3 (SeaweedFS/Garage) — each app fully isolated with its own database, login, and bucket:
 
 ```bash
 larakube plex:init             # stand up (or extend) the shared Commons on the cluster

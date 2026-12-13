@@ -10,7 +10,7 @@ Each blueprint below is just a `larakube new` invocation with a stack picked for
 | Blueprint | Command | Stack | Best for |
 |---|---|---|---|
 | 🤖 [Realtime AI Masterpiece](#-realtime-ai-masterpiece) | `larakube new ai-chat --frankenphp --postgres --redis --reverb --meilisearch` | FrankenPHP, Postgres, Redis, Reverb, Meilisearch | Chat apps that stream AI responses in real time |
-| 🛒 [Scalable E-Commerce Engine](#-scalable-e-commerce-engine) | `larakube new storefront --filament --mysql --redis --minio --schedule` | FilamentPHP, MySQL, Redis, MinIO, Scheduler | Storefronts needing transactional integrity + product imagery |
+| 🛒 [Scalable E-Commerce Engine](#-scalable-e-commerce-engine) | `larakube new storefront --filament --mysql --redis --seaweedfs --schedule` | FilamentPHP, MySQL, Redis, SeaweedFS, Scheduler | Storefronts needing transactional integrity + product imagery |
 | 📁 [Enterprise Portfolio](#-enterprise-portfolio) | `larakube new portfolio --statamic --nginx --mysql` | Statamic, Nginx, MySQL | High-traffic portfolio/corporate sites, version-controlled content |
 | 🏗 [High-Throughput Data Processor](#-high-throughput-data-processor) | `larakube new processor --frankenphp --redis --horizon --schedule` | FrankenPHP, Redis, Horizon, Scheduler | Analytics, scraping, and other background-heavy processing |
 
@@ -26,7 +26,7 @@ Build a modern, intelligent chat application that responds in real-time — high
 Scaffold a rock-solid foundation for your next digital storefront — designed for transactional integrity and high-resolution asset management.
 - **Admin**: [FilamentPHP](https://filamentphp.com/docs) gives you an instant, beautiful admin panel for product and order management.
 - **Persistence**: [MySQL](https://laravel.com/docs/13.x/database) provides reliable transactional integrity for your orders.
-- **Storage**: [MinIO](https://laravel.com/docs/13.x/filesystem) handles your high-resolution product imagery with ease using the S3 driver.
+- **Storage**: [SeaweedFS](https://laravel.com/docs/13.x/filesystem) handles your high-resolution product imagery with ease using the S3 driver.
 
 💡 Use [Task Scheduling](https://laravel.com/docs/13.x/scheduling) to automate order processing and inventory syncs. LaraKube CLI orchestrates the CronJobs so your store never misses a beat.
 

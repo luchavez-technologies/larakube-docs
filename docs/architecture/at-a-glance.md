@@ -192,7 +192,7 @@ flowchart TB
       subgraph COMMONS["larakube-plex · Plex Commons — one set of services"]
         CM@{ img: "/icons/mariadb.svg", label: "MariaDB · db shop · db blog", pos: "b", w: 40, h: 150 }
         CR@{ img: "/icons/redis.svg", label: "Redis · DB 0 · DB 1", pos: "b", w: 40, h: 150 }
-        CO@{ img: "/icons/minio.svg", label: "MinIO · bucket shop · blog", pos: "b", w: 40, h: 150 }
+        CO@{ img: "/icons/seaweedfs.svg", label: "SeaweedFS · bucket shop · blog", pos: "b", w: 40, h: 150 }
         CME@{ img: "/icons/meilisearch.svg", label: "Meilisearch · index per tenant", pos: "b", w: 40, h: 150 }
       end
     end
@@ -236,7 +236,7 @@ flowchart TB
       subgraph COMMONS["larakube-plex · Plex Commons"]
         CM@{ img: "/icons/mariadb.svg", label: "MariaDB", pos: "b", w: 40, h: 150 }
         CR@{ img: "/icons/redis.svg", label: "Redis", pos: "b", w: 40, h: 150 }
-        CO@{ img: "/icons/minio.svg", label: "MinIO", pos: "b", w: 40, h: 150 }
+        CO@{ img: "/icons/seaweedfs.svg", label: "SeaweedFS", pos: "b", w: 40, h: 150 }
         CME@{ img: "/icons/meilisearch.svg", label: "Meilisearch", pos: "b", w: 40, h: 150 }
       end
     end

@@ -103,7 +103,7 @@ The Commons can run any mix of:
 - a database — **Postgres**, **MySQL**, or **MariaDB**
 - **Redis**
 - **Meilisearch**
-- S3-compatible object storage — **SeaweedFS** or **MinIO**
+- S3-compatible object storage — **SeaweedFS** or **Garage**
 
 It's **demand-driven**: each app's blueprint declares its own drivers, and joining provisions only what that app needs (and never tears down a service another tenant still uses).
 
@@ -138,5 +138,5 @@ Sharing services saves RAM versus duplicate stacks, but the Commons pods (a data
 :::
 
 :::note Verified scope today
-Plex is validated end-to-end on a **single-node VPS** — apps sharing a Commons deploy cleanly via **both manual `cloud:deploy` and GitHub Actions** (proven with a React/Inertia app sharing MySQL + Redis + MinIO, on valid Let's Encrypt TLS and production-safe config). Running the Commons across a **multi-node** cluster (e.g. DOKS) is on the [roadmap](../community/roadmap) but not yet validated.
+Plex is validated end-to-end on a **single-node VPS** — apps sharing a Commons deploy cleanly via **both manual `cloud:deploy` and GitHub Actions** (proven with a React/Inertia app sharing MySQL + Redis + S3 storage, on valid Let's Encrypt TLS and production-safe config). Running the Commons across a **multi-node** cluster (e.g. DOKS) is on the [roadmap](../community/roadmap) but not yet validated.
 :::

@@ -28,7 +28,7 @@ LaraKube CLI runs the official `npm create adonisjs@latest` (the API starter kit
 |---|---|---|
 | **Database** (through Lucid ORM) | PostgreSQL *(recommended)*, MySQL, MariaDB | PostgreSQL |
 | **Cache** | Redis *(recommended, via @adonisjs/redis)*, Memcached | Redis |
-| **Object storage** | None, MinIO *(recommended)*, SeaweedFS, Garage | MinIO |
+| **Object storage** | None, SeaweedFS *(recommended)*, Garage | SeaweedFS |
 | **Search** | None, Meilisearch, Typesense | None |
 
 ## 🧱 What your app is set up for
@@ -38,7 +38,7 @@ LaraKube CLI runs the official `npm create adonisjs@latest` (the API starter kit
 | **Runtime** | Node.js, listening on port 3333 |
 | **Migrations** | `node ace migration:run --force` — set up in the project, not yet run on deploy |
 | **Health check** | `/healthz` |
-| **Commands** | `larakube art` and `larakube run` proxy to `node ace` |
+| **Commands** | Run `node ace` through `larakube exec` (for example `larakube exec node ace migration:run`); `larakube art` is for Laravel's artisan only |
 
 ## 🏘️ Plex Commons
 

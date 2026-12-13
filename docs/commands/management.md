@@ -38,7 +38,7 @@ LaraKube CLI provides dedicated scaffolding commands for non-Laravel web platfor
 | [`larakube adonisjs:new {name}`](../frameworks/adonisjs) | **AdonisJS v6** | `node:22-alpine` | PostgreSQL / MySQL / MariaDB + Lucid ORM (`node ace migration:run`) |
 
 ### Key Scaffolding Flags
-- **`--fast`**: Bypasses interactive prompts and applies optimized defaults (PostgreSQL, Redis, MinIO S3, PHP 8.4 / Node 22 / Java 21 / .NET 9).
+- **`--fast`**: Bypasses interactive prompts and applies optimized defaults (PostgreSQL, Redis, SeaweedFS S3, PHP 8.4 / Node 22 / Java 21 / .NET 9).
 - **Probes**: Auto-configures Kubernetes Liveness, Readiness, and Startup probes tailored to each framework's health endpoint (`/healthz`, `/actuator/health`, `/up`, `/wp/wp-includes/version.php`).
 
 ## `kustomize {environment?}`
@@ -51,7 +51,7 @@ The "Terminal Dashboard." Launches the [K9s](https://k9scli.io/) terminal UI pre
 - **Requires**: K9s installed locally (`brew install k9s` on macOS).
 
 ## `add {items}`
-The "Evolution" tool. Use `add` to plug in new features (like Reverb), database engines (like MariaDB), architectural blueprints (like Statamic), or object storage (like MinIO) to your project anytime.
+The "Evolution" tool. Use `add` to plug in new features (like Reverb), database engines (like MariaDB), architectural blueprints (like Statamic), or object storage (like SeaweedFS) to your project anytime.
 
 - **Conflict Detection:** LaraKube CLI automatically detects if you are adding a component that conflicts with your primary setup (e.g., adding Postgres while MySQL is active).
 - **Intelligent Swapping:** If a conflict is found, it will ask if you'd like to **swap** the primary connection or add the new service as an additional instance.

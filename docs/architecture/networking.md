@@ -8,29 +8,29 @@ description: Understand how LaraKube CLI manages internal pod-to-pod communicati
 LaraKube CLI uses a **Hybrid Networking** model to ensure high performance and security. It distinguishes between traffic that stays inside the cluster and traffic that comes from the public internet.
 
 ## 🔄 Internal vs. External
-When configuring services like MinIO, Meilisearch, or Reverb, you will often encounter two different URLs in your `.env` file.
+When configuring services like SeaweedFS, Meilisearch, or Reverb, you will often encounter two different URLs in your `.env` file.
 
 ### 1. Internal Endpoints (`AWS_ENDPOINT`)
 These are used for **Pod-to-Pod** communication.
 -   **Pattern**: `http://{service}.{namespace}.svc.cluster.local`
--   **Example**: `http://minio.minio.svc.cluster.local:9000`
+-   **Example**: `http://seaweedfs.myapp.svc.cluster.local:8333`
 -   **Benefit**: Extremely low latency and high security, as the traffic never leaves the private Kubernetes network.
 
 ### 2. External URLs (`AWS_URL`)
 These are used for **Browser-to-Cloud** communication.
 -   **Pattern**: `https://{service}.{domain}.com`
--   **Example**: `https://minio.larakube.com`
+-   **Example**: `https://s3.example.com`
 -   **Benefit**: Allows users or external tools to interact with your services via the public internet with automated SSL.
 
 ---
 
 ## 🛰 Service Subdomains
-LaraKube CLI follows standard subdomain patterns to keep your infrastructure organized. When you add a service via `larakube add`, the CLI automatically suggests these mappings:
+LaraKube CLI follows standard subdomain patterns to keep your infrastructure organized. When you add a service via `larakube feature:add`, the CLI automatically suggests these mappings:
 
 | Service | Standard Subdomain | Purpose |
 | :--- | :--- | :--- |
 | **Reverb** | `reverb.{domain}` | Real-time WebSocket broadcasting |
-| **MinIO** | `minio.{domain}` | Object storage browser/API access |
+| **SeaweedFS / Garage** | `s3.{domain}` | Object storage S3 API |
 | **Meilisearch** | `search.{domain}` | Full-text search API |
 | **Typesense** | `typesense.{domain}` | Alternative search API |
 

@@ -64,7 +64,7 @@ Great for microservices on a budget, or an app + its marketing site. → [Two Ap
 
 **Meet Sam, a serial side-projecter.** Sam has four small apps that barely get traffic. Paying for a database per app is absurd — but each one idling its own Postgres would blow past a 2GB box.
 
-A **Plex** packs them onto one cheap node where they *share* a single Postgres and Redis (the **Commons**), each with its own isolated database and login — exactly like several apps sharing one managed database, but on a $12 box. Maximum density, minimum spend. One `larakube plex join` per app.
+A **Plex** packs them onto one cheap node where they *share* a single Postgres and Redis (the **Commons**), each with its own isolated database and login — exactly like several apps sharing one managed database, but on a $12 box. Maximum density, minimum spend. One `larakube plex:join` per app.
 
 ```text
 one $12 VPS
@@ -125,7 +125,7 @@ The whole point: **moving between rungs is configuration, not a port.** Your app
 
 - **More resilience (down → right on the grid):** change `strategy` from `single-node` to `multi-node-ha`. LaraKube CLI replicates your workloads and runs the app pods **stateless** (block storage can't span nodes), so state externalizes to object storage + Redis. **`larakube cloud:externalize <env>`** wires that up in one guided step — see [`cloud:externalize`](../commands/cloud#cloud-externalize) and [Shared Storage](../architecture/shared-storage#-storage-across-the-scaling-journey).
 - **Offload a heavy service:** mark it `managed` and point at a provider endpoint. Your app just sees a connection string — whether that's an in-Plex Postgres, a DigitalOcean Managed Database, or RDS.
-- **More density:** add a second repo to the same cluster (rung ②), or join a **Plex** to share the Commons (rung ③/⑥) with `larakube plex join`.
+- **More density:** add a second repo to the same cluster (rung ②), or join a **Plex** to share the Commons (rung ③/⑥) with `larakube plex:join`.
 
 Because a service is "just a host" to your app, the scariest-sounding migration — *"move our database off the shared box"* — is a hostname change and a redeploy. That's the endgame LaraKube CLI is built for: **pick the rung that fits your wallet and your risk today, and climb the moment you need to — never by rewriting, only by reconfiguring.**
 

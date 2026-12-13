@@ -57,13 +57,13 @@ When you graduate to a **multi-node managed cluster** (`multi-node-ha`), block s
 
 State then lives outside the pods:
 
-- **Uploads / `app/public`** → object storage (DO Spaces, S3, or a Plex Commons running MinIO/SeaweedFS).
+- **Uploads / `app/public`** → object storage (DO Spaces, S3, or a Plex Commons running SeaweedFS or Garage).
 - **Sessions / cache** → Redis (or Memcached, or the database).
 
 **`larakube cloud:externalize <env>`** does this in one guided step — it flips the env's
 `FILESYSTEM_DISK`/`SESSION_DRIVER`/`CACHE_STORE`/`QUEUE_CONNECTION` and wires the backends from whichever
 source you choose: a [Plex Commons](../deployment/multiple-projects#going-further-plex), a self-hosted
-MinIO/Redis (via `larakube add`), or your own managed services — without clobbering existing connection
+SeaweedFS/Redis (via `larakube feature:add`), or your own managed services — without clobbering existing connection
 values. `cloud:deploy` also *offers* to run it when it finds local state. SQLite stays single-node by
 nature (its DB is a file), so it prompts you to switch to a networked engine first. See
 [`cloud:externalize`](../commands/cloud#cloud-externalize).

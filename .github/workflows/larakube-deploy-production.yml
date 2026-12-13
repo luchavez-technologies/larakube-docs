@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
 
 env:
-  REGISTRY_HOST: git.luchtech.dev
-  IMAGE_NAME: luchaveztech/larakube-docs
-  REGISTRY_PROVIDER: forgejo
+  REGISTRY_HOST: ghcr.io
+  IMAGE_NAME: luchavez-technologies/larakube-docs
+  REGISTRY_PROVIDER: ghcr
 
 
 
@@ -16,6 +16,9 @@ jobs:
   build:
     name: 🔨 Build & Push
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
     outputs:
       image_ref: ${{ steps.push.outputs.ref }}
 
@@ -76,8 +79,8 @@ jobs:
       - name: 🔐 Log in to Container Registry
         shell: bash
         env:
-          REGISTRY_USER: ${{ secrets.PRODUCTION_REGISTRY_USERNAME }}
-          REGISTRY_PASSWORD: ${{ secrets.PRODUCTION_REGISTRY_PASSWORD }}
+          REGISTRY_USER: ${{ github.actor }}
+          REGISTRY_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
         run: echo "$REGISTRY_PASSWORD" | "$BUILDER" login -u "$REGISTRY_USER" --password-stdin "$REGISTRY_HOST"
 
       - name: 🐳 Build application image
@@ -125,6 +128,8 @@ jobs:
     name: 🚀 Deploy
     runs-on: ubuntu-latest
     needs: build
+    permissions:
+      contents: read
 
     steps:
 # ── Connect to the cluster ─────────────────────────────────────────

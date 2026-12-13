@@ -37,3 +37,5 @@ yarn-error.log*
 # Environment files — data:wire writes here; keep them local
 
 .env.*
+
+# Environment files — keep them local

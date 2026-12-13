@@ -27,6 +27,10 @@
 	redir /docs/architecture/CLOUD_STRATEGY/ /docs/deployment/scaling-journey 301
 	redir /docs/deployment/gitops /docs/deployment/github-actions 301
 	redir /docs/deployment/gitops/ /docs/deployment/github-actions 301
+	redir /docs/frameworks/gin /docs/frameworks/laravel-go 301
+	redir /docs/frameworks/gin/ /docs/frameworks/laravel-go 301
+	redir /docs/frameworks/axum /docs/frameworks/laravel-rust 301
+	redir /docs/frameworks/axum/ /docs/frameworks/laravel-rust 301
 
 	
 	try_files {path} {path}/index.html {path}.html

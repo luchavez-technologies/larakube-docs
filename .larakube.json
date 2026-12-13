@@ -18,6 +18,9 @@
     "objectStorages": [],
     "cacheDriver": null,
     "cacheDrivers": [],
+    "queueDriver": null,
+    "schedulerDriver": null,
+    "sessionDriver": null,
     "database": null,
     "databases": [],
     "strategy": "single-node",
@@ -37,6 +40,7 @@
             "imagePullSecret": null,
             "omitImagePullSecret": false,
             "ingressAnnotations": [],
+            "vpnOnlyPaths": [],
             "storageClass": null,
             "certManagerIssuer": null,
             "registry": null,
@@ -48,7 +52,10 @@
             "tunnel": null,
             "securityAudit": null,
             "ciVpn": false,
-            "proxied": false
+            "proxied": false,
+            "gitRemote": null,
+            "ciPlatform": null,
+            "teaLogin": null
         },
         "production": {
             "ingress": "traefik",
@@ -67,12 +74,13 @@
             "imagePullSecret": null,
             "omitImagePullSecret": false,
             "ingressAnnotations": [],
+            "vpnOnlyPaths": [],
             "storageClass": null,
             "certManagerIssuer": null,
             "registry": {
-                "provider": "forgejo",
-                "image": "luchaveztech/larakube-docs",
-                "host": "git.luchtech.dev"
+                "provider": "ghcr",
+                "image": "luchavez-technologies/larakube-docs",
+                "host": null
             },
             "sharedStorage": false,
             "resources": [],
@@ -92,7 +100,8 @@
             "ciVpn": false,
             "proxied": true,
             "gitRemote": "origin",
-            "ciPlatform": "forgejo"
+            "ciPlatform": "github",
+            "teaLogin": null
         }
     },
     "githubActions": true,

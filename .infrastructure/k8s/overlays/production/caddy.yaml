@@ -20,7 +20,7 @@ spec:
     spec:
 
       imagePullSecrets:
-        - name: forgejo-login
+        - name: ghcr-login
       containers:
         - name: caddy
           image: docs:latest

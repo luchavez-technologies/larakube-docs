@@ -1,0 +1,12 @@
+{
+  // Cloudflare Workers config for docs.larakube.app.
+  // Serves the static Docusaurus build; there is no Worker script.
+  "name": "larakube-docs",
+  "compatibility_date": "2026-12-13",
+  "assets": {
+    "directory": "./build",
+    "not_found_handling": "404-page"
+  },
+  // Pull request previews (wrangler preview) need this block, even when empty.
+  "previews": {}
+}

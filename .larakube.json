@@ -56,55 +56,9 @@
             "gitRemote": null,
             "ciPlatform": null,
             "teaLogin": null
-        },
-        "production": {
-            "ingress": "traefik",
-            "strategy": null,
-            "managed": [],
-            "plex": [],
-            "hosts": {
-                "web": "docs.larakube.app"
-            },
-            "additionalWebHosts": [],
-            "addFeatures": [],
-            "excludeFeatures": [],
-            "namespace": null,
-            "serviceAccount": null,
-            "serviceAccountAnnotations": [],
-            "imagePullSecret": null,
-            "omitImagePullSecret": false,
-            "ingressAnnotations": [],
-            "vpnOnlyPaths": [],
-            "storageClass": null,
-            "certManagerIssuer": null,
-            "registry": {
-                "provider": "ghcr",
-                "image": "luchavez-technologies/larakube-docs",
-                "host": null
-            },
-            "sharedStorage": false,
-            "resources": [],
-            "replicas": [],
-            "autoscale": [],
-            "offline": false,
-            "tunnel": null,
-            "securityAudit": {
-                "skip": true,
-                "strict": false,
-                "withTests": false,
-                "gitleaks": true,
-                "semgrep": true,
-                "dependencyAudit": true,
-                "trivy": true
-            },
-            "ciVpn": false,
-            "proxied": true,
-            "gitRemote": "origin",
-            "ciPlatform": "github",
-            "teaLogin": null
         }
     },
-    "githubActions": true,
+    "githubActions": false,
     "isSystem": false,
     "withCompanions": true,
     "provisionTestDb": false,

@@ -354,6 +354,37 @@
   gap: 12px;
 }
 
+.heroNote {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--lk-soft);
+  margin: 0;
+  max-width: 34rem;
+}
+
+.heroNote a {
+  color: var(--lk-accent);
+  font-weight: 600;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.products > li {
+  display: flex;
+}
+
+.products > li > a {
+  flex: 1;
+}
+
+
 .button {
   display: inline-flex;
   align-items: center;

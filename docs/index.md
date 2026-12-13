@@ -1,59 +1,43 @@
 ---
 sidebar_position: 0
-title: Introduction to LaraKube CLI
-description: Get started with LaraKube CLI, the industrial-strength Kubernetes orchestrator for Laravel. Learn about the Standalone Engine, Shared Storage, and Proxy-First workflow.
+sidebar_label: Start here
+title: Welcome to LaraKube
+description: LaraKube puts open-source apps, and the apps you build, on a server in your own cloud account. Use it in your browser with LaraKube Cloud, on your computer with LaraKube Desktop, or from the terminal with the LaraKube CLI.
 ---
-# 🌟 Introduction
+# Welcome to LaraKube
 
-:::tip Start with LaraKube Desktop
-Most people should use [LaraKube Desktop](/docs/desktop/get-started). It installs and runs the CLI for you, and it is the recommended way to use LaraKube. The CLI pages are for advanced use, scripting and CI.
-:::
+LaraKube puts open-source apps, and the apps you build yourself, on a server in **your own cloud account**. You own the server, and your apps keep running without LaraKube.
 
-LaraKube CLI is a high-performance **Kubernetes Control Plane** for Laravel. It bridges the gap between local development and cloud-scale infrastructure, treating architecture as a first-class citizen.
+It comes in three forms. All three install the same apps on the same kind of server, so pick the one that fits how you work.
 
-## 🚀 The Standalone Engine
-LaraKube CLI is distributed as a **self-contained binary** for Linux and macOS, featuring its own embedded PHP runtime. You no longer need to install PHP, Composer, or Node.js on your machine. As long as you have **Docker** and **kubectl**, you are ready to orchestrate masterpieces.
+| | Where you use it | Who it's for | Start here |
+| --- | --- | --- | --- |
+| **LaraKube Cloud** | In your browser | Teams who want the apps without a terminal | [What is LaraKube Cloud](/docs/cloud/overview) |
+| **LaraKube Desktop** | On macOS, Windows or Linux | Teams who also build their own software | [Get started with Desktop](/docs/desktop/get-started) |
+| **LaraKube CLI** | In your terminal and in CI | Developers | [Introduction to the CLI](/docs/cli/introduction) |
 
-## 💾 Shared Storage (Workload Parity)
-LaraKube CLI implements a sophisticated **Shared Storage Architecture**. By using a synchronized volume across your Web, Worker, and Scheduler pods, we achieve true **Workload Parity**. 
-- **Atomic Updates:** File changes (like `storage/` or `bootstrap/cache`) are instantly visible across all pods.
-- **Sidecar Optimizations:** Support services run with minimal overhead, sharing the same application state as your main web process.
+## LaraKube Cloud
 
-## 🔌 Proxy-First Workflow
-Stop jumping in and out of containers. LaraKube CLI provides transparent proxy commands that execute directly inside your Kubernetes pods:
-- `larakube art migrate`
-- `larakube composer require`
-- `larakube npm run dev`
+Install apps such as n8n, Vaultwarden and Outline from your browser. Connect your Google Cloud or DigitalOcean account, pick a server, and click **Install**. There is nothing to download.
 
-## 🖥️ LaraKube Desktop (The Cockpit)
-**LaraKube Desktop** is the visual companion to the CLI — a native app for fleet visibility, project management, and server provisioning without leaving a GUI. It drives the same CLI underneath, so anything you can see in Desktop you can also script from the terminal.
+[What is LaraKube Cloud →](/docs/cloud/overview)
 
-## 🤖 AI-Native by Design (MCP)
-LaraKube CLI is built for the age of AI agents. The **Local Mechanic (`larakube-cli`)** is a project-scoped MCP server with expert tools for modifying local code, patching blueprints, and running orchestration "verbs" (`up`, `down`, `add`) — giving AI agents professional-grade orchestration capabilities directly in your project.
+## LaraKube Desktop
 
-## 🚀 The Vision: Container-First Laravel
-By bringing Kubernetes to the local development environment, we ensure that your code is "Production-Ready" from the very first line you write.
+Create servers on DigitalOcean, Hetzner Cloud, Google Cloud or AWS, install the same apps, and build, run and deploy your own projects. Desktop installs and runs the LaraKube CLI for you. Free on macOS, Windows and Linux.
 
-LaraKube CLI stands on the shoulders of giants. We would like to express our deepest gratitude to [Server Side Up](https://serversideup.net/). Their world-class [PHP Docker Images](https://serversideup.net/open-source/docker-php/) are the bedrock of this project, providing the stability and performance that make professional Laravel-on-Kubernetes possible.
+[Get started with Desktop →](/docs/desktop/get-started)
 
-LaraKube CLI empowers you to create as many masterpieces as your imagination allows. But at the end of the day, the real magic happens when you **share your work with the world**. 
+## LaraKube CLI
 
-Whether you are deploying to a small cluster for friends or a global scale-out infrastructure for millions, LaraKube CLI provides the **Production-Grade Blueprints** and **CI/CD Pipelines** to make that transition seamless.
+Scaffold, run and deploy Laravel and [other frameworks](/docs/frameworks/) on Kubernetes from the command line, and automate it in CI. Free and open source. Desktop already includes it, so you only need it on its own for scripting and CI.
 
----
+[Introduction to the CLI →](/docs/cli/introduction) · [Install the CLI →](/docs/onboarding/installation)
 
-## ⭐ Star the Project
-LaraKube CLI is a labor of love for the Laravel community. If this tool has helped you launch a masterpiece, **please consider giving us a star on GitHub!**
+## What all three share
 
--   **[LaraKube CLI](https://github.com/luchavez-technologies/larakube-cli)**: The core orchestration engine.
--   **[LaraKube Desktop releases](https://github.com/luchavez-technologies/larakube-desktop-releases)**: Downloads and issue tracker for the visual companion app.
--   **[LaraKube CLI Docs](https://github.com/luchavez-technologies/larakube-docs)**: Our high-context guides and recipes.
+These pages apply whichever form you use:
 
----
-
-### 🎨 Craft the Future
-With LaraKube CLI and the **Laravel AI SDK**, the only limit is your imagination. Scaffold your next architectural masterpiece today.
-
-```bash
-larakube new my-masterpiece --fast
-```
+- **The apps:** [Cluster Tools and your apps](/docs/architecture/cluster-tools-and-your-apps) explains how the apps you install sit beside the apps you build.
+- **Shared databases:** apps on one server share one set of databases, caching, file storage and search, each in its own private space. See [Plex](/docs/deployment/multiple-projects#going-further-plex).
+- **Security:** the [Security Model](/docs/security/overview), [Server Hardening](/docs/security/server-hardening), and the [Cloud Account Access](/docs/security/cloud-access) LaraKube Cloud asks for.

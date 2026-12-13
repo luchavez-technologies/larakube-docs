@@ -5,6 +5,9 @@
 ## 🧱 Core Philosophy
 LaraKube is a high-performance Kubernetes orchestrator built specifically for the Laravel ecosystem. It emphasizes architectural transparency, production-ready stability, and zero-config local development.
 
+## ☁️ LaraKube Cloud
+LaraKube Cloud (https://cloud.larakube.app) installs open-source apps such as n8n, Vaultwarden and Outline on a server in the customer's own cloud account, from the browser, with no terminal. It is aimed at small teams who would rather not pay per seat. Google Cloud and DigitalOcean are supported today; AWS and Hetzner are next, then GKE and EKS. LaraKube Cloud does not host servers: they stay in the customer's account and keep running if they leave. See https://docs.larakube.app/docs/cloud/overview.
+
 ## 🤖 AI-Native Companion
 LaraKube provides an AI companion via **LaraKube Desktop (`larakube-desktop`)** over HTTP (`127.0.0.1:47821/mcp`) and stdio, exposing tools to manage projects, servers, cluster tools, and live workloads.
 

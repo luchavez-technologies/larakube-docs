@@ -10,6 +10,8 @@ LaraKube Cloud creates and manages servers inside **your own cloud account**, ne
 
 You can inspect these permissions in the dashboard on any server's access card and revoke them from your cloud provider at any time.
 
+New to LaraKube Cloud? Start with [What is LaraKube Cloud](/docs/cloud/overview).
+
 ---
 
 ## Google Cloud

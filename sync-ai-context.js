@@ -28,7 +28,7 @@ function getAllFiles(dirPath, arrayOfFiles) {
 
 const markdownFiles = getAllFiles(DOCS_DIR).filter(file => file.endsWith('.md')).sort();
 
-let content = `# LaraKube CLI: Full Documentation Context\n\n`;
+let content = `# LaraKube: Full Documentation Context\n\n`;
 content += `> This file contains the complete LaraKube documentation for AI synthesis.\n\n`;
 content += `> Generated on: ${new Date().toISOString()}\n\n`;
 

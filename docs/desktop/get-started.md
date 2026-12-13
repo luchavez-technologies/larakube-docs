@@ -5,7 +5,9 @@ description: Download LaraKube Desktop, let Setup install what it needs, create 
 ---
 # Get started with LaraKube Desktop
 
-LaraKube Desktop is an app for creating servers, installing your team's tools on them and starting apps, without a terminal. It is the recommended way to use LaraKube: it installs and runs the LaraKube CLI for you, so you never need to set that up yourself.
+LaraKube Desktop is an app for creating servers, installing your team's tools on them and starting apps, without a terminal. It is the recommended way to use LaraKube on your own computer: it installs and runs the LaraKube CLI for you, so you never need to set that up yourself.
+
+If you only want to install apps from the store on a server in your own cloud account, [LaraKube Cloud](/docs/cloud/overview) does that in your browser, with nothing to download. Desktop is where you also build your own apps.
 
 ## 1. Download it
 

@@ -89,6 +89,7 @@ const config: Config = {
           position: 'left',
           label: 'Documentation',
         },
+        {href: 'https://cloud.larakube.app', label: 'LaraKube Cloud', position: 'left'},
         {to: '/download', label: 'Download', position: 'left'},
         {to: '/blog', label: 'Blog', position: 'left'},
         {
@@ -115,8 +116,20 @@ const config: Config = {
           title: 'Docs',
           items: [
             {
-              label: 'Get started',
+              label: 'Start here',
+              to: '/docs/',
+            },
+            {
+              label: 'LaraKube Cloud',
+              to: '/docs/cloud/overview',
+            },
+            {
+              label: 'LaraKube Desktop',
               to: '/docs/desktop/get-started',
+            },
+            {
+              label: 'LaraKube CLI',
+              to: '/docs/cli/introduction',
             },
             {
               label: 'Architecture',

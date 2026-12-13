@@ -33,7 +33,7 @@ LaraKube is three products: **LaraKube Cloud** (provision or attach servers and 
 - [x] **CLI**: **Two apps, one server** — multiple projects on a single node, isolated by namespace (see [Two Apps, One Server](../deployment/multiple-projects)).
 - [x] **CLI — Air-Gapped Enterprise Bundles** 📦: compile your entire stack — app image, Kubernetes, Traefik, database, Redis, S3 storage (SeaweedFS or Garage), TLS certificates — into a single folder for fully offline, on-premise delivery. `bundle:build` assembles the kit; `bundle:install` runs a guided wizard on the customer's server; `bundle:update` updates an installed bundle. Includes `--swap=<size>` for 1 GB VPS stability and `--skip-images` for fast re-configuration without re-importing image tarballs. See [Air-Gapped Bundles](../deployment/airgapped-bundles).
 - [x] **CLI**: **Portable** CLI-free wrapper so teammates can run the lifecycle without installing the binary.
-- [x] **CLI — Plex** 🏘️: multiple apps **share** one Commons — a Postgres *or* MySQL/MariaDB database, Redis, Meilisearch, and S3 (SeaweedFS *or* Garage) — each tenant getting its own isolated database, login, Redis logical DB, and bucket. Commands include `plex:init`, `plex:join`, `plex:show`, `plex:leave`, `plex:migrate`, `plex:evict`, `plex:update`, `plex:rotate`, `plex:start`/`plex:stop`, `plex:remove`, `plex:destroy` and `plex:export`. *Validated on a single-node VPS via **both** manual `larakube cloud:deploy` **and** GitHub Actions; multi-node (DOKS) is still being validated (see "Next up").* See [Two Apps, One Server](../deployment/multiple-projects) and [Two Environments, One Server](../deployment/two-envs-one-server).
+- [x] **CLI — Plex** 🏘️: multiple apps **share** one Commons — a Postgres *or* MySQL/MariaDB database, Redis, Meilisearch, and S3 (SeaweedFS *or* Garage) — each tenant getting its own isolated database, login, Redis logical DB, and bucket. Commands include `plex:init`, `plex:join`, `plex:show`, `plex:leave`, `plex:migrate`, `plex:evict`, `plex:update`, `plex:rotate`, `plex:start`/`plex:stop`, `plex:remove`, `plex:destroy` and `plex:export`. *Tested on a single-node VPS (via both manual `larakube cloud:deploy` and GitHub Actions) and on multi-node clusters.* See [Two Apps, One Server](../deployment/multiple-projects) and [Two Environments, One Server](../deployment/two-envs-one-server).
 - [x] **CLI — Multi-environment Plex** 🔀: `staging` and `production` of the same app as separate tenants on one Plex node — environment-aware tenant identifiers, isolated DB + Redis logical DB + S3 bucket per env, separate GHA workflows per branch. *Validated end-to-end on a $12 VPS.* See [Two Environments, One Server](../deployment/two-envs-one-server).
 - [x] **CLI — `plex:resources`** ⚙️: interactively tune memory limits and PVC storage sizes for Plex Commons services without re-running `plex:init`. See [Commons Resource Tuning](../deployment/plex-resources).
 - [x] **CLI — Namespace-scoped deploy credentials** 🔐: both `larakube cloud:deploy` and the GitHub Actions workflow deploy as a per-app, per-environment `deployer` ServiceAccount locked to its own namespace — your admin kubeconfig never leaves your machine, and CI holds only a namespace-scoped token. *Validated on a single-node VPS via both manual deploy and GitHub Actions (see [Surgical Credentials](../deployment/surgical-credentials)).*
@@ -53,9 +53,8 @@ LaraKube is three products: **LaraKube Cloud** (provision or attach servers and 
 - [ ] **Cloud — MCP server**: coming soon.
 - [ ] **Desktop**: the first stable release.
 
-- [ ] **CLI — Plex on multi-node** 🏘️: [Plex](../deployment/multiple-projects#going-further-plex) is validated on a single-node VPS via both manual `larakube cloud:deploy` and GitHub Actions; running the shared Commons across a multi-node cluster (DOKS) is the remaining validation.
 - [ ] **CLI — DigitalOcean Kubernetes (DOKS) end-to-end**: the tooling shipped in v0.14.0 — `cloud:init:doks` (Traefik + LoadBalancer IP), managed-cluster identity via `cloud.context`, and per-env `storageClass` — but a clean managed multi-node deploy is still being validated end-to-end.
-- [ ] **CLI — More registries**: extend per-environment publishing to **AWS ECR** and custom registries.
+- [ ] **CLI — AWS ECR**: publish an environment's image to Amazon Elastic Container Registry. *(For a self-hosted registry, Forgejo's built-in container registry may already cover it.)*
 
 ---
 
@@ -64,10 +63,9 @@ LaraKube is three products: **LaraKube Cloud** (provision or attach servers and 
 *Bigger bets, once the foundation above is solid.*
 
 - [ ] **CLI — Truly-HA shared filesystem**: a `ReadWriteMany` storage class without the single-NFS-pod SPOF — **CephFS / Longhorn / `csi-driver-nfs`** or a managed filer — for teams that need both a shared cross-node folder *and* high availability (today's `cloud:init:nfs` is the experimental, single-pod stopgap).
-- [ ] **Fleet management**: manage many clusters from one dashboard.
-- [ ] **Monitoring**: real-time Prometheus / Grafana monitoring built in.
-- [ ] **Security**: Automated security audits of production manifests.
-- [ ] **Ecosystem**: A marketplace for specialized "Masterpiece Blueprints."
+- [ ] **Cloud — Monitoring**: Cloud already manages many servers from one dashboard; a monitoring section (Prometheus / Grafana) is still to come.
+- [ ] **Security audits**: security audit steps in each project's CI/CD pipeline.
+- [ ] **Ecosystem**: a marketplace for ready-made blueprints. *(This may become part of the LaraKube Cloud app catalog; not decided yet.)*
 
 ---
 

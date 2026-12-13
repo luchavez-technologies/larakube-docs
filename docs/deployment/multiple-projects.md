@@ -138,5 +138,5 @@ Sharing services saves RAM versus duplicate stacks, but the Commons pods (a data
 :::
 
 :::note Verified scope today
-Plex is validated end-to-end on a **single-node VPS** — apps sharing a Commons deploy cleanly via **both manual `cloud:deploy` and GitHub Actions** (proven with a React/Inertia app sharing MySQL + Redis + S3 storage, on valid Let's Encrypt TLS and production-safe config). Running the Commons across a **multi-node** cluster (e.g. DOKS) is on the [roadmap](../community/roadmap) but not yet validated.
+Plex is validated end-to-end on a **single-node VPS** — apps sharing a Commons deploy cleanly via **both manual `cloud:deploy` and GitHub Actions** (proven with a React/Inertia app sharing MySQL + Redis + S3 storage, on valid Let's Encrypt TLS and production-safe config). Running the Commons across a **multi-node** cluster has been tested too.
 :::

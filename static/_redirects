@@ -15,3 +15,8 @@
 /docs/frameworks/gin/               /docs/frameworks/laravel-go         301
 /docs/frameworks/axum               /docs/frameworks/laravel-rust       301
 /docs/frameworks/axum/              /docs/frameworks/laravel-rust       301
+
+# The install scripts live in the CLI repo (larakube-cli). These addresses stay
+# the same for everyone and redirect to the copies on its main branch.
+/install.sh   https://raw.githubusercontent.com/luchavez-technologies/larakube-cli/main/install.sh   302
+/install.ps1  https://raw.githubusercontent.com/luchavez-technologies/larakube-cli/main/install.ps1  302

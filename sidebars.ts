@@ -39,10 +39,15 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'category',
-      label: 'Why LaraKube CLI',
+      label: 'Why LaraKube',
       items: [
         'why/comparison',
         'why/larakube-vs-swarm',
+        'why/larakube-cloud-vs-coolify-dokploy',
+        'why/larakube-cloud-vs-forge-ploi',
+        'why/larakube-vs-laravel-cloud',
+        'why/larakube-cli-vs-kamal',
+        'why/larakube-desktop-vs-orbstack-docker-desktop-lens',
       ],
     },
     {

@@ -7,6 +7,14 @@ description: How LaraKube CLI compares to Laravel Herd, Sail, Spin, Forge, Vapor
 
 How does LaraKube CLI stack up against other Laravel development and deployment tools? This guide helps you understand the professional landscape.
 
+Looking at LaraKube Cloud or LaraKube Desktop instead? These pages compare them with the tools teams use today:
+
+- [LaraKube Cloud vs Coolify and Dokploy](./larakube-cloud-vs-coolify-dokploy)
+- [LaraKube vs Laravel Forge and Ploi](./larakube-cloud-vs-forge-ploi)
+- [LaraKube vs Laravel Cloud](./larakube-vs-laravel-cloud)
+- [LaraKube CLI vs Kamal](./larakube-cli-vs-kamal)
+- [LaraKube Desktop vs OrbStack, Docker Desktop and Lens](./larakube-desktop-vs-orbstack-docker-desktop-lens)
+
 ## 🐑 LaraKube CLI vs. Laravel Herd
 [Laravel Herd](https://herd.laravel.com) is the fastest way to get a Laravel environment running on macOS and Windows. 
 
@@ -29,6 +37,8 @@ We are huge fans of [Server Side Up's Spin](https://getspin.pro/) — a fantasti
 -   **Zero-Downtime**: Kubernetes' native rolling updates provide industrial-strength zero-downtime deployments out of the box.
 -   **Scaling**: LaraKube CLI makes it trivial to scale specialized pods (like horizon or reverb) independently.
 
+For Forge next to Ploi and the whole LaraKube family, see [LaraKube vs Laravel Forge and Ploi](./larakube-cloud-vs-forge-ploi).
+
 ## 🚀 LaraKube CLI vs. Laravel Vapor
 [Laravel Vapor](https://vapor.laravel.com) is a powerful serverless platform. LaraKube CLI provides a similar "hands-off" experience but within your own cluster:
 -   **Ownership**: With LaraKube CLI, you own the infrastructure and the cluster.
@@ -40,6 +50,8 @@ We are huge fans of [Server Side Up's Spin](https://getspin.pro/) — a fantasti
 -   **Infrastructure-as-Code**: Laravel Cloud is a managed platform; LaraKube CLI is an **orchestrator** for your own private or public Kubernetes clusters.
 -   **Local Development**: LaraKube CLI provides a professional Kubernetes environment on your **local machine**, which is perfect for testing cluster-native features before deploying to a platform like Laravel Cloud.
 -   **Ownership**: If you have specific regulatory or compliance needs that require you to host on your own "Bare Metal" or specialized Kubernetes distribution, LaraKube CLI is your tool.
+
+For the full picture, including LaraKube Cloud, see [LaraKube vs Laravel Cloud](./larakube-vs-laravel-cloud).
 
 ## 🦎 LaraKube CLI vs. Laragon
 [Laragon](https://laragon.org) is a beloved portable development environment for Windows — fast, lightweight, and zero-fuss for getting PHP apps running locally.

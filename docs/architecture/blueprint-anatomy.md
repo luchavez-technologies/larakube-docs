@@ -55,7 +55,7 @@ Here's a more grown-up project — Filament admin, React frontend, a real databa
     ],
     "scoutDriver": "meilisearch",
     "packageManager": "npm",
-    "objectStorage": "minio",
+    "objectStorage": "seaweedfs",
     "cacheDriver": "redis",
     "database": "postgres",
     "strategy": "single-node",
@@ -135,7 +135,7 @@ Let's walk through it section by section.
 "additionalExtensions": ["gd", "exif"]
 ```
 
-- **`blueprints`** — Ready-made project types (a Filament admin, a Statamic CMS, etc.) that pull in sensible defaults for you. See [Multi-Blueprint](./multi-blueprint).
+- **`blueprints`** — Ready-made project types (a Filament admin, a Statamic CMS, etc.) that pull in sensible defaults for you. See [Laravel](../frameworks/laravel).
 - **`serverVariation`** — How PHP runs: `frankenphp` (recommended, great with Octane), `fpm-nginx`, or `fpm-apache`. This decides the Docker image LaraKube CLI builds.
 - **`frontend`** — `react`, `vue`, `svelte`, or `livewire`. Tells LaraKube CLI whether your app needs a separate Node build step and which Inertia/Echo packages to include.
 - **`phpVersion`** — The PHP version to pin (8.3, 8.4, 8.5).
@@ -149,10 +149,10 @@ Let's walk through it section by section.
 "database": "postgres",
 "cacheDriver": "redis",
 "scoutDriver": "meilisearch",
-"objectStorage": "minio"
+"objectStorage": "seaweedfs"
 ```
 
-Your four main data choices: the database, cache, search engine, and file/object storage. Locally, LaraKube CLI runs each one for you (a Postgres, Redis, Meilisearch, and MinIO service), and it fills in the matching `DB_*`, `CACHE_*`, `SCOUT_*`, and `AWS_*` environment variables automatically — you don't wire those up by hand.
+Your four main data choices: the database, cache, search engine, and file/object storage. Locally, LaraKube CLI runs each one for you (a Postgres, Redis, Meilisearch, and SeaweedFS service), and it fills in the matching `DB_*`, `CACHE_*`, `SCOUT_*`, and `AWS_*` environment variables automatically — you don't wire those up by hand.
 
 Need a second database (say, MongoDB for analytics alongside Postgres)? Use the plural `"databases"` array. The same plural form exists for `"cacheDrivers"`, `"scoutDrivers"`, and `"objectStorages"`.
 
@@ -193,11 +193,11 @@ This is the heart of the blueprint. Every project has a `local` environment; you
 - **`ingress`** — Which traffic router sends visitors to your app. Defaults to **Traefik** (what LaraKube CLI installs for you). You can switch an environment to **Nginx** with `"ingress": "nginx"` — handy when an environment lives somewhere that already uses the Nginx ingress controller. (There's an AWS option too — see [Advanced: managed Kubernetes](#advanced-managed-kubernetes).)
 - **`strategy`** — `single-node` or `multi-node-ha` for this environment. See [Strategy](#strategy) below.
 - **`managed`** — Services you run *outside* the cluster in this environment. For example, `["postgres", "redis"]` in production means "I'm using a managed database and Redis from my hosting provider." LaraKube CLI won't deploy its own Postgres/Redis there — it just points your app at the addresses in your `.env.production`.
-- **`plex`** — Services this environment gets from a shared **Plex Commons** (one cluster-wide Postgres/Redis/MinIO that several apps share, each with its own isolated database/bucket). A specialisation of `managed`: `larakube plex:join` writes the connection details into `.env.<env>`, and LaraKube CLI skips deploying its own copies. See [Two Apps, One Server → Plex](../deployment/multiple-projects#going-further-plex).
+- **`plex`** — Services this environment gets from a shared **Plex Commons** (one cluster-wide Postgres/Redis/S3 storage that several apps share, each with its own isolated database/bucket). A specialisation of `managed`: `larakube plex:join` writes the connection details into `.env.<env>`, and LaraKube CLI skips deploying its own copies. See [Two Apps, One Server → Plex](../deployment/multiple-projects#going-further-plex).
 - **`hosts`** — The real domain names for this environment. See [Per-service domains](#per-service-domains) below.
 - **`additionalWebHosts`** — Extra domains that route to the SAME web pod as `hosts.web` — for a Laravel app using [subdomain route groups](https://laravel.com/docs/routing#route-group-subdomain-routing) (`admin.acme.example`, `api.acme.example`), or just a second brand domain. See [Multiple domains, one app](#multiple-domains-one-app) below.
 - **`cloud`** — How LaraKube CLI reaches the cluster for this environment — a VPS (SSH) or a managed kube-context. See [Cloud connection](#cloud-connection) below.
-- **`registry`** — The container registry CI/CD builds and pushes to (GHCR / Docker Hub). Required for managed clusters (which can't be SSH-sideloaded). See [Container registry](#container-registry) below.
+- **`registry`** — The container registry CI/CD builds and pushes to (GHCR, Docker Hub, GitLab, Forgejo or Google Artifact Registry). Required for managed clusters (which can't be SSH-sideloaded). See [Container registry](#container-registry) below.
 - **`storageClass`**, **`certManagerIssuer`**, and the managed-cluster knobs (`namespace`, `serviceAccount`, …) — only needed on managed Kubernetes. See [Advanced: managed Kubernetes](#advanced-managed-kubernetes).
 - **`resources`** — Memory and CPU requests/limits for the app pods. Defines a `default` block plus specific role overrides (e.g. giving `horizon` more memory). LaraKube CLI manages this when you run `larakube resources` so you don't have to write the JSON by hand.
 - **`addFeatures` / `excludeFeatures`** — Turn a feature on or off just for this environment (rarely needed).
@@ -208,7 +208,7 @@ This is the heart of the blueprint. Every project has a `local` environment; you
 "local": {}
 ```
 
-The simplest case. LaraKube CLI runs everything for you (Postgres, Redis, Meilisearch, MinIO), and every service answers on a friendly `*.kube` address with HTTPS already trusted — no setup required.
+The simplest case. LaraKube CLI runs everything for you (Postgres, Redis, Meilisearch, SeaweedFS), and every service answers on a friendly `*.test` address with HTTPS already trusted — no setup required.
 
 ### Staging
 
@@ -223,7 +223,7 @@ The simplest case. LaraKube CLI runs everything for you (Postgres, Redis, Meilis
 }
 ```
 
-A real server, but still self-contained: LaraKube CLI runs Postgres, Redis, Meilisearch, and MinIO right inside this environment (cheap, isolated, easy to wipe and recreate). Here it uses the **Nginx** ingress instead of the default Traefik. (Note: The server connection details for this environment are stored separately in `.larakube.local.json`).
+A real server, but still self-contained: LaraKube CLI runs Postgres, Redis, Meilisearch, and SeaweedFS right inside this environment (cheap, isolated, easy to wipe and recreate). Here it uses the **Nginx** ingress instead of the default Traefik. (Note: The server connection details for this environment are stored separately in `.larakube.local.json`).
 
 ### Production
 
@@ -240,7 +240,7 @@ A real server, but still self-contained: LaraKube CLI runs Postgres, Redis, Meil
 
 The grown-up environment. It uses the default Traefik ingress (no `ingress` line needed), and its database and Redis are **managed** — running on the hosting provider's managed services rather than inside the cluster. LaraKube CLI skips deploying its own Postgres/Redis here and trusts the addresses in your `.env.production`.
 
-Notice MinIO is **not** in `managed` — we're still running our own file storage in production, and the `s3` host exposes it at `cdn.acme.example`.
+Notice SeaweedFS is **not** in `managed` — we're still running our own file storage in production, and the `s3` host exposes it at `cdn.acme.example`.
 
 ## 🌐 Per-service domains {#per-service-domains}
 
@@ -248,7 +248,7 @@ The `hosts` map is how you give each part of your app its own domain. LaraKube C
 
 1. **You set it explicitly.** `"reverb": "ws.acme.example"` puts the Reverb websocket server on its own subdomain. This is the recommended pattern for websockets, file storage, and admin UIs.
 2. **It's built from `web`.** If a service has no domain of its own but you've set `web`, LaraKube CLI derives one — e.g. Meilisearch becomes `meilisearch-acme.example`.
-3. **Local fallback.** Locally, everything just answers on `{service}-{name}.kube`.
+3. **Local fallback.** Locally, everything just answers on `{service}-{name}.test`.
 
 When you run `larakube env qa`, the wizard automatically asks about every service that can take its own subdomain (Reverb, file storage, Meilisearch, …), so you don't have to remember them.
 
@@ -356,7 +356,7 @@ When LaraKube CLI can't stream the image straight onto the node over SSH — i.e
 }
 ```
 
-- **`provider`** — `ghcr` (GitHub Container Registry) or `dockerhub`.
+- **`provider`** — `ghcr` (GitHub Container Registry), `dockerhub`, `gitlab` (GitLab Container Registry), `forgejo` (your own Forgejo) or `gar` (Google Artifact Registry).
 - **`image`** — the repository path within the registry (e.g. `owner/repo`). Optional; defaults sensibly per provider.
 
 The registry choice drives three things in lock-step: the image reference in your manifests, the login/build-push steps in the GitHub Actions workflow, and the image-pull secret created in the cluster. A plain **VPS doesn't need this** — `larakube cloud:deploy` sideloads the image over SSH instead.
@@ -418,7 +418,7 @@ A managed `production` therefore looks like this in your main blueprint:
     "registry": { "provider": "ghcr", "image": "acme/acme-app" },
     "storageClass": "do-block-storage",
     "hosts": { "web": "acme.example", "s3": "cdn.acme.example" },
-    "plex": ["postgres", "redis", "minio"]
+    "plex": ["postgres", "redis", "seaweedfs"]
 }
 ```
 

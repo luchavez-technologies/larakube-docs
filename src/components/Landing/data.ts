@@ -141,7 +141,6 @@ export const driverGroups: DriverGroup[] = [
     name: 'Object storage',
     drivers: [
       { name: 'SeaweedFS', logo: '/icons/seaweedfs.svg' },
-      { name: 'MinIO', logo: '/icons/minio.svg' },
       { name: 'Garage', logo: '/icons/garage.svg' },
     ],
   },

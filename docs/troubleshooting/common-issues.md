@@ -8,14 +8,14 @@ description: Human-friendly solutions for common Kubernetes and LaraKube CLI orc
 Even the best-orchestrated fleets hit a snag. This guide provides human-friendly solutions for common hurdles you might encounter while using LaraKube CLI.
 
 ## 🔒 HTTPS / Trust Issues (Start Here)
-**Symptom:** Your browser shows a security warning, a `.kube` domain won't load over HTTPS, or you see certificate errors in the console.
+**Symptom:** Your browser shows a security warning, a `.test` domain won't load over HTTPS, or you see certificate errors in the console.
 
 **First diagnostic to run:**
 ```bash
 larakube trust:check
 ```
 
-`trust:check` probes the entire local HTTPS trust chain — CA files in `~/.larakube/certificates/`, keychain trust, live DNS resolution for `.kube` domains, system cert validity, and per-app cert validity — and tells you exactly which step is broken. It returns exit code `1` if any issues are found.
+`trust:check` probes the entire local HTTPS trust chain — CA files in `~/.larakube/certificates/`, keychain trust, live DNS resolution for `.test` domains, system cert validity, and per-app cert validity — and tells you exactly which step is broken. It returns exit code `1` if any issues are found.
 
 **Common fixes based on `trust:check` output:**
 
@@ -34,7 +34,7 @@ larakube trust:check
 3. **Re-scan:** Reopen the project in Desktop to refresh its stored path.
 
 ## 🔌 Traefik Networking Issues
-**Symptom:** You can't access `https://traefik.kube` or your project's `.kube` domain.
+**Symptom:** You can't access `https://traefik.test` or your project's `.test` domain.
 
 **The Fix:**
 1. **Run trust:check:** `larakube trust:check` identifies whether the problem is the CA, DNS, or the cert itself.
@@ -57,7 +57,7 @@ larakube trust:check
 Warning  FailedScheduling  ...  0/1 nodes are available: pod has unbound immediate PersistentVolumeClaims. not found
 ```
 
-**The Cause:** Every driver-managed local service (Postgres, MySQL, MariaDB, MinIO, SeaweedFS, Garage, Meilisearch, Typesense) gets its own statically-named PersistentVolume, bound to a fixed host path under `.infrastructure/volume_data/`, with a `Retain` reclaim policy. `Retain` means deleting the PersistentVolumeClaim (e.g. when `plex:join`/`plex:migrate` tears the self-hosted service down, or `plex:leave` brings it back) does **not** delete the underlying PersistentVolume — it just marks it `Released`. A `Released` PV can't automatically rebind to a brand new PVC, so the freshly re-applied PVC just sits there unbound and the pod can never schedule.
+**The Cause:** Every driver-managed local service (Postgres, MySQL, MariaDB, SeaweedFS, Garage, Meilisearch, Typesense) gets its own statically-named PersistentVolume, bound to a fixed host path under `.infrastructure/volume_data/`, with a `Retain` reclaim policy. `Retain` means deleting the PersistentVolumeClaim (e.g. when `plex:join`/`plex:migrate` tears the self-hosted service down, or `plex:leave` brings it back) does **not** delete the underlying PersistentVolume — it just marks it `Released`. A `Released` PV can't automatically rebind to a brand new PVC, so the freshly re-applied PVC just sits there unbound and the pod can never schedule.
 
 You can confirm this is what's happening:
 
@@ -105,5 +105,5 @@ Or simply re-run the affected tool's `:init` command (e.g. `larakube tool:init -
 **Symptom:** Your frontend changes aren't reflecting, or you see Vite connection errors in the browser console.
 
 **The Fix:**
-1. **Harden Config:** Ensure your `vite.config.js` has been "hardened" by LaraKube CLI. You can manually trigger this by running `larakube add vite` (it will detect and fix existing configs).
+1. **Harden Config:** Ensure your `vite.config.js` has been "hardened" by LaraKube CLI. `larakube up` and `larakube heal` do this for you: run `larakube heal` to re-apply it to an existing config.
 2. **Port Alignment:** Verify that your `WATCH_PORT` in `.env` matches the port defined in your `larakube-web` service manifests.

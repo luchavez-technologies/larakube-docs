@@ -28,7 +28,7 @@ larakube nextjs:new storefront
 |---|---|---|
 | **Database** (through Prisma) | PostgreSQL *(recommended)*, MySQL, MariaDB | PostgreSQL |
 | **Cache** | Redis — always, so every pod shares one ISR and RSC cache | Redis |
-| **Object storage** | None, MinIO *(recommended)*, SeaweedFS, Garage | MinIO |
+| **Object storage** | None, SeaweedFS *(recommended)*, Garage | SeaweedFS |
 | **Search** | None, Meilisearch, Typesense | None |
 
 Then `create-next-app` runs its own wizard inside a `node:24-alpine` container, under Docker or Podman — you don't need Node on your machine. TypeScript, the App Router and a root-level `app/` directory are fixed, because the steps that follow depend on them; everything else is `create-next-app`'s to ask. Without a terminal, or with `--fast`, it takes LaraKube CLI's defaults instead: Tailwind, ESLint and the `@/*` import alias.

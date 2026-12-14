@@ -66,7 +66,7 @@ These are the Commons service defaults when `plex:init` first creates the Common
 | Redis | 128Mi | — |
 | Meilisearch | 512Mi | 5Gi |
 | SeaweedFS | 512Mi | 10Gi |
-| MinIO | 512Mi | 10Gi |
+| Garage | 512Mi | 10Gi |
 
 Memory limits are **soft ceilings** — a service will be OOM-killed if it exceeds the limit consistently. Storage sizes are Kubernetes PVC requests; **growing a PVC is supported but shrinking requires manual steps**.
 

@@ -28,7 +28,7 @@ LaraKube CLI runs `django-admin startproject` inside a `python:3.12-slim` contai
 |---|---|---|
 | **Database** | PostgreSQL *(recommended)*, MySQL, MariaDB | PostgreSQL |
 | **Cache** | Redis *(recommended)*, Memcached, Database | Redis |
-| **Object storage** | None (local filesystem), MinIO *(recommended)*, SeaweedFS, Garage | MinIO |
+| **Object storage** | None (local filesystem), SeaweedFS *(recommended)*, Garage | SeaweedFS |
 | **Search** | None, Meilisearch, Typesense | None |
 
 ## 🧱 What your app is set up for
@@ -38,7 +38,7 @@ LaraKube CLI runs `django-admin startproject` inside a `python:3.12-slim` contai
 | **Server** | Gunicorn with Uvicorn workers, listening on port 8000 |
 | **Migrations** | `python manage.py migrate` — set up in the project, not yet run on deploy |
 | **Health check** | `/healthz` |
-| **Commands** | `larakube art` and `larakube run` proxy to `python manage.py` |
+| **Commands** | Run `python manage.py` through `larakube exec` (for example `larakube exec python manage.py migrate`); `larakube art` is for Laravel's artisan only |
 
 ## 🏘️ Plex Commons
 

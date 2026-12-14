@@ -137,14 +137,14 @@ A managed cluster can't be SSH-sideloaded, so the image is pushed to a registry 
 larakube cloud:configure production --only=registry
 ```
 
-- **Provider**: `ghcr` (GitHub Container Registry) or `dockerhub`
+- **Provider**: `ghcr` (GitHub Container Registry), `dockerhub`, `gitlab`, `forgejo` or `gar` (Google Artifact Registry)
 - **Image** (optional): `owner/my-app`
 
 GHCR images are **private** in LaraKube CLI — there's no public-package step. The cluster's pull secret (`ghcr-login`) is created automatically during `cloud:deploy` from your `larakube gha:login` token, so pulls just work. (Docker Hub is the only registry where a public image is a LaraKube CLI option.)
 
 ## Step 6: Choose your data services
 
-**Option A — self-hosted (default).** Don't list the services under `managed`/`plex`, and LaraKube CLI deploys Postgres/Redis/MinIO as pods in your env's namespace (each with its own `do-block-storage` PVC). Simplest for a single app; LaraKube CLI generates the connection env vars for you.
+**Option A — self-hosted (default).** Don't list the services under `managed`/`plex`, and LaraKube CLI deploys Postgres/Redis/S3 storage (SeaweedFS or Garage) as pods in your env's namespace (each with its own `do-block-storage` PVC). Simplest for a single app; LaraKube CLI generates the connection env vars for you.
 
 **Option B — shared Commons via Plex (recommended when 2+ apps share the cluster).** One set of services that each app gets an isolated database/bucket on:
 
@@ -206,7 +206,7 @@ curl -H "Host: app.example.com" http://<LoadBalancer IP>/up
 
 ## Going multi-node {#going-multi-node}
 
-`do-block-storage` is `ReadWriteOnce`, so a shared `storage/` volume can't span nodes. On **`multi-node-ha`** LaraKube CLI therefore runs the app pods **stateless** — each gets a per-pod `emptyDir` (no shared PVC), so they spread across nodes freely. State must then be externalized: uploads on S3 (MinIO/Commons), sessions/cache on Redis or the database. Run **`larakube cloud:externalize production`** to do this in one guided step — it flips the drivers and wires the backends (Plex Commons, self-hosted, or managed); `cloud:deploy` also offers it when it finds local state. SQLite stays single-node (its DB is a file). See [`cloud:externalize`](../commands/cloud#cloud-externalize) and [The Scaling Journey](./scaling-journey).
+`do-block-storage` is `ReadWriteOnce`, so a shared `storage/` volume can't span nodes. On **`multi-node-ha`** LaraKube CLI therefore runs the app pods **stateless** — each gets a per-pod `emptyDir` (no shared PVC), so they spread across nodes freely. State must then be externalized: uploads on S3 (SeaweedFS, Garage or a Plex Commons), sessions/cache on Redis or the database. Run **`larakube cloud:externalize production`** to do this in one guided step — it flips the drivers and wires the backends (Plex Commons, self-hosted, or managed); `cloud:deploy` also offers it when it finds local state. SQLite stays single-node (its DB is a file). See [`cloud:externalize`](../commands/cloud#cloud-externalize) and [The Scaling Journey](./scaling-journey).
 
 ### Need a shared cross-node folder?
 
@@ -270,7 +270,7 @@ Self-hosted:
 kubectl get pods -n my-app-production -l app=postgres
 ```
 
-Plex Commons: confirm `plex:join` ran and check `.env.production` points at the Commons hosts (e.g. `*.larakube-shared.svc.cluster.local`).
+Plex Commons: confirm `plex:join` ran and check `.env.production` points at the Commons hosts (e.g. `*.larakube-plex.svc.cluster.local`).
 
 ### ❌ HTTPS certificate not working
 
@@ -294,7 +294,7 @@ Traefik Ingress Controller (Let's Encrypt cert issue/renew)
     ↓
 Laravel Web Pod (Deployment/web)
     ↓
-Postgres / Redis / MinIO  — self-hosted pods, OR a shared Plex Commons
+Postgres / Redis / S3     — self-hosted pods, OR a shared Plex Commons
     ↓
 Block Storage PVCs (do-block-storage)
 ```

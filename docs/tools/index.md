@@ -8,14 +8,16 @@ LaraKube CLI installs ready-made software — **Cluster Tools** — with one com
 
 Each tool takes only the options that make sense for it, such as `--domain`, `--admin-email`, `--no-plex` or `--app-name`. `larakube tool:init --help` lists them all, and asking for one a tool does not have stops before anything is deployed. The older `outline:init`-style commands were removed.
 
-Current suite includes:
-- **Metabase (Insights)**: Business intelligence and beautiful data dashboards.
-- **n8n (Flow)**: Open-source workflow automation.
-- **Teable (Sheet)**: No-code spreadsheet database alternative.
-- **Uptime Kuma**: Status pages and uptime monitoring.
-- **NetBird VPN**: Zero-trust networking mesh.
-- **GlitchTip**: Sentry-compatible error tracking.
-- **Gitea**: Self-hosted Git forge and CI/CD pipelines.
+Built in:
+- **Zitadel**: single sign-on for your tools and apps.
+- **NetBird**: zero-trust VPN mesh.
+- **OpenBao**: secrets management.
+- **Grafana**: dashboards and monitoring.
+- **Stalwart**: mail server.
+- **Matrix** and **LiveKit**: chat and video calls.
+- **External DNS**: keeps your DNS records in step with the cluster.
+
+More apps come from the catalog, which `larakube tool:catalog` lists, such as Forgejo, Outline, Plane, Teable, Vaultwarden and GlitchTip.
 
 ---
 
@@ -56,8 +58,8 @@ This is an intentional design choice. It allows you to seamlessly construct work
 
 Because we shifted these tools to use Plex Commons, disaster recovery is vastly simplified:
 
-- **Everything is Declarative:** The deployments themselves are stateless. You can remove a tool with `larakube <tool>:remove` and regenerate the exact same architecture, ingress, and secrets by running `larakube <tool>:init`.
-- **Centralized Database Snapshots:** You don't have to manage five different SQLite files on five different persistent volumes. By backing up your single `larakube-plex` Postgres server (or taking automated snapshots of your DigitalOcean Managed Database), you are simultaneously backing up Metabase, n8n, Teable, and GlitchTip all at once.
-- **Plex Native Backups:** The CLI includes a native `commonsBackupCommand()` for generating zero-downtime SQL dumps.
+- **Everything is Declarative:** The deployments themselves are stateless. You can remove a tool with `larakube tool:remove --tool=<tool>` and regenerate the exact same architecture, ingress, and secrets by running `larakube tool:init --tool=<tool>`.
+- **Centralized Database Snapshots:** You don't have to manage five different SQLite files on five different persistent volumes. By backing up your single `larakube-plex` Postgres server (or taking automated snapshots of your DigitalOcean Managed Database), you back up every tool that uses it at once.
+- **Backups:** `larakube backup:run` backs up every database and irreplaceable volume, encrypted and off-site.
 
 *(If you opt out of Plex via the `--no-plex` flag, tools will provision their own local SQLite databases mounted to physical PersistentVolumeClaims. DR in this scenario relies on your cluster-level volume snapshotting strategy, such as Velero).*

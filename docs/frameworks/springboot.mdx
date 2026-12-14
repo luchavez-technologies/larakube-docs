@@ -1,7 +1,7 @@
 ---
 sidebar_position: 11
 title: Spring Boot
-description: Scaffold a Spring Boot 3.4 app on Java 21 with LaraKube CLI — Spring Data JPA, Flyway, Actuator, and your choice of database, cache, storage and search. Kubernetes deployment for Spring Boot is still being built.
+description: Scaffold a Spring Boot 3.4 app on Java 21 with LaraKube CLI — Spring Data JPA, Flyway, Actuator, and your choice of database, cache, storage and search. Its Kubernetes deployment isn't verified end to end yet.
 ---
 
 import FrameworkHeader from '@site/src/components/FrameworkHeader';
@@ -12,8 +12,8 @@ import FrameworkHeader from '@site/src/components/FrameworkHeader';
 
 `springboot:new` writes a Spring Boot 3.4 application on Java 21 LTS, with Spring Data JPA for the database, Flyway for migrations, Actuator for health, and the services you pick.
 
-:::danger Not deployable yet
-`springboot:new` creates the app and its Kubernetes manifests, but there's no production image for it yet: it warns *No production image template for Spring Boot yet* and skips the Dockerfile. With no image, `larakube up` has nothing to run and `cloud:deploy` has nothing to ship. [NestJS](./nestjs) is the first framework through this path, and the rest follow one at a time.
+:::caution Not verified end to end yet
+`springboot:new` now writes a production image too: a Gradle build on JDK 21 that runs on a slim Java 21 runtime, as `Dockerfile.springboot`. Running it through `larakube up` and `cloud:deploy` hasn't been verified end to end yet, so expect rough edges. [NestJS](./nestjs) is the first framework through this path, and the rest follow one at a time.
 :::
 
 ## 🚀 Create a project
@@ -28,7 +28,7 @@ LaraKube CLI writes the starting files itself, including a Gradle Kotlin build, 
 |---|---|---|
 | **Database** (Spring Data JPA + Flyway) | PostgreSQL *(recommended)*, MySQL, MariaDB | PostgreSQL |
 | **Cache** | Redis *(recommended)*, Memcached | Redis |
-| **Object storage** | None, MinIO *(recommended)*, SeaweedFS, Garage | MinIO |
+| **Object storage** | None, SeaweedFS *(recommended)*, Garage | SeaweedFS |
 | **Search** | None, Meilisearch, Typesense | None |
 
 ## 🧱 What your app is set up for

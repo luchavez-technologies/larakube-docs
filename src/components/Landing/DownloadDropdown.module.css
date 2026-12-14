@@ -4,36 +4,42 @@
   vertical-align: middle;
 }
 
+/* Cloud's primary button: rounded-xl red, colour change on hover, no lift or glow. */
 .buttonGroup {
   display: inline-flex;
   align-items: stretch;
-  border-radius: 10px;
-  background: #d1261b;
-  box-shadow: 0 4px 14px rgba(209, 38, 27, 0.35);
-  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+  border-radius: 12px;
+  background: #e5261a;
+  transition: background 0.15s ease;
 }
 
 .buttonGroup:hover {
-  background: #b01f16;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(209, 38, 27, 0.45);
+  background: #c81e13;
 }
 
-.buttonGroup:active {
-  transform: translateY(0);
-  box-shadow: 0 2px 8px rgba(209, 38, 27, 0.35);
+[data-theme='dark'] .buttonGroup {
+  background: #ff2d20;
+}
+
+[data-theme='dark'] .buttonGroup:hover {
+  background: #ff4a3f;
+}
+
+.buttonGroup:focus-within {
+  outline: 2px solid #e5261a;
+  outline-offset: 2px;
 }
 
 .primaryButton {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 12px 18px;
+  padding: 13px 20px 13px 24px;
   border: none;
   background: transparent;
   color: #fff !important;
-  font-weight: 600;
-  font-size: 0.9375rem;
+  font-weight: 500;
+  font-size: 1rem;
   text-decoration: none !important;
   cursor: pointer;
 }
@@ -48,8 +54,8 @@
   background: transparent;
   color: #fff;
   cursor: pointer;
-  border-top-right-radius: 10px;
-  border-bottom-right-radius: 10px;
+  border-top-right-radius: 12px;
+  border-bottom-right-radius: 12px;
   transition: background 0.12s ease;
 }
 

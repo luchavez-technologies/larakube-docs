@@ -8,7 +8,7 @@ description: Package your entire application — app image, Kubernetes, Traefik,
 
 One of the biggest milestones for a SaaS application is landing an Enterprise contract that mandates **on-premise, air-gapped hosting**. The hospital, bank, or government agency wants to buy your software, but they demand it runs entirely on their offline, internal servers.
 
-Historically that meant shipping raw source code or a massive, fragile Bash script. LaraKube CLI solves this with **Air-Gapped Bundles**: compile your entire stack — app image, Kubernetes, Traefik, database, Redis, MinIO, TLS certificates — into a single folder you can drag onto a USB stick. One command installs it on the client's server with zero internet access required.
+Historically that meant shipping raw source code or a massive, fragile Bash script. LaraKube CLI solves this with **Air-Gapped Bundles**: compile your entire stack — app image, Kubernetes, Traefik, database, Redis, S3 storage (SeaweedFS or Garage), TLS certificates — into a single folder you can drag onto a USB stick. One command installs it on the client's server with zero internet access required.
 
 ---
 
@@ -59,7 +59,7 @@ During the wizard:
 - **Strategy**: `single-node` (the client's box is one server)
 - **Database**: choose a self-hosted driver (MariaDB, MySQL, or Postgres) — _not_ a managed/external host
 - **Cache**: Redis
-- **Object storage**: MinIO (SeaweedFS also works)
+- **Object storage**: SeaweedFS or Garage
 - **Hosts**: set the client's intended internal domains now (e.g. `app.hospital.internal`, `s3.hospital.internal`) to bake them into the bundle and skip hostname prompts during install
 
 The `--offline` flag marks the environment so `bundle:install` skips hostname prompts when the hosts are already set.
@@ -132,7 +132,7 @@ The installer runs these steps in order:
 2. **Swap allocation** (if `--swap`) — allocates and persists a swap file before the heavy work begins
 3. **K3s bootstrap** — copies the bundled K3s binary to system paths and installs using `INSTALL_K3S_SKIP_DOWNLOAD=true`
 4. **Image hydration** — imports every `.tar` from `images/` into containerd via `k3s ctr images import` (the slowest step — ~1–5 minutes depending on image count and disk speed)
-5. **Credentials generation** — generates cryptographically strong unique passwords for this installation (`DB_PASSWORD`, `MINIO_SECRET_KEY`, etc.)
+5. **Credentials generation** — generates cryptographically strong unique passwords for this installation (`DB_PASSWORD`, `AWS_SECRET_ACCESS_KEY`, etc.)
 6. **Environment merge** — merges generated credentials with any keys you supply via `--env` (client-supplied keys take priority)
 7. **Hostname resolution** — uses pre-configured hosts from the blueprint, or prompts interactively if not set
 8. **TLS generation** — mints a local Certificate Authority and issues a server certificate with SANs for every domain
@@ -322,7 +322,7 @@ LaraKube CLI now uses **isolated tags** via Kustomize `images:` rewrite blocks:
 
 | Context | Tag at apply time |
 |---|---|
-| Local k3d / k3s (`larakube up`) | `app:local` |
+| Local k3s (`larakube up`) | `app:local` |
 | Air-gapped bundle | `app:airgap-latest` (or `app:{env}-latest`) |
 | Production via registry | pulled by digest |
 
@@ -346,7 +346,7 @@ Even on 2 GB servers, the initial image import can cause transient spikes. `--sw
 
 ### Image import takes a very long time
 
-**Normal range:** 1–5 minutes for a typical stack (app + MariaDB + Redis + MinIO). Large images (heavy ML dependencies, many npm packages) can push past 10 minutes on slow disks.
+**Normal range:** 1–5 minutes for a typical stack (app + MariaDB + Redis + SeaweedFS). Large images (heavy ML dependencies, many npm packages) can push past 10 minutes on slow disks.
 
 **What to watch:**
 

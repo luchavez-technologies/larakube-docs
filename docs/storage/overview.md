@@ -29,7 +29,7 @@ larakube feature:add seaweedfs   # or garage
 
 ## SeaweedFS
 
-Implementation details: service `laravel-seaweedfs`, master port `9333`. Local URLs: S3 API at `https://s3.your-project.kube`, admin dashboard at `https://s3-admin.your-project.kube` (use `any` for both Access Key and Secret Key locally).
+Implementation details: service `laravel-seaweedfs`, master port `9333`. Local URLs: S3 API at `https://s3.your-project.test`, admin dashboard at `https://s3-admin.your-project.test` (use `any` for both Access Key and Secret Key locally).
 
 SeaweedFS is highly automated — it handles bucket allocation automatically on the first write request from your Laravel application, so there's typically no manual setup at all.
 
@@ -37,7 +37,7 @@ Choose SeaweedFS if your application handles a massive number of small files (li
 
 ## Garage
 
-Implementation details: service `laravel-garage`, web port `3902`, admin port `3903`. Local URL: `https://s3.your-project.kube`.
+Implementation details: service `laravel-garage`, web port `3902`, admin port `3903`. Local URL: `https://s3.your-project.test`.
 
 Garage requires one-time manual initialization after your first `larakube up`:
 

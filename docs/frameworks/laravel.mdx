@@ -28,11 +28,11 @@ The wizard walks through each part of the stack. `--fast` takes LaraKube CLI's d
 |---|---|
 | **Server** | FrankenPHP, Nginx (PHP-FPM), Apache (PHP-FPM) |
 | **Laravel features** | [Task scheduling](../laravel-ecosystem/scheduling), queues, [Horizon](../laravel-ecosystem/horizon), [Reverb](../laravel-ecosystem/reverb), [Scout](../laravel-ecosystem/scout), [Octane](../laravel-ecosystem/octane), SSR, AI, MCP, Boost, Meet |
-| **[Frontend stack](../frontend-stacks/overview)** | Livewire, React, Vue, Svelte |
+| **[Frontend stack](#-frontend-stacks)** | Livewire, React, Vue, Svelte |
 | **PHP version and OS** | Pick the version and the base image's operating system |
 | **Database** | PostgreSQL, MySQL, MariaDB, SQLite |
 | **Cache** | Redis, Memcached, Database |
-| **Object storage** | SeaweedFS, MinIO, Garage |
+| **Object storage** | SeaweedFS, Garage |
 | **Search** (for Scout) | Meilisearch, Typesense, Database |
 | **Package manager** | For your JavaScript assets |
 | **GitHub Actions** | Generate the deploy workflow now, or later |
@@ -49,6 +49,16 @@ Want a head start? [Blueprints](../blueprints/overview) are ready-made `larakube
 | `.env` | Connection values for your services, kept in sync as you add or remove them |
 
 Laravel's own `/up` route is the health check, and `larakube art` runs Artisan inside the cluster.
+
+## 🎨 Frontend stacks
+
+Pick one with `--react`, `--vue`, `--svelte` or `--livewire`. LaraKube CLI wires the Vite dev server into the cluster so [hot reloading](../development/hmr) works at `vite.<your-app>.test`, gives server-side rendering its own pod when you turn on SSR, and builds your assets inside the production image. Livewire and Reverb pair well, since Livewire leans on real-time server updates.
+
+## 🪄 Filament
+
+`larakube new my-admin --filament` runs the Filament installer and panel setup, and adds the PHP extensions Filament needs (such as `intl`) to `Dockerfile.php`. Admin panels often run long exports, so adding Horizon keeps them responsive.
+
+For a flat-file CMS instead, see [Statamic](./statamic).
 
 ## 🏘️ Shared services from the Plex Commons
 

@@ -11,9 +11,14 @@ Evolve your infrastructure and manage your services with these specialized opera
 Just like the [Deployment Operations](./operations), the `add` command will always show you an **Architectural Preview** of the manifests and packages about to be added to your project before asking for confirmation.
 :::
 
+:::tip Nesting protection
+If you run `new` or `init` inside an existing LaraKube project, the CLI stops and warns you about **accidental nesting** before going on.
+:::
+
 ## `new {name}`
 The "Scaffolding" tool. Creates a brand-new Laravel application with a custom Kubernetes architecture baked in from day one.
 - **Wizard or Flags**: Run interactively or skip prompts with flags like `--react`, `--mysql`, `--horizon`, `--frankenphp`, `--reverb`, `--phpunit`.
+- **Laravel installer passthrough**: Flags that `laravel new` supports pass straight through, such as `--react`, `--vue`, `--livewire`, `--svelte`, `--pest`, `--phpunit`, `--git` and `--dark`.
 - **Lifecycle Battle Test**: `larakube new lifecycle-test --fast --react --phpunit` is the canonical sequence used in CI for validating LaraKube CLI itself end-to-end.
 
 ---
@@ -24,8 +29,8 @@ LaraKube CLI provides dedicated scaffolding commands for non-Laravel web platfor
 
 | Command | Platform / Framework | Runtime Base Image | Database & Migration Strategy |
 |---|---|---|---|
-| [`larakube new {name}`](../frameworks/laravel) | **Laravel 12** | `serversideup/php:8.4-fpm-nginx` | MySQL / Postgres / MariaDB + `artisan migrate` |
-| [`larakube statamic:new {name}`](../frameworks/statamic) | **Statamic CMS** | `serversideup/php:8.4-fpm-nginx` | MySQL / Postgres / MariaDB + `artisan migrate` |
+| [`larakube new {name}`](../frameworks/laravel) | **Laravel 13** | `serversideup/php` (FrankenPHP by default, PHP 8.5) | MySQL / Postgres / MariaDB + `artisan migrate` |
+| [`larakube statamic:new {name}`](../frameworks/statamic) | **Statamic CMS** | `serversideup/php` (PHP 8.5 with `--fast`) | MySQL / Postgres / MariaDB + `artisan migrate` |
 | [`larakube wordpress:new {name}`](../frameworks/wordpress) | **WordPress (Bedrock)** | `serversideup/php:8.4-fpm-nginx` | MySQL / MariaDB + `wp db update` + mandatory S3 offload |
 | [`larakube nextjs:new {name}`](../frameworks/nextjs) | **Next.js** | `node:24-alpine` (standalone mode) | MySQL / Postgres / MariaDB + Prisma + Redis ISR cache handler |
 | [`larakube django:new {name}`](../frameworks/django) | **Django** | `python:3.12-slim` | PostgreSQL / MySQL / MariaDB + Gunicorn/Uvicorn + `python manage.py migrate` |
@@ -38,7 +43,7 @@ LaraKube CLI provides dedicated scaffolding commands for non-Laravel web platfor
 | [`larakube adonisjs:new {name}`](../frameworks/adonisjs) | **AdonisJS v6** | `node:22-alpine` | PostgreSQL / MySQL / MariaDB + Lucid ORM (`node ace migration:run`) |
 
 ### Key Scaffolding Flags
-- **`--fast`**: Bypasses interactive prompts and applies optimized defaults (PostgreSQL, Redis, MinIO S3, PHP 8.4 / Node 22 / Java 21 / .NET 9).
+- **`--fast`**: Bypasses interactive prompts and applies each framework's recommended choices. For Laravel that's FrankenPHP, PHP 8.5, Alpine, npm, MySQL (PostgreSQL for Laravel Go and Rust), the database cache, single-node and a GitHub Actions pipeline.
 - **Probes**: Auto-configures Kubernetes Liveness, Readiness, and Startup probes tailored to each framework's health endpoint (`/healthz`, `/actuator/health`, `/up`, `/wp/wp-includes/version.php`).
 
 ## `kustomize {environment?}`
@@ -51,7 +56,7 @@ The "Terminal Dashboard." Launches the [K9s](https://k9scli.io/) terminal UI pre
 - **Requires**: K9s installed locally (`brew install k9s` on macOS).
 
 ## `add {items}`
-The "Evolution" tool. Use `add` to plug in new features (like Reverb), database engines (like MariaDB), architectural blueprints (like Statamic), or object storage (like MinIO) to your project anytime.
+The "Evolution" tool. Use `add` to plug in new features (like Reverb), database engines (like MariaDB), architectural blueprints (like Statamic), or object storage (like SeaweedFS) to your project anytime.
 
 - **Conflict Detection:** LaraKube CLI automatically detects if you are adding a component that conflicts with your primary setup (e.g., adding Postgres while MySQL is active).
 - **Intelligent Swapping:** If a conflict is found, it will ask if you'd like to **swap** the primary connection or add the new service as an additional instance.
@@ -67,7 +72,7 @@ The "Health Check" tool. Display a unified architectural and health overview of 
 The "Self-Healing" tool. Regenerates your entire Kubernetes manifest and patch structure from your project's architectural DNA (`.larakube.json`).
 - **Stability**: Use this to apply the latest LaraKube CLI architectural standards to an existing project.
 - **Cluster Resilience**: LaraKube CLI automatically backs up your blueprint to your cluster. If your local `.larakube.json` is missing or corrupted, `heal` will restore it directly from the cluster.
-- **Hand-Edit Safety**: Edit the blueprint, not the manifest! If you hand-edit a generated manifest in `.infrastructure/k8s`, `heal` will detect the divergence, warn you, and preserve your changes. To permanently lock a file from regeneration, add it to the `locked_manifests` array in your blueprint.
+- **Hand-Edit Safety**: Edit the blueprint, not the manifest! If you hand-edit a generated manifest in `.infrastructure/k8s`, `heal` will detect the divergence, warn you, and preserve your changes. To permanently lock a file from regeneration, run `larakube lock <file>`, which adds it to `lockedFiles` in your blueprint.
 
 ## `resources {environment}` {#resources}
 The "Limits Manager." Interactively configures Kubernetes CPU and memory requests and limits for your application pods.
@@ -91,6 +96,21 @@ Requests are scheduling minimums — a pod can burst well above 50m CPU as long 
 ## `init`
 The "Adoption" tool. Initializes LaraKube CLI for an existing Laravel project.
 - **Existing Projects**: Scans your current `.env` and `composer.json` to suggest a matching LaraKube CLI architecture.
+- **Scaffolding**: Generates `.infrastructure/` and `Dockerfile.php`, and offers to install Laravel features such as Horizon and Reverb.
+
+## `feature:add` and `feature:remove`
+Adds or swaps a database, storage engine, search engine, feature or blueprint. Pick a different engine in the same category and it replaces the old one in one pass, with a preview and a data-migration warning first.
+
+```bash
+# Swap to PostgreSQL and SeaweedFS without the wizard
+larakube feature:add postgres seaweedfs
+
+# Preview the changes first
+larakube feature:add postgres seaweedfs --dry-run
+```
+
+## `uninstall`
+Removes LaraKube from a project: it deletes the project's namespaces in every environment and removes `.infrastructure/`, `.larakube.json` and the Dockerfiles. Your Laravel source code, migrations and `.env` files are never touched, and you type the project name to confirm. Add `--image` to also delete the local Docker image.
 
 ## `doctor {--environment}`
 The "Infrastructure Consultant." Scans your project and cluster for common issues and provides human-friendly fixes.
@@ -100,6 +120,8 @@ The "Infrastructure Consultant." Scans your project and cluster for common issue
 The "Observer" tool. Tail the logs of any service to see exactly what's happening.
 - **Multi-Service**: Tail multiple services simultaneously by using a comma-separated list: `larakube logs web,horizon`.
 - **Tail Everything**: Use the `--all` flag to see a unified, color-coded stream of every container in your cluster.
+- **Services**: `web` is the default; others include `node`, `horizon`, `reverb`, `queues` and `traefik`.
+- **Visual alternative**: `larakube k9s` opens K9s scoped to your project; select a pod and press `l` for its logs.
 
 ## `share`
 The "Live Preview" tool. Instantly expose your local project to the internet via a secure Cloudflare Tunnel.
@@ -116,4 +138,6 @@ The "Remote Command" tool. Run any command directly inside your running Kubernet
 - **Example**: `larakube exec ls -la`
 
 ## `tunnel {service}`
-The "Tunnel" tool. Creates a secure port-forwarding tunnel to your cluster's database services.
+The "Tunnel" tool. Creates a secure port-forwarding tunnel to your cluster's database services (MySQL, MariaDB, PostgreSQL, Valkey), so a GUI client can connect without exposing the database to the internet.
+- **Port conflicts**: If the standard local port (such as `5432`) is taken, it picks the next free one and prints the address and user to connect with.
+- **Several at once**: `larakube tunnel mysql redis` opens both.

@@ -23,7 +23,7 @@ cd my-masterpiece
 larakube up
 ```
 
-*Your app is now running at `https://my-masterpiece.kube` with perfect production parity.*
+*Your app is now running at `https://my-masterpiece.test` with perfect production parity.*
 
 ---
 
@@ -78,7 +78,7 @@ Head over to your **GitHub Actions** tab to watch the build. Once complete, your
 
 ## 🏆 Summary
 You've just completed a professional Kubernetes deployment workflow:
-1.  **Local Dev**: Perfect parity with K3d.
+1.  **Local Dev**: k3s on your laptop, the same Kubernetes your servers run.
 2.  **Hardening**: VPS secured and stabilized with Swap.
 3.  **GitOps**: Fully automated pipeline with GHCR.
 4.  **Scaling Ready**: You can now scale horizontally or "graduate" to multi-node managed K8s without changing your `.larakube.json` blueprint.
@@ -86,7 +86,7 @@ You've just completed a professional Kubernetes deployment workflow:
 ---
 
 ## 🏘️ Going Further: Share a Commons (Plex)
-Running a second app on the same box? You don't need a duplicate Postgres/Redis/S3 stack. **Plex** lets multiple apps share one **Commons** — a database (Postgres/MySQL/MariaDB), Redis, Meilisearch, and S3 (SeaweedFS/MinIO) — each app fully isolated with its own database, login, and bucket:
+Running a second app on the same box? You don't need a duplicate Postgres/Redis/S3 stack. **Plex** lets multiple apps share one **Commons** — a database (Postgres/MySQL/MariaDB), Redis, Meilisearch, and S3 (SeaweedFS/Garage) — each app fully isolated with its own database, login, and bucket:
 
 ```bash
 larakube plex:init             # stand up (or extend) the shared Commons on the cluster

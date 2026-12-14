@@ -20,3 +20,29 @@
 # the same for everyone and redirect to the copies on its main branch.
 /install.sh   https://raw.githubusercontent.com/luchavez-technologies/larakube-cli/main/install.sh   302
 /install.ps1  https://raw.githubusercontent.com/luchavez-technologies/larakube-cli/main/install.ps1  302
+
+# Pages merged or removed in the page-by-page review (Dec 2026).
+/docs/onboarding/glossary               /docs/architecture/at-a-glance      301
+/docs/onboarding/glossary/              /docs/architecture/at-a-glance      301
+/docs/architecture/infrastructure       /docs/architecture/philosophy       301
+/docs/architecture/infrastructure/      /docs/architecture/philosophy       301
+/docs/architecture/multi-blueprint      /docs/frameworks/laravel            301
+/docs/architecture/multi-blueprint/     /docs/frameworks/laravel            301
+/docs/foundations/tooling               /docs/frameworks/laravel            301
+/docs/foundations/tooling/              /docs/frameworks/laravel            301
+/docs/development/logs                  /docs/commands/management           301
+/docs/development/logs/                 /docs/commands/management           301
+/docs/development/tunneling             /docs/commands/management           301
+/docs/development/tunneling/            /docs/commands/management           301
+/docs/deployment/overview               /docs/deployment/journey            301
+/docs/deployment/overview/              /docs/deployment/journey            301
+/docs/databases/postgresql              /docs/databases/overview            301
+/docs/databases/postgresql/             /docs/databases/overview            301
+/docs/databases/redis                   /docs/databases/overview            301
+/docs/databases/redis/                  /docs/databases/overview            301
+/docs/frontend-stacks/overview          /docs/frameworks/laravel            301
+/docs/frontend-stacks/overview/         /docs/frameworks/laravel            301
+/docs/lifecycle                         /docs/commands/management           301
+/docs/lifecycle/                        /docs/commands/management           301
+/docs/community/changelog               /docs/community/roadmap             301
+/docs/community/changelog/              /docs/community/roadmap             301

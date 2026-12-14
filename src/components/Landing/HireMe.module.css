@@ -63,15 +63,15 @@
   font-size: 0.875rem;
 }
 
-/* Ink, not red: the red button on this page is the download. */
+/* An outline button, like Résumé: the only red button near the top is the download. */
 .primary {
-  background: var(--lk-text);
-  color: var(--lk-page, #fff);
+  border-color: var(--lk-line);
+  color: var(--lk-text);
 }
 
 .primary:hover {
-  background: color-mix(in srgb, var(--lk-text) 85%, transparent);
-  color: var(--lk-page, #fff);
+  border-color: color-mix(in srgb, var(--lk-text) 30%, transparent);
+  color: var(--lk-text);
   text-decoration: none;
 }
 

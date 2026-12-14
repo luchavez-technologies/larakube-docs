@@ -190,7 +190,7 @@ function Hero({ onPlay }: { onPlay: (video: Video) => void }) {
       <div className={clsx(styles.container, styles.heroInner)}>
         <Link to="/docs/cloud/overview" className={styles.pill}>
           <span className={styles.pillBadge}>New</span>
-          {brand.cloud}: install apps in your own cloud, from your browser
+          {brand.cloud}
           <Icon name="arrowRight" size={12} />
         </Link>
 
@@ -199,9 +199,8 @@ function Hero({ onPlay }: { onPlay: (video: Video) => void }) {
         </Heading>
 
         <p className={styles.heroLede}>
-          Install open-source tools like n8n, Vaultwarden and Outline, and deploy the apps you build, on a hardened
-          server in your own cloud account. LaraKube writes plain Kubernetes manifests into your repo, so nothing is
-          locked in.
+          {brand.cloud} installs apps like n8n, Vaultwarden and Outline in your own cloud account, from your browser.{' '}
+          {brand.desktop} builds your own apps and deploys them to a server you own.
         </p>
 
         <div className={styles.heroActions}>
@@ -230,7 +229,6 @@ function Hero({ onPlay }: { onPlay: (video: Video) => void }) {
               </div>
               <HeroVideo video={heroVideo} onPlay={() => onPlay(heroVideo)} />
             </div>
-            <figcaption className={styles.caption}>{heroVideo.title}</figcaption>
           </figure>
         )}
       </div>

@@ -1,70 +1,82 @@
 /*
- * Landing page. One accent, the logo's Laravel red; the terminal is the only
- * dark block and keeps its own palette in both site themes.
+ * Landing page, drawn after LaraKube Cloud's public site (larakube-cloud resources/css/app.css,
+ * .public-site, and resources/js/pages/welcome.tsx). Same zinc greys, same reds, Instrument Sans,
+ * tight display headings, hairline section breaks and one dark block at the end.
+ * Red is for the main action and a few highlighted words; green is for the safety promises.
  */
 .landing {
-  /* Brand red as drawn in the logo; --lk-accent is the text-safe shade (5.2:1 on white). */
-  --lk-red: #ff2d20;
-  --lk-accent: #d1261b;
-  --lk-accent-hover: #b01f16;
-  --lk-accent-tint: #fff0ee;
-
-  --lk-paper: #f6f6f7;
-  --lk-surface: #ffffff;
-  --lk-card: #ffffff;
+  /* Cloud's --pub-* palette, light. */
+  --lk-page: #ffffff;
+  --lk-card: #fafaf9;
+  --lk-raised: #f4f4f5;
   --lk-text: #18181b;
-  --lk-soft: #5f6068;
-  --lk-line: #e4e4e8;
-  --lk-badge-bg: #f1f1f3;
-  --lk-badge-fg: #18181b;
+  --lk-soft: #52525b;
+  --lk-faint: #71717a;
+  --lk-line: #e4e4e7;
+  --lk-red: #e5261a;
+  --lk-red-hover: #c81e13;
+  --lk-accent: #d21f13;
+  --lk-accent-hover: #c81e13;
+  --lk-trust: #15803d;
+  --lk-trust-soft: #f0fdf4;
 
-  --lk-term: #16161a;
-  --lk-term-line: #2c2c33;
-  --lk-term-text: #b7b7c0;
-  --lk-term-dim: #7c7c86;
-  --lk-term-bright: #f4f4f5;
+  /* Names the shared landing components still read. */
+  --lk-paper: var(--lk-page);
+  --lk-surface: var(--lk-page);
+  --lk-badge-bg: var(--lk-raised);
+  --lk-badge-fg: var(--lk-text);
+
+  /* The video and screenshot frames keep a dark stage in both themes. */
+  --lk-term: #111113;
+  --lk-term-line: #27272a;
+  --lk-term-text: #a1a1aa;
+  --lk-term-dim: #71717a;
+  --lk-term-bright: #fafafa;
   --lk-term-ok: #4ade80;
 
   --lk-display: var(--ifm-font-family-base);
   --lk-body: var(--ifm-font-family-base);
   --lk-mono: var(--ifm-font-family-monospace);
 
+  --lk-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
   --ifm-link-color: var(--lk-accent);
   --ifm-link-hover-color: var(--lk-accent-hover);
 
   font-family: var(--lk-body);
   color: var(--lk-text);
-  background: var(--lk-paper);
+  background: var(--lk-page);
+  overflow-x: clip;
 }
 
-/* Dark tokens: the whole page in dark mode, and the hero and "Built in" in both themes. */
-[data-theme='dark'] .landing,
-.landing .dark {
+[data-theme='dark'] .landing {
+  --lk-page: #09090b;
+  --lk-card: #111113;
+  --lk-raised: #18181b;
+  --lk-text: #fafafa;
+  --lk-soft: #a1a1aa;
+  --lk-faint: #71717a;
+  --lk-line: #27272a;
+  --lk-red: #ff2d20;
+  --lk-red-hover: #ff4a3f;
   --lk-accent: #ff6b61;
   --lk-accent-hover: #ff8c84;
-  --lk-accent-tint: #2a1715;
+  --lk-trust: #4ade80;
+  --lk-trust-soft: #0f2a1a;
 
-  --lk-paper: #111113;
-  --lk-surface: #17171a;
-  --lk-card: #1c1c20;
-  --lk-text: #ededf0;
-  --lk-soft: #a1a1aa;
-  --lk-line: #2c2c32;
-  --lk-badge-bg: #26262b;
-  --lk-badge-fg: #ededf0;
-
-  --lk-term: #0c0c0e;
-}
-
-.landing .dark {
-  color: var(--lk-text);
+  --lk-term: #000000;
 }
 
 .container {
   width: 100%;
-  max-width: 1200px;
+  max-width: 72rem;
   margin: 0 auto;
-  padding-inline: max(24px, env(safe-area-inset-left)) max(24px, env(safe-area-inset-right));
+  padding-inline: max(1.5rem, env(safe-area-inset-left)) max(1.5rem, env(safe-area-inset-right));
+}
+
+/* Infima spaces every list item; the grids here set their own gaps. */
+.landing li + li {
+  margin-top: 0;
 }
 
 .srOnly {
@@ -80,497 +92,439 @@
 
 .h1,
 .h2,
-.h3 {
+.h3,
+.stepTitle,
+.groupTitle,
+.promiseTitle,
+.rowLabel,
+.ctaTitle {
+  margin: 0;
   font-family: var(--lk-display);
   color: var(--lk-text);
-  margin: 0;
 }
 
 .h1 {
-  font-size: clamp(2.5rem, 5vw, 3.75rem);
+  max-width: 16ch;
+  margin: 2rem auto 0;
+  font-size: clamp(2.75rem, 7vw, 4.5rem);
   font-weight: 600;
-  line-height: 1.04;
-  letter-spacing: -0.04em;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
 }
 
 .h2 {
-  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-size: clamp(1.875rem, 4.2vw, 3rem);
   font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.035em;
-  max-width: 22ch;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 
 .h3 {
   font-size: 1.25rem;
   font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.01em;
+}
+
+.accent {
+  color: var(--lk-accent);
 }
 
 .lede {
-  font-size: 1.1875rem;
-  line-height: 1.55;
+  max-width: 62ch;
+  margin: 1.25rem 0 0;
+  font-size: clamp(1rem, 1.6vw, 1.125rem);
+  line-height: 1.6;
   color: var(--lk-soft);
-  max-width: 60ch;
-  margin: 0;
+  text-wrap: pretty;
+}
+
+.body {
+  margin: 0.5rem 0 0;
+  line-height: 1.65;
+  color: var(--lk-soft);
 }
 
 .sectionHeading {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
-  margin-bottom: 56px;
+  max-width: 48rem;
 }
 
-/* ---------- Shared pieces ---------- */
-
-.badge {
-  display: inline-grid;
-  place-items: center;
-  flex: none;
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: var(--lk-badge-bg);
-  color: var(--lk-badge-fg);
-}
-
-.badgeSmall {
-  width: 36px;
-  height: 36px;
-  border-radius: 9px;
-}
-
-.badgeTiny {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-}
-
-.badgeLarge {
-  width: 64px;
-  height: 64px;
-  border-radius: 18px;
-  background: var(--lk-term);
-  color: var(--lk-red);
-}
-
-.chip {
-  display: inline-block;
-  align-self: flex-start;
-  font-family: var(--lk-mono);
-  font-size: 0.8125rem;
-  padding: 4px 10px;
-  border: 0;
-  border-radius: 6px;
-  background: var(--lk-badge-bg);
-  color: var(--lk-text);
-}
-
-.stepCli {
-  display: grid;
-  justify-items: start;
-  gap: 6px;
-  margin-top: auto;
-  padding-top: 16px;
-  border-top: 1px dashed var(--lk-line);
-}
-
-.stepCliLabel {
-  font-size: 0.75rem;
-  color: var(--lk-soft);
-}
-
-.chipPrompt {
-  color: var(--lk-soft);
-  user-select: none;
-}
-
-.prompt {
-  color: var(--lk-accent);
-  font-family: var(--lk-mono);
-}
-
-.section {
-  padding-block: 112px;
-}
-
-.paper {
-  background: var(--lk-paper);
-}
-
-.surface {
-  background: var(--lk-surface);
-}
-
-.sectionLink {
-  margin: 40px 0 0;
-  font-weight: 500;
-}
-
-.landing a:focus-visible,
-.landing button:focus-visible {
-  outline: 2px solid var(--lk-accent);
-  outline-offset: 3px;
-}
-
-/* ---------- Install command ---------- */
-
-.install {
+.textLink {
   display: inline-flex;
   align-items: center;
-  gap: 14px;
-  max-width: 100%;
-  padding: 14px 14px 14px 18px;
+  gap: 0.375rem;
+  margin-top: 1.5rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--lk-accent);
+  text-underline-offset: 4px;
+}
+
+.textLink svg {
+  transition: transform 0.2s var(--lk-ease);
+}
+
+.textLink:hover {
+  color: var(--lk-accent);
+  text-decoration: underline;
+}
+
+.textLink:hover svg {
+  transform: translateX(2px);
+}
+
+/* ---------- Buttons (Cloud: rounded-xl, no shadow, colour change on hover) ---------- */
+
+.buttonSecondary,
+.buttonSecondarySmall,
+.buttonInk,
+.buttonOnInk {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.75rem;
+  font-weight: 500;
+  line-height: 1.2;
+  transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+}
+
+.buttonSecondary {
+  padding: 0.8125rem 1.5rem;
   border: 1px solid var(--lk-line);
-  border-radius: 12px;
-  background: var(--lk-card);
+  background: var(--lk-page);
   color: var(--lk-text);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
+  font-size: 1rem;
 }
 
-.install:hover {
-  border-color: var(--lk-soft);
-}
-
-.install code {
-  scrollbar-width: none;
-  font-family: var(--lk-mono);
+.buttonSecondarySmall {
+  padding: 0.75rem 1.25rem;
+  border: 1px solid var(--lk-line);
+  background: var(--lk-page);
+  color: var(--lk-text);
   font-size: 0.875rem;
+}
+
+.buttonSecondary:hover,
+.buttonSecondarySmall:hover {
+  border-color: color-mix(in srgb, var(--lk-text) 30%, transparent);
   color: var(--lk-text);
-  background: none;
-  border: 0;
-  padding: 0;
-  min-width: 0;
-  overflow-x: auto;
-  white-space: nowrap;
+  text-decoration: none;
 }
 
-.installAction {
-  display: inline-grid;
-  place-items: center;
-  flex: none;
-  color: var(--lk-soft);
+.buttonInk {
+  padding: 0.75rem 1.25rem;
+  background: var(--lk-text);
+  color: var(--lk-page);
+  font-size: 0.875rem;
 }
 
-.install:hover .installAction {
-  color: var(--lk-text);
+.buttonInk:hover {
+  background: color-mix(in srgb, var(--lk-text) 85%, transparent);
+  color: var(--lk-page);
+  text-decoration: none;
 }
 
-.installCentered {
-  margin-inline: auto;
+.buttonOnInk {
+  padding: 0.8125rem 1.5rem;
+  border: 1px solid color-mix(in srgb, var(--lk-page) 20%, transparent);
+  color: var(--lk-page);
+  font-size: 1rem;
 }
 
-/* The canary command is the quieter twin of the stable one, never the headline. */
-.installGhost {
-  background: none;
-  border-style: dashed;
+.buttonOnInk:hover {
+  border-color: color-mix(in srgb, var(--lk-page) 50%, transparent);
+  color: var(--lk-page);
+  text-decoration: none;
 }
 
-.installGhost code {
-  color: var(--lk-soft);
+.buttonSecondary:focus-visible,
+.buttonSecondarySmall:focus-visible,
+.buttonInk:focus-visible,
+.buttonOnInk:focus-visible,
+.textLink:focus-visible,
+.pill:focus-visible,
+.framework:focus-visible {
+  outline: 2px solid var(--lk-red);
+  outline-offset: 2px;
 }
 
 /* ---------- Hero ---------- */
 
 .hero {
   position: relative;
-  background: var(--lk-paper);
-  padding-block: 88px 112px;
   overflow: hidden;
+  padding: clamp(4.5rem, 10vw, 7rem) 0 4rem;
+  background: var(--lk-page);
 }
 
-/* A faint dot grid behind the terminal, fading out toward the text. */
-.hero::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
-  background-size: 22px 22px;
-  mask-image: linear-gradient(to right, transparent 25%, #000 75%);
-  pointer-events: none;
-}
-
-.heroGrid {
+.heroInner {
   position: relative;
-}
-
-.heroGrid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 56px;
-  align-items: center;
-}
-
-.heroText {
-  display: grid;
-  /* An implicit column grows to the widest child, and the nowrap install
-     command is wider than a phone; the heading and lede then size to that
-     column instead of the screen. */
-  grid-template-columns: minmax(0, 1fr);
-  gap: 28px;
-  justify-items: start;
-  min-width: 0;
-}
-
-.heroText > * {
-  max-width: 100%;
+  text-align: center;
 }
 
 .pill {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 12px;
+  gap: 0.5rem;
+  max-width: 100%;
+  padding: 0.25rem 0.75rem 0.25rem 0.25rem;
   border: 1px solid var(--lk-line);
-  border-radius: 100px;
+  border-radius: 999px;
+  background: var(--lk-page);
+  color: color-mix(in srgb, var(--lk-text) 80%, transparent);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  text-align: left;
+  transition: border-color 0.15s;
+}
+
+.pill:hover {
+  border-color: color-mix(in srgb, var(--lk-text) 30%, transparent);
   color: var(--lk-text);
-  font-size: 0.875rem;
-  font-weight: 500;
+  text-decoration: none;
 }
 
-.install code::-webkit-scrollbar {
-  display: none;
-}
-
-.pillIcon {
-  color: var(--lk-accent);
+.pillBadge {
+  flex: none;
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  background: var(--lk-red);
+  color: #fff;
+  font-size: 0.625rem;
+  font-weight: 600;
 }
 
 .heroLede {
-  font-size: 1.125rem;
-  line-height: 1.6;
+  max-width: 60ch;
+  margin: 1.75rem auto 0;
+  font-size: clamp(1.0625rem, 2vw, 1.25rem);
+  line-height: 1.55;
   color: var(--lk-soft);
-  margin: 0;
-  max-width: 34rem;
+  text-wrap: pretty;
 }
 
 .heroActions {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
 }
 
 .heroNote {
-  font-size: 0.9375rem;
-  line-height: 1.5;
-  color: var(--lk-soft);
-  margin: 0;
-  max-width: 34rem;
+  margin: 1.5rem 0 0;
+  font-size: 0.875rem;
+  color: var(--lk-faint);
 }
 
-.heroNote a {
-  color: var(--lk-accent);
-  font-weight: 600;
-}
-
-.products {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 20px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.products > li {
-  display: flex;
-}
-
-.products > li > a {
-  flex: 1;
-}
-
-
-.button {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 20px;
-  border-radius: 10px;
-  font-weight: 600;
-  font-size: 0.9375rem;
-  border: 1px solid transparent;
-}
-
-.button:hover {
-  text-decoration: none;
-}
-
-/* Same deep brand red in both themes; white text holds 5.2:1. */
-.buttonPrimary {
-  background: #d1261b;
-  color: #fff;
-}
-
-.buttonPrimary:hover {
-  background: #b01f16;
-  color: #fff;
-}
-
-.buttonGhost {
-  border-color: var(--lk-line);
+.heroNote strong {
+  font-weight: 500;
   color: var(--lk-text);
 }
 
-.buttonGhost:hover {
-  border-color: var(--lk-soft);
-  color: var(--lk-text);
+.heroMedia {
+  max-width: 64rem;
+  margin: 4rem auto 0;
 }
 
-.terminal {
-  min-width: 0;
-  border: 1px solid var(--lk-term-line);
-  border-radius: 14px;
-  background: var(--lk-term);
-  box-shadow: 0 40px 80px -40px rgba(24, 24, 27, 0.45);
+/* An app window around the demo video, standing in for Cloud's drawn dashboard. */
+.window {
   overflow: hidden;
+  border: 1px solid var(--lk-line);
+  border-radius: 1rem;
+  background: var(--lk-page);
+  box-shadow: 0 32px 80px -32px rgba(24, 24, 27, 0.35);
 }
 
-.terminalBar {
-  box-shadow: inset 0 2px 0 var(--lk-red);
+.windowBar {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 14px 18px;
-  border-bottom: 1px solid var(--lk-term-line);
+  gap: 0.75rem;
+  padding: 0.625rem 1rem;
+  border-bottom: 1px solid var(--lk-line);
+  background: var(--lk-card);
 }
 
-.terminalBar span {
-  width: 11px;
-  height: 11px;
+.windowDots {
+  display: flex;
+  gap: 0.375rem;
+}
+
+.windowDots span {
+  width: 0.625rem;
+  height: 0.625rem;
   border-radius: 50%;
-  background: #ff5f56;
+  background: var(--lk-line);
 }
 
-.terminalBar span:nth-child(2) {
-  background: #ffbd2e;
-}
-
-.terminalBar span:nth-child(3) {
-  background: #27c93f;
-}
-
-.terminalBar em {
-  flex: 1;
-  margin-right: 33px;
-  text-align: center;
-  font-style: normal;
+.windowTitle {
+  margin-inline: auto;
+  padding: 0.25rem 0.75rem;
+  border-radius: 0.375rem;
+  background: var(--lk-raised);
   font-family: var(--lk-mono);
-  font-size: 0.75rem;
-  color: var(--lk-term-dim);
+  font-size: 0.6875rem;
+  color: var(--lk-faint);
+  transform: translateX(-1.5rem);
 }
 
-.termBody {
-  padding: 18px 22px 22px;
-  font-family: var(--lk-mono);
-  font-size: 0.8125rem;
-  line-height: 1.7;
-  color: var(--lk-term-text);
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  overflow-x: auto;
-}
-
-.terminal .prompt {
-  color: var(--lk-red);
-}
-
-.termCommand {
-  color: var(--lk-term-bright);
-}
-
-.termOk {
-  color: var(--lk-term-ok);
-}
-
-.termHead {
-  color: var(--lk-term-bright);
-  font-weight: 500;
-}
-
-.termNote {
-  display: inline-block;
-  margin-bottom: 6px;
-  color: var(--lk-term-dim);
-}
-
-.termOutput {
-  display: block;
-  padding-left: 2ch;
-}
-
-.termTable {
-  display: table;
-  margin: 6px 0 4px;
-  border-collapse: collapse;
-  font-size: inherit;
-  line-height: 1.5;
-  white-space: pre;
-}
-
-.termTable tr {
-  background: transparent;
+/* The video button already draws its own frame; inside the window it fills the pane edge to edge. */
+.window button {
+  max-width: none;
   border: 0;
+  border-radius: 0;
+  box-shadow: none;
 }
 
-.termTable th,
-.termTable td {
-  padding: 1px 12px;
-  border: 1px solid var(--lk-term-line);
-  border-block: 0;
-  text-align: left;
-  font-weight: 400;
-  color: var(--lk-term-text);
+.caption {
+  margin-top: 0.75rem;
+  font-size: 0.75rem;
+  color: var(--lk-faint);
 }
 
-.termTable thead th {
-  color: var(--lk-term-bright);
-  font-weight: 500;
-  border-top: 1px solid var(--lk-term-line);
-  border-bottom: 1px solid var(--lk-term-line);
+.heroStrip {
+  position: relative;
+  margin-top: 3rem;
 }
 
-.termTable tbody tr:last-child td {
-  border-bottom: 1px solid var(--lk-term-line);
+/* ---------- Logo wall ---------- */
+
+.logoWall {
+  position: absolute;
+  inset: 4rem 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: 1.5rem;
+  height: 36rem;
+  overflow: hidden;
+  opacity: 0.4;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse 50% 70% at 50% 50%, transparent 62%, #000 95%);
+  -webkit-mask-image: radial-gradient(ellipse 50% 70% at 50% 50%, transparent 62%, #000 95%);
 }
 
-.termTable .termOk {
-  color: var(--lk-term-ok);
+.logoRow {
+  overflow: hidden;
+  padding-block: 0.25rem;
 }
 
-.cursor {
-  display: inline-block;
-  width: 0.6em;
-  height: 1.1em;
-  vertical-align: text-bottom;
-  background: var(--lk-term-text);
-  animation: blink 1.1s steps(1) infinite;
+.logoTrack {
+  display: flex;
+  width: max-content;
+  gap: 1.5rem;
+  animation: drift var(--duration, 70s) linear infinite;
 }
 
-/* The page's one orchestrated moment: the session plays in once on load. */
-.termLine {
-  animation: termIn 0.35s ease-out both;
-  animation-delay: calc(0.15s + var(--i) * 0.28s);
+.logoTrackReverse {
+  animation-direction: reverse;
 }
 
-@keyframes termIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+.logoTile {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border: 1px solid var(--lk-line);
+  border-radius: 0.875rem;
+  background: var(--lk-card);
+  color: var(--lk-faint);
 }
 
-@keyframes blink {
-  50% { opacity: 0; }
+@keyframes drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .termLine,
-  .cursor {
+  .logoTrack {
     animation: none;
   }
+}
+
+/* ---------- Sections ---------- */
+
+.section {
+  padding-block: clamp(4.5rem, 9vw, 7rem);
+  background: var(--lk-page);
+}
+
+.card {
+  background: var(--lk-card);
+}
+
+.ruledTop {
+  border-top: 1px solid var(--lk-line);
+}
+
+/* ---------- Three ways ---------- */
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  margin: 3.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: 1.5rem;
+  border-top: 2px solid var(--lk-text);
+}
+
+.column .body {
+  flex: 1;
+}
+
+.iconTile {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: 1rem;
+  border-radius: 0.625rem;
+  background: var(--lk-raised);
+  color: var(--lk-text);
+}
+
+.iconTileSmall {
+  width: 2rem;
+  height: 2rem;
+  margin: 0;
+  border-radius: 0.5rem;
+}
+
+.iconTileTiny {
+  width: 1.75rem;
+  height: 1.75rem;
+  margin: 0;
+  border-radius: 0.4375rem;
+  background: var(--lk-page);
+  box-shadow: inset 0 0 0 1px var(--lk-line);
+}
+
+.iconTileTiny img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.where {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+  color: var(--lk-faint);
 }
 
 /* ---------- Steps ---------- */
@@ -578,146 +532,127 @@
 .steps {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
-  margin: 0;
+  gap: 2rem;
+  margin: 3.5rem 0 0;
   padding: 0;
   list-style: none;
 }
 
-.step {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  height: 100%;
-  padding: 24px;
-  border: 1px solid var(--lk-line);
-  border-radius: 16px;
-  background: var(--lk-card);
-  color: var(--lk-text);
-}
-
-.step:hover {
-  text-decoration: none;
-  color: var(--lk-text);
-  border-color: var(--lk-accent);
-}
-
-.step p {
-  margin: 0;
-  flex: 1;
-  font-size: 0.9375rem;
-  line-height: 1.55;
-  color: var(--lk-soft);
-}
-
-.stepTop {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+.stepRule {
+  padding-top: 1.5rem;
+  border-top: 2px solid var(--lk-text);
 }
 
 .stepNumber {
-  font-family: var(--lk-mono);
-  font-weight: 500;
+  display: block;
+  font-size: 3rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
   color: var(--lk-accent);
+}
+
+.stepTitle {
+  margin-top: 1rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.stepTitle a {
+  color: inherit;
+}
+
+.stepTitle a:hover {
+  color: var(--lk-accent);
+  text-decoration: none;
+}
+
+.stepApp {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin: 1rem 0 0;
+  font-size: 0.75rem;
+  color: var(--lk-faint);
+}
+
+.stepApp code,
+.command {
+  align-self: flex-start;
+  padding: 0.25rem 0.5rem;
+  border: 0;
+  border-radius: 0.375rem;
+  background: var(--lk-raised);
+  font-family: var(--lk-mono);
+  font-size: 0.75rem;
+  color: var(--lk-text);
 }
 
 /* ---------- Tools ---------- */
 
 .toolGroups {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr));
+  gap: 2.5rem 2rem;
+  margin-top: 3.5rem;
 }
 
-.toolGroup ul {
-  margin: 16px 0 0;
+.groupTitle {
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--lk-line);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.groupSummary {
+  margin: 0.75rem 0 0.25rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--lk-faint);
+}
+
+.toolList {
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.groupSummary {
-  margin: 6px 0 0;
-  font-size: 0.8125rem;
-  line-height: 1.45;
-  color: var(--lk-soft);
-}
-
 .tool {
-  position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding-block: 8px;
+  gap: 0.75rem;
+  padding-block: 0.5rem;
 }
 
-.tool strong {
-  display: block;
+.toolText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.toolText strong {
   font-size: 0.875rem;
-  font-weight: 600;
-  line-height: 1.3;
-}
-
-.tool small {
-  display: block;
-  font-size: 0.75rem;
-  color: var(--lk-soft);
-}
-
-/* The command appears on hover and focus, so the list stays calm at rest. */
-.toolCommand {
-  position: absolute;
-  left: 48px;
-  bottom: -14px;
-  z-index: 2;
-  padding: 2px 8px;
-  border: 0;
-  border-radius: 6px;
-  background: var(--lk-term);
-  color: var(--lk-term-bright);
-  font-family: var(--lk-mono);
-  font-size: 0.75rem;
-  white-space: nowrap;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.15s;
-}
-
-.tool:hover .toolCommand {
-  opacity: 1;
-}
-
-.toolNote {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  margin: 48px 0 0;
-  color: var(--lk-soft);
-  font-size: 0.9375rem;
-}
-
-.toolNote code {
-  font-family: var(--lk-mono);
-  background: var(--lk-badge-bg);
-  border: 0;
+  font-weight: 500;
   color: var(--lk-text);
 }
 
-.toolNote a {
-  margin-left: auto;
-  font-weight: 500;
+.toolText small {
+  font-size: 0.75rem;
+  color: var(--lk-faint);
 }
 
-/* Single-colour logos: recognisable names without adding colours to the page. */
-.brands {
-  margin-top: 48px;
-  padding-top: 32px;
-  border-top: 1px solid var(--lk-line);
+.brandStrip {
+  margin-top: 3.5rem;
+  padding: 1.5rem;
+  border: 1px solid var(--lk-line);
+  border-radius: 1rem;
+  background: var(--lk-page);
 }
 
-.brandsLabel {
-  margin: 0 0 20px;
+.brandStrip > p {
+  margin: 0 0 1rem;
   font-size: 0.875rem;
   font-weight: 500;
   color: var(--lk-soft);
@@ -726,8 +661,7 @@
 .brandList {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 18px 32px;
+  gap: 0.75rem 1.5rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -736,40 +670,44 @@
 .brandList li {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-size: 0.9375rem;
-  font-weight: 500;
+  gap: 0.5rem;
+  font-size: 0.875rem;
   color: var(--lk-soft);
 }
 
 .brandList svg {
-  flex: none;
-  color: var(--lk-text);
-  opacity: 0.8;
+  color: var(--lk-faint);
 }
 
 .brandMore {
-  font-style: italic;
+  color: var(--lk-faint) !important;
 }
 
-/* ---------- Frameworks ---------- */
+.actionsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+}
 
-.frameworkRow + .frameworkRow {
-  margin-top: 32px;
+/* ---------- Frameworks and drivers ---------- */
+
+.frameworkRows {
+  display: grid;
+  gap: 2rem;
+  margin-top: 3.5rem;
 }
 
 .rowLabel {
-  margin: 0 0 14px;
-  font-family: var(--lk-body);
+  margin-bottom: 0.875rem;
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--lk-soft);
 }
 
 .frameworks {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 0.625rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -778,32 +716,33 @@
 .framework {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px 18px 12px 14px;
+  gap: 0.625rem;
+  padding: 0.625rem 1rem 0.625rem 0.75rem;
   border: 1px solid var(--lk-line);
-  border-radius: 12px;
-  background: var(--lk-card);
+  border-radius: 0.75rem;
+  background: var(--lk-page);
   color: var(--lk-text);
-  font-weight: 600;
   font-size: 0.9375rem;
+  font-weight: 500;
+  transition: border-color 0.15s;
 }
 
 .framework img {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   object-fit: contain;
 }
 
 .framework:hover {
-  text-decoration: none;
+  border-color: color-mix(in srgb, var(--lk-text) 30%, transparent);
   color: var(--lk-text);
-  border-color: var(--lk-accent);
+  text-decoration: none;
 }
 
 .frameworkMuted {
+  border-style: dashed;
   background: transparent;
   color: var(--lk-soft);
-  font-weight: 500;
 }
 
 .frameworkMuted img {
@@ -811,17 +750,19 @@
   opacity: 0.6;
 }
 
-/* ---------- Drivers ---------- */
-
-.drivers {
-  margin-top: 56px;
-  padding-top: 40px;
-  border-top: 1px solid var(--lk-line);
+/* A bordered panel split into cells, like Cloud's cost comparison. */
+.panel {
+  margin-top: 3.5rem;
+  overflow: hidden;
+  border: 1px solid var(--lk-line);
+  border-radius: 1rem;
+  background: var(--lk-card);
 }
 
-.driversLede {
-  margin: 0 0 28px;
-  font-size: 1.0625rem;
+.panelLede {
+  margin: 0;
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid var(--lk-line);
   font-weight: 500;
   color: var(--lk-text);
 }
@@ -829,17 +770,24 @@
 .driverGroups {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 32px;
+}
+
+.driverGroup {
+  padding: 1.5rem 2rem;
+}
+
+.driverGroup + .driverGroup {
+  border-left: 1px solid var(--lk-line);
 }
 
 .driverNote {
   font-weight: 400;
+  color: var(--lk-faint);
 }
 
 .driverList {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
+  gap: 0.625rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -848,9 +796,9 @@
 .driverList li {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 0.9375rem;
-  font-weight: 500;
+  gap: 0.625rem;
+  font-size: 0.875rem;
+  color: var(--lk-soft);
 }
 
 .driverLogo {
@@ -860,34 +808,42 @@
   background: var(--lk-text);
   mask: var(--logo) center / contain no-repeat;
   -webkit-mask: var(--logo) center / contain no-repeat;
-  opacity: 0.8;
+  opacity: 0.75;
 }
 
 .driverFallback {
   flex: none;
-  color: var(--lk-text);
-  opacity: 0.8;
+  color: var(--lk-faint);
 }
 
-.driversFoot {
-  margin: 28px 0 0;
+.footnote {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 1rem;
+  margin: 1.5rem 0 0;
   font-size: 0.875rem;
-  color: var(--lk-soft);
+  color: var(--lk-faint);
 }
 
-@media (max-width: 996px) {
-  .driverGroups {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.footnote .textLink {
+  margin-top: 0;
 }
 
 /* ---------- Clouds ---------- */
 
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 4rem;
+  align-items: center;
+}
+
 .tableWrap {
   overflow-x: auto;
   border: 1px solid var(--lk-line);
-  border-radius: 16px;
-  background: var(--lk-card);
+  border-radius: 1rem;
+  background: var(--lk-page);
 }
 
 .cloudTable {
@@ -895,340 +851,375 @@
   width: 100%;
   margin: 0;
   border-collapse: collapse;
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
 }
 
-.cloudTable thead tr {
-  background: var(--lk-paper);
+.cloudTable thead {
+  background: none;
 }
 
-.cloudTable tr {
-  border: 0;
-  border-top: 1px solid var(--lk-line);
-  background: transparent;
-}
-
-.cloudTable thead tr {
-  border-top: 0;
-}
-
+.cloudTable tr,
 .cloudTable th,
 .cloudTable td {
   border: 0;
-  padding: 16px 24px;
-  text-align: left;
-  white-space: nowrap;
+  background: none;
 }
 
 .cloudTable thead th {
-  color: var(--lk-soft);
-  font-weight: 600;
+  padding: 0.875rem 1.25rem;
+  border-bottom: 1px solid var(--lk-line);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-align: left;
+  color: var(--lk-faint);
 }
 
-.cloudTable tbody th {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-weight: 600;
-}
-
-.none {
-  color: var(--lk-soft);
-}
-
-/* ---------- Screenshots ---------- */
-
-/* Narrower than the Hero's own 1100px carousel — demotes it to supporting
-   material rather than a second hero. */
-.screenshotsFrame {
-  max-width: 760px;
-  margin: 0 auto;
-}
-
-/* ---------- Built in ---------- */
-
-.capabilities {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 40px 32px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.capability {
-  display: flex;
-  gap: 16px;
-}
-
-.capability p {
-  margin: 8px 0 12px;
-  font-size: 0.875rem;
-  line-height: 1.55;
-  color: var(--lk-soft);
-}
-
-/* ---------- Get started ---------- */
-
-.cta {
-  padding-block: 104px;
-}
-
-.ctaInner {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  justify-items: center;
-  gap: 24px;
-  text-align: center;
-}
-
-.ctaInner .h2 {
-  max-width: none;
-}
-
-.canary {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  justify-items: center;
-  gap: 14px;
-  width: 100%;
-  max-width: 660px;
-  margin-top: 8px;
-  padding-top: 28px;
+.cloudTable tbody tr + tr {
   border-top: 1px solid var(--lk-line);
 }
 
-.canaryNote {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  margin: 0;
-  color: var(--lk-soft);
-  font-size: 0.9375rem;
-  line-height: 1.6;
+.cloudTable tbody th,
+.cloudTable tbody td {
+  padding: 0.875rem 1.25rem;
   text-align: left;
+  vertical-align: middle;
 }
 
-.canaryNote svg {
-  flex: none;
-  margin-top: 3px;
+.cloudTable tbody th {
+  font-weight: 500;
+  color: var(--lk-text);
+  white-space: nowrap;
 }
 
-.canaryNote code {
-  font-family: var(--lk-mono);
-  font-size: 0.875em;
-  background: none;
-  border: 0;
-  padding: 0;
+.cloudTable tbody td {
+  color: var(--lk-soft);
 }
 
-.ctaLinks {
+.provider {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px 28px;
-  margin: 8px 0 0;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.none {
+  color: var(--lk-faint);
+}
+
+/* ---------- Built in (Cloud's promises list) ---------- */
+
+.promises {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 2.5rem;
+  margin: 3.5rem 0 0;
   padding: 0;
   list-style: none;
 }
 
-.ctaLinks a {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 500;
-}
-
-/* ---------- Responsive ---------- */
-
-@media (max-width: 1100px) {
-  .toolGroups {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    row-gap: 40px;
-  }
-}
-
-@media (max-width: 996px) {
-  .heroGrid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 48px;
-  }
-
-  .steps {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .capabilities {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 640px) {
-  .section {
-    padding-block: 72px;
-  }
-
-  .hero {
-    padding-block: 48px 72px;
-  }
-
-  .sectionHeading {
-    margin-bottom: 40px;
-  }
-
-  .steps,
-  .capabilities,
-  .toolGroups {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .toolNote a {
-    margin-left: 0;
-  }
-
-  .container {
-    padding-inline: max(20px, env(safe-area-inset-left)) max(20px, env(safe-area-inset-right));
-  }
-
-  .heroGrid {
-    gap: 40px;
-  }
-
-  .heroActions {
-    gap: 10px;
-  }
-
-  .heroActions .button {
-    flex: 1 1 auto;
-    justify-content: center;
-  }
-
-  .install {
-    display: flex;
-    width: 100%;
-  }
-
-  .termBody {
-    padding: 16px;
-    font-size: 0.75rem;
-  }
-
-  .drivers {
-    margin-top: 40px;
-    padding-top: 32px;
-  }
-
-  .driverGroups {
-    gap: 28px 20px;
-  }
-
-  .cloudTable th,
-  .cloudTable td {
-    padding: 12px 16px;
-  }
-}
-
-/* The hero fills one screen on desktop: copy and the demo video side by
-   side, vertically centred, with the "open to work" strip on the bottom edge. */
-.hero {
+.promise {
   display: flex;
-  flex-direction: column;
-  min-height: calc(100vh - var(--ifm-navbar-height));
-  min-height: calc(100svh - var(--ifm-navbar-height));
-  padding-block: 40px;
+  gap: 1rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--lk-line);
 }
 
-.heroMain {
-  flex: 1;
-  display: flex;
-  align-items: center;
+.trustIcon {
+  flex: none;
+  margin-top: 0.125rem;
+  color: var(--lk-trust);
 }
 
-.hero .heroGrid {
-  width: 100%;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  gap: 56px;
-  align-items: center;
+.promiseTitle {
+  font-size: 1rem;
+  font-weight: 600;
 }
 
-.hero .heroText {
-  gap: 22px;
-}
-
-.hero .h1 {
-  font-size: clamp(2.25rem, 4vw, 3.4rem);
-}
-
-.hero .heroLede {
-  font-size: 1.0625rem;
-}
-
-.heroMedia {
-  min-width: 0;
-}
-
-.heroCli {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  justify-items: start;
-  gap: 10px;
-  margin-top: 6px;
-}
-
-.heroCli > * {
-  max-width: 100%;
-}
-
-.heroCliNote {
-  margin: 0;
-  font-size: 0.875rem;
+.promise .command {
+  display: inline-block;
+  margin-top: 0.75rem;
   color: var(--lk-soft);
 }
 
-/* Slim "open to work" strip along the bottom edge of the hero. */
-.heroStrip {
-  position: relative;
-  margin-top: 32px;
+/* ---------- Videos and screenshots ---------- */
+
+.media {
+  margin-top: 3.5rem;
 }
 
-/* Below desktop the hero stacks and grows to its content. */
-@media (max-width: 996px) {
-  .hero {
-    min-height: 0;
-    padding-block: 48px 40px;
-  }
-
-  .hero .heroGrid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 40px;
-  }
+.screenshots {
+  overflow: hidden;
+  border: 1px solid var(--lk-line);
+  border-radius: 1rem;
+  background: var(--lk-page);
 }
 
-/* Get started: the app download leads; the bare CLI install is tucked away. */
-.ctaDownload {
+/* ---------- Closing ---------- */
+
+.closing {
+  padding: clamp(4.5rem, 9vw, 7rem) 0 clamp(4.5rem, 9vw, 7rem);
+  border-top: 1px solid var(--lk-line);
+  background: var(--lk-page);
+}
+
+.ctaBlock {
+  padding: clamp(4rem, 8vw, 5rem) 1.5rem;
+  border-radius: 1.5rem;
+  background: var(--lk-text);
+  text-align: center;
+}
+
+.ctaTitle {
+  max-width: 48rem;
+  margin: 0 auto;
+  font-size: clamp(2.25rem, 5.5vw, 3.75rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--lk-page);
+  text-wrap: balance;
+}
+
+.ctaLede {
+  max-width: 36rem;
+  margin: 1.25rem auto 0;
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--lk-page) 70%, transparent);
+  text-wrap: pretty;
+}
+
+.ctaActions {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
 }
 
 .cliDetails {
-  width: 100%;
-  max-width: 720px;
-  margin-inline: auto;
-  text-align: left;
+  margin-top: 2rem;
+  border-block: 1px solid var(--lk-line);
 }
 
-.cliDetails > summary {
-  width: fit-content;
-  margin-inline: auto;
-  color: var(--lk-soft);
-  font-size: 0.9375rem;
+.cliDetails summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 1.25rem;
+  font-weight: 500;
+  color: var(--lk-text);
   cursor: pointer;
+  list-style: none;
+  transition: color 0.15s;
 }
 
-.cliDetails[open] > summary {
-  margin-bottom: 20px;
+.cliDetails summary::-webkit-details-marker {
+  display: none;
 }
 
-.cliDetails > * + * {
-  margin-top: 16px;
+.cliDetails summary:hover {
+  color: var(--lk-accent);
+}
+
+.summaryIcon {
+  flex: none;
+  color: var(--lk-faint);
+  transition: transform 0.2s var(--lk-ease);
+}
+
+.cliDetails[open] .summaryIcon {
+  transform: rotate(180deg);
+}
+
+.cliDetails > :not(summary) {
+  margin-bottom: 1.25rem;
+}
+
+.detailsNote {
+  display: flex;
+  gap: 0.5rem;
+  max-width: 70ch;
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--lk-soft);
+}
+
+.detailsNote svg {
+  flex: none;
+  margin-top: 0.1875rem;
+  color: var(--lk-faint);
+}
+
+.detailsNote strong {
+  color: var(--lk-text);
+}
+
+.install {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  width: 100%;
+  max-width: 44rem;
+  padding: 0.875rem 0.875rem 0.875rem 1.125rem;
+  border: 1px solid var(--lk-line);
+  border-radius: 0.75rem;
+  background: var(--lk-card);
+  color: var(--lk-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.install:hover {
+  border-color: color-mix(in srgb, var(--lk-text) 30%, transparent);
+}
+
+.install code {
+  min-width: 0;
+  padding: 0;
+  overflow-x: auto;
+  border: 0;
+  background: none;
+  font-family: var(--lk-mono);
+  font-size: 0.875rem;
+  color: var(--lk-text);
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+
+.install code::-webkit-scrollbar {
+  display: none;
+}
+
+.prompt {
+  flex: none;
+  font-family: var(--lk-mono);
+  color: var(--lk-accent);
+}
+
+.installAction {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  margin-left: auto;
+  color: var(--lk-faint);
+}
+
+.install:hover .installAction {
+  color: var(--lk-text);
+}
+
+/* The canary command is the quieter twin of the stable one, never the headline. */
+.installGhost {
+  border-style: dashed;
+  background: none;
+}
+
+.communityLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.communityLinks a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--lk-soft);
+}
+
+.communityLinks a:hover {
+  color: var(--lk-text);
+  text-decoration: none;
+}
+
+/* ---------- Smaller screens ---------- */
+
+@media (max-width: 996px) {
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem 2rem;
+  }
+
+  .promises {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .driverGroups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .driverGroup:nth-child(3) {
+    border-left: 0;
+  }
+
+  .driverGroup:nth-child(n + 3) {
+    border-top: 1px solid var(--lk-line);
+  }
+}
+
+@media (max-width: 768px) {
+  .columns,
+  .steps,
+  .promises {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .columns {
+    gap: 2.5rem;
+  }
+
+  .heroActions,
+  .ctaActions {
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 24rem;
+    margin-inline: auto;
+  }
+
+  .heroActions > *,
+  .ctaActions > * {
+    justify-content: center;
+  }
+
+  .windowTitle {
+    transform: none;
+  }
+
+  .logoWall {
+    height: 28rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .driverGroups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .driverGroup + .driverGroup {
+    border-left: 0;
+    border-top: 1px solid var(--lk-line);
+  }
+
+  .panelLede,
+  .driverGroup {
+    padding-inline: 1.25rem;
+  }
+
+  .pill {
+    font-size: 0.6875rem;
+  }
 }
